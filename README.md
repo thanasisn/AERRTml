@@ -20,7 +20,6 @@ AERML/
     ├── run_profiles/
     │   └── hpc_AER_RF_DS_2025.yaml  all options of one data scheme
     ├── helpers/                 shared functions (utils, ml_tools, eta ...)
-    ├── R/                       R exploration scripts (P0xx)
     ├── side_data/
     │   ├── stations/            selected AERONET stations
     │   └── Models_evaluations/
@@ -29,18 +28,18 @@ AERML/
 
 ## Planned script sequence
 
-| Script                         |          Step | Profile section |
-|--------------------------------|----------------|-------------|
-| A011_Select_stations           | Stations in the domain with data in 2025 | `Stations` |
-| A012_Get_AERONET_DirectSun     | AOD + SDA all points into duckdb, checks, plots | `DirectSun` |
-| A013_Get_AERONET_Inversions    | FRC (ALM + HYB) into duckdb, remove ALM/HYB duplicates | `Inversions`, `InversionColumns` |
-| A020_Init                      | Main table, one row per station and inversion time | `Init` |
-| A030_Match_DirectSun           | Direct sun / SDA mean within ±10 min of each inversion | `Match` |
-| A034_Sun_geometry              | SZA, cos SZA, day of year, Earth–Sun distance, check against file SZA | `SunGeometry` |
-| A040_Data_explore              | Distributions, target vs AOD / SZA, per station | — |
-| A044_Data_split                | Split by station (or time block) | `Models.Splits` |
-| A045–A060                      | Variables processing, tuning, evaluation | `Features`, `Targets`, `Models` |
-| A070_Retrieve_DirectSun | Apply the models to all direct sun times | `Retrieve` |
+| Script                         | Step                                                                  | Profile section                  |
+|--------------------------------|-----------------------------------------------------------------------|----------------------------------|
+| A011_Select_stations           | Stations in the domain with data in 2025                              | `Stations`                       |
+| A012_Get_AERONET_DirectSun     | AOD + SDA all points into duckdb, checks, plots                       | `DirectSun`                      |
+| A013_Get_AERONET_Inversions    | FRC (ALM + HYB) into duckdb, remove ALM/HYB duplicates                | `Inversions`, `InversionColumns` |
+| A020_Init                      | Main table, one row per station and inversion time                    | `Init`                           |
+| A030_Match_DirectSun           | Direct sun / SDA mean within ±10 min of each inversion                | `Match`                          |
+| A034_Sun_geometry              | SZA, cos SZA, day of year, Earth–Sun distance, check against file SZA | `SunGeometry`                    |
+| A040_Data_explore              | Distributions, target vs AOD / SZA, per station                       | —                                |
+| A044_Data_split                | Split by station (or time block)                                      | `Models.Splits`                  |
+| A045–A060                      | Variables processing, tuning, evaluation                              | `Features`, `Targets`, `Models`  |
+| A070_Retrieve_DirectSun        | Apply the models to all direct sun times                              | `Retrieve`                       |
 
 ## Points to check before the first run
 
@@ -50,3 +49,4 @@ AERML/
 - Without location features the model cannot see the surface albedo, which matters most for TOA forcing over bright desert. `elevation_m` is in `DropCommon` and can be re-enabled.
 - `Models.Splits.Method`: keep `station` or `time`; `random` leaks between inversions of the same station and day.
 - `helpers/` is empty: copy or link `utils.py`, `eta.py`, `ml_tools.py` from DUSTR (`eumetsat_mod` only for `get_configs` / `parse_arguments`).
+
