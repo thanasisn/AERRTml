@@ -6,7 +6,8 @@ A011_Select_stations.py
 Select the AERONET stations that drive the downloads (A012, A013).
 
 Scientific logic, step by step
-  1. Download the AERONET v3 master site list (with first / last data dates).
+  1. Download the AERONET v3 extended site list (with first / last data dates
+     and number of days per level).
      A dated raw copy is kept next to the output, so the selection can be
      reproduced and compared between runs.
   2. Parse the list. Columns are found by keyword, the script stops and prints
@@ -152,13 +153,19 @@ log(f"Raw copy saved: {raw_copy}")
 
 
 ##  2. Parse the list  ---------------------------------------------------------
-##  The AERONET list has one info line before the header, e.g.
-##    AERONET_Database_Site_List,Num=...,Date_Generated=...
-##  We find the header as the first line that starts with "Site_Name"
+##  The extended AERONET list (aeronet_locations_extended_v3.txt) looks like:
+##    AERONET_Database_Site_List,Date_Generated=dd-mm-yyyy
+##    New_Site_ID,Name,Latitude(decimal_degrees),Longitude(decimal_degrees),Altitude(Meters),
+##        Land_Use_type,Data_Start_date(dd-mm-yyyy),Data_End_Date(dd-mm-yyyy),
+##        Number_of_days_L1,Number_of_days_L1.5,Number_of_days_L2,Number_of_days_Moon_L1.5
+##  NOTE: this differs from the plain aeronet_locations_v3.txt (Site_Name, Elevation,
+##  dd:mm:yyyy dates). We find the header as the first line that names both a
+##  latitude and a longitude column, so an extra info line does not matter.
 lines = raw_text.splitlines()
-header_idx = [i for i, l in enumerate(lines) if l.strip().lower().startswith("site_name")]
+header_idx = [i for i, l in enumerate(lines)
+              if "latitude" in l.lower() and "longitude" in l.lower()]
 if len(header_idx) == 0:
-    stop(f"No header line starting with 'Site_Name'. First lines:\n" + "\n".join(lines[:5]))
+    stop(f"No header line with 'Latitude' and 'Longitude'. First lines:\n" + "\n".join(lines[:5]))
 log(f"Header at line {header_idx[0] + 1}: {lines[header_idx[0]]}")
 
 stations = pd.read_csv(io.StringIO("\n".join(lines[header_idx[0]:])), dtype = str)
@@ -166,35 +173,50 @@ stations.columns = [c.strip() for c in stations.columns]
 log(f"Stations in the list: {len(stations)}")
 
 ##  Find the columns we need by keyword, stop if not unique
-c_site  = find_column(stations.columns, "site_name")
+##  "name" matches only "Name" (New_Site_ID is a code, we keep the name as Site,
+##  it is what the AERONET downloads and Stations.Include / Exclude use)
+c_site  = find_column(stations.columns, "name")
 c_lon   = find_column(stations.columns, "longitude")
 c_lat   = find_column(stations.columns, "latitude")
-c_elev  = find_column(stations.columns, "elevation")
+c_elev  = find_column(stations.columns, "altitude")
 c_start = find_column(stations.columns, "start")
-c_end   = find_column(stations.columns, "end")
+c_end   = find_column(stations.columns, "end_date")
+c_dl2   = find_column(stations.columns, "number_of_days_l2")
+log(f"Columns used: Site={c_site}  lon={c_lon}  lat={c_lat}  elev={c_elev}  "
+    f"start={c_start}  end={c_end}  daysL2={c_dl2}")
 
 ##  Keep the columns we use with clear names and types
-##  Dates in the list are dd:mm:yyyy
+##  Dates in the extended list are dd-mm-yyyy
 stations = pd.DataFrame({
     "Site":        stations[c_site].str.strip(),
     "longitude":   pd.to_numeric(stations[c_lon],  errors = "coerce"),
     "latitude":    pd.to_numeric(stations[c_lat],  errors = "coerce"),
     "elevation_m": pd.to_numeric(stations[c_elev], errors = "coerce").astype("float32"),
-    "data_start":  pd.to_datetime(stations[c_start].str.strip(), format = "%d:%m:%Y", errors = "coerce"),
-    "data_end":    pd.to_datetime(stations[c_end  ].str.strip(), format = "%d:%m:%Y", errors = "coerce"),
+    "data_start":  pd.to_datetime(stations[c_start].str.strip(), format = "%d-%m-%Y", errors = "coerce"),
+    "data_end":    pd.to_datetime(stations[c_end  ].str.strip(), format = "%d-%m-%Y", errors = "coerce"),
+    "days_L2":     pd.to_numeric(stations[c_dl2],  errors = "coerce"),
 })
+
+##  Sites registered without any data: the list gives 01-01-1970 as start and end
+##  and -999 days. These are not format errors, they are counted apart and set to
+##  NaT so they get zero overlap (they fail ok_overlap below)
+no_data = ((stations.data_start == pd.Timestamp("1970-01-01")) &
+           (stations.data_end   == pd.Timestamp("1970-01-01")))
+log(f"Sites with no data (01-01-1970 placeholder dates): {no_data.sum()}")
+stations.loc[no_data, ["data_start", "data_end"]] = pd.NaT
+stations.loc[stations.days_L2 < 0, "days_L2"] = np.nan
 
 ##  Checks on the parsed list
 n_bad_coord = stations[["longitude", "latitude"]].isna().any(axis = 1).sum()
-n_bad_date  = stations[["data_start", "data_end"]].isna().any(axis = 1).sum()
+n_bad_date  = (stations[["data_start", "data_end"]].isna().any(axis = 1) & ~no_data).sum()
 n_bad_elev  = stations["elevation_m"].isna().sum()
 log(f"Rows with missing / bad coordinates: {n_bad_coord}")
-log(f"Rows with missing / bad dates:       {n_bad_date}")
+log(f"Rows with missing / bad dates:       {n_bad_date}  (no-data sites not counted)")
 log(f"Rows with missing elevation:         {n_bad_elev}")
 
 ##  A few bad rows are tolerated (they are dropped below), many means the format changed
 if (n_bad_coord + n_bad_date) > 0.05 * len(stations):
-    print(stations[stations.isna().any(axis = 1)].head(20).to_string())
+    print(stations[stations.isna().any(axis = 1) & ~no_data].head(20).to_string())
     stop("More than 5% of the rows could not be parsed, check the list format")
 
 out_of_range = ((stations.latitude.abs() > 90) | (stations.longitude.abs() > 180)).sum()
@@ -234,7 +256,8 @@ stations["ok_elevation"] = stations.elevation_m <= ST["MaxElevation_m"]
 ##     data_end is a date, +1 day to count the last day as a whole day
 ov_start = stations.data_start.clip(lower = RANGE_START)
 ov_end   = (stations.data_end + pd.Timedelta(days = 1)).clip(upper = RANGE_UNTIL)
-stations["overlap_days"] = ((ov_end - ov_start).dt.total_seconds() / 86400).clip(lower = 0)
+stations["overlap_days"] = ((ov_end - ov_start).dt.total_seconds() / 86400).clip(lower = 0).fillna(0)
+##  no-data sites have NaT dates, their overlap is 0
 stations["ok_overlap"]   = stations.overlap_days >= ST["MinOverlapDays"]
 
 ##  d. user exclusion
@@ -266,7 +289,7 @@ near = stations[stations.in_domain & ~stations.selected]
 log(f"In domain but not selected: {len(near)}")
 if len(near) > 0:
     print(near[["Site", "latitude", "longitude", "elevation_m",
-                "data_start", "data_end", "overlap_days",
+                "data_start", "data_end", "overlap_days", "days_L2",
                 "ok_elevation", "ok_overlap", "not_excluded"]]
           .sort_values("overlap_days", ascending = False).head(40).to_string(index = False))
 
@@ -371,7 +394,7 @@ if SPLITS["Method"] == "station":
 selected.insert(0, "Data_Scheme", DATA_SCHEME)
 selected["included_by_user"] = selected.by_include & ~selected.by_criteria
 selected = selected[["Data_Scheme", "Site", "latitude", "longitude", "elevation_m",
-                     "data_start", "data_end", "overlap_days", "included_by_user"]]
+                     "data_start", "data_end", "overlap_days", "days_L2", "included_by_user"]]
 selected.to_parquet(OUT_FILE, index = False)
 log(f"Saved selected stations: {OUT_FILE}")
 
