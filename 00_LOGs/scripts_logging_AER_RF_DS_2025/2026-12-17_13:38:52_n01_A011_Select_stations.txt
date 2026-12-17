@@ -1,0 +1,10 @@
+2026-12-17 13:38:54 ::A011_Select_stations:: Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+2026-12-17 13:38:54 ::A011_Select_stations:: DataScheme: AER_RF_DS_2025
+2026-12-17 13:38:54 ::A011_Select_stations:: Domain NAfrAtl: lat [0, 50]  lon [-70, 40]
+2026-12-17 13:38:54 ::A011_Select_stations:: Range:          2025-01-01 00:00:00 .. 2026-01-01 00:00:00
+2026-12-17 13:38:54 ::A011_Select_stations:: MinOverlapDays: 30
+2026-12-17 13:38:54 ::A011_Select_stations:: MaxElevation_m: 3000
+2026-12-17 13:38:54 ::A011_Select_stations:: Include:        []
+2026-12-17 13:38:54 ::A011_Select_stations:: Exclude:        []
+2026-12-17 13:38:54 ::A011_Select_stations:: Output:         /home/anatsis/AERRTml/process/side_data/stations/AERONET_stations_AER_2025.parquet
+2026-12-17 13:38:54 ::A011_Select_stations:: Output exists and Mode.Force is no, nothing to do: /home/anatsis/AERRTml/process/side_data/stations/AERONET_stations_AER_2025.parquet
