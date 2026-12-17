@@ -190,15 +190,21 @@ Init:
             File:                         "string"
 
 ##  Inversion columns read for the targets (A013)  -----------------------------
-##  CHECK the exact headers against the first downloaded file, A013 stops when a
-##  column is missing and prints the headers it found
+##  Headers checked against the FRC files of the service on 2026-12-17
+##  (Thessaloniki, ALM15 and HYB15), A013 stops when a column is missing and
+##  prints the headers it found
+##  The FRC product has: fluxes up / down at BOA and TOA, Rad_Forcing, Forcing_Eff,
+##  Diffuse, SZA, sky / sun residuals, Coincident_AOD440nm, surface albedo
+##  (440, 675, 870, 1020) and the Level 2 criteria flags. It has NO single
+##  scattering albedo or asymmetry factor: they need Inversions.Product "ALL"
+##  (or the SSA / ASY products), so INV_SSA_440 / INV_ASY_440 are off here.
 InversionColumns:
-    INV_RF_BOA:   "Radiative_Forcing(BOA)"        ##  W/m2, 0.2-4.0 µm
-    INV_RF_TOA:   "Radiative_Forcing(TOA)"        ##  W/m2
-    INV_RFE_BOA:  "Forcing_Efficiency(BOA)"       ##  W/m2 per unit AOD 550
-    INV_RFE_TOA:  "Forcing_Efficiency(TOA)"
-    INV_SSA_440:  "Single_Scattering_Albedo[440nm]"
-    INV_ASY_440:  "Asymmetry_Factor-Total[440nm]"
+    INV_RF_BOA:   "Rad_Forcing(BOA)"              ##  W/m2, 0.2-4.0 µm
+    INV_RF_TOA:   "Rad_Forcing(TOA)"              ##  W/m2
+    INV_RFE_BOA:  "Forcing_Eff(BOA)"              ##  W/m2 per unit AOD 550
+    INV_RFE_TOA:  "Forcing_Eff(TOA)"
+    # INV_SSA_440:  "Single_Scattering_Albedo[440nm]"     ##  only with Product "ALL"
+    # INV_ASY_440:  "Asymmetry_Factor-Total[440nm]"       ##  only with Product "ALL"
 
 ##  Match direct sun to inversion times (A030_Match_DirectSun.py)  ------------
 Match:

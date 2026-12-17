@@ -372,19 +372,19 @@ submit_job  "A011_Select_stations" \
     "$CONDA_GPU"  "python"  "$TIME_A011"  "$(timeout_from_time $TIME_A011)" \
     "$PART_A011"  "$NCPU_A011"  "$NGPU_A011"  "$MEM_A011"  ""
 
-## PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
-## PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
-## submit_job  "A012_Get_DirectSun" \
-##     "./process/A012_Get_AERONET_DirectSun.py" \
-##     "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
-##     "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
+PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
+PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
+submit_job  "A012_Get_DirectSun" \
+    "./process/A012_Get_AERONET_DirectSun.py" \
+    "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
+    "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
 
-## PART_A013="interactive" ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="04:00:00"
-## PART_A013="compute"     ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="12:00:00"
-## submit_job  "A013_Get_Inversions" \
-##     "./process/A013_Get_AERONET_Inversions.py" \
-##     "$CONDA_GPU"  "python"  "$TIME_A013"  "$(timeout_from_time $TIME_A013)" \
-##     "$PART_A013"  "$NCPU_A013"  "$NGPU_A013"  "$MEM_A013"  "$(after "$JOB_ID_A011")"
+PART_A013="compute"     ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="12:00:00"
+PART_A013="interactive" ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="04:00:00"
+submit_job  "A013_Get_Inversions" \
+    "./process/A013_Get_AERONET_Inversions.py" \
+    "$CONDA_GPU"  "python"  "$TIME_A013"  "$(timeout_from_time $TIME_A013)" \
+    "$PART_A013"  "$NCPU_A013"  "$NGPU_A013"  "$MEM_A013"  "$(after "$JOB_ID_A011")"
 
 
 ## --  Build the matched table  -------------------------------------------------
