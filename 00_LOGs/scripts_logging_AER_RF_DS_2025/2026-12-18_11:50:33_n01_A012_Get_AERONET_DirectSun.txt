@@ -1,0 +1,1099 @@
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: DataScheme: AER_RF_DS_2025
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Range:        2025-01-01 00:00:00 .. 2026-01-01 00:00:00  (request days 2025-01-01 .. 2025-12-31)
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Service:      https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_v3
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Products:     ['AOD', 'SDA']  Levels: [15, 20]  MainLevel: 15  AVG: 10
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Stations:     /home/anatsis/AERRTml/process/side_data/stations/AERONET_stations_AER_2025.parquet
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Raw files:    /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Output db:    /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_DS.duckdb
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Download:     NWorkers=4  Pause=1  Replace=False  RetryEmpty=True
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Create missing folder: /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Stations from A011: 132
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun:: Station x product files: 528  to download: 528
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun::    get_new          528
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun::    get_replace      0
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun::    get_retry_empty  0
+2026-12-18 11:50:36 ::A012_Get_AERONET_DirectSun::    on_disk          0
+2026-12-18 11:50:40 ::A012_Get_AERONET_DirectSun::       1/528  AOD15  ARM_Graciosa                 downloaded   8009.6 kB  
+2026-12-18 11:50:42 ::A012_Get_AERONET_DirectSun::       2/528  AOD15  AAU_Jackros_ET               downloaded  10901.9 kB  
+2026-12-18 11:50:42 ::A012_Get_AERONET_DirectSun::       3/528  AOD15  ALERIA_MF                    downloaded  17016.9 kB  
+2026-12-18 11:50:42 ::A012_Get_AERONET_DirectSun::       4/528  AOD15  AAOT                         downloaded  21207.8 kB  
+2026-12-18 11:50:45 ::A012_Get_AERONET_DirectSun::       5/528  AOD15  AgiaGalini_AUTH              downloaded   9473.2 kB  
+2026-12-18 11:50:46 ::A012_Get_AERONET_DirectSun::       6/528  AOD15  ATHENS_NTUA                  downloaded  27114.4 kB  
+2026-12-18 11:50:47 ::A012_Get_AERONET_DirectSun::       7/528  AOD15  AgiaMarina_Xyliatou          downloaded  13115.1 kB  
+2026-12-18 11:50:49 ::A012_Get_AERONET_DirectSun::       8/528  AOD15  Aire_sur_Adour_MF            downloaded   4051.6 kB  
+2026-12-18 11:50:49 ::A012_Get_AERONET_DirectSun::       9/528  AOD15  Agen_Palissy                 downloaded   9287.6 kB  
+2026-12-18 11:50:50 ::A012_Get_AERONET_DirectSun::      10/528  AOD15  Antikythera_NOA              downloaded   7645.9 kB  
+2026-12-18 11:50:50 ::A012_Get_AERONET_DirectSun::      11/528  AOD15  Aosta                        downloaded   7823.0 kB  
+2026-12-18 11:50:51 ::A012_Get_AERONET_DirectSun::      12/528  AOD15  Apulian_Tavoliere            downloaded    708.1 kB  
+2026-12-18 11:50:53 ::A012_Get_AERONET_DirectSun::      13/528  AOD15  Arcachon                     downloaded   5846.0 kB  
+2026-12-18 11:50:53 ::A012_Get_AERONET_DirectSun::      14/528  AOD15  Aras_de_los_Olmos            downloaded  13307.3 kB  
+2026-12-18 11:50:55 ::A012_Get_AERONET_DirectSun::      15/528  AOD15  Aubiere_LAMP                 downloaded  14123.4 kB  
+2026-12-18 11:50:56 ::A012_Get_AERONET_DirectSun::      16/528  AOD15  Banizoumbou                  downloaded   1613.7 kB  
+2026-12-18 11:50:56 ::A012_Get_AERONET_DirectSun::      17/528  AOD15  Bambey-ISRA                  downloaded   5915.0 kB  
+2026-12-18 11:50:58 ::A012_Get_AERONET_DirectSun::      18/528  AOD15  Badajoz                      downloaded  28589.7 kB  
+2026-12-18 11:50:59 ::A012_Get_AERONET_DirectSun::      19/528  AOD15  Brno_Airport                 downloaded    287.2 kB  
+2026-12-18 11:51:00 ::A012_Get_AERONET_DirectSun::      20/528  AOD15  Barcelona                    downloaded  16286.8 kB  
+2026-12-18 11:51:00 ::A012_Get_AERONET_DirectSun::      21/528  AOD15  Brest_MF                     downloaded   6453.0 kB  
+2026-12-18 11:51:01 ::A012_Get_AERONET_DirectSun::      22/528  AOD15  CATUC_Bamenda                downloaded    298.6 kB  
+2026-12-18 11:51:02 ::A012_Get_AERONET_DirectSun::      23/528  AOD15  CIBA                         downloaded   1094.3 kB  
+2026-12-18 11:51:04 ::A012_Get_AERONET_DirectSun::      24/528  AOD15  CLUJ_UBB                     downloaded  11649.3 kB  
+2026-12-18 11:51:04 ::A012_Get_AERONET_DirectSun::      25/528  AOD15  Burjassot                    downloaded  29821.9 kB  
+2026-12-18 11:51:07 ::A012_Get_AERONET_DirectSun::      26/528  AOD15  Cabo_da_Roca                 downloaded  15800.3 kB  
+2026-12-18 11:51:08 ::A012_Get_AERONET_DirectSun::      27/528  AOD15  Cairo_EMA_2                  downloaded  11116.0 kB  
+2026-12-18 11:51:08 ::A012_Get_AERONET_DirectSun::      28/528  AOD15  Cape_San_Juan                downloaded  11170.3 kB  
+2026-12-18 11:51:09 ::A012_Get_AERONET_DirectSun::      29/528  AOD15  CUT-TEPAK                    downloaded  39808.4 kB  
+2026-12-18 11:51:12 ::A012_Get_AERONET_DirectSun::      30/528  AOD15  Capo_Granitola               downloaded  21090.9 kB  
+2026-12-18 11:51:12 ::A012_Get_AERONET_DirectSun::      31/528  AOD15  Capo_Verde                   downloaded   9635.7 kB  
+2026-12-18 11:51:13 ::A012_Get_AERONET_DirectSun::      32/528  AOD15  Coruna                       downloaded  19730.5 kB  
+2026-12-18 11:51:14 ::A012_Get_AERONET_DirectSun::      33/528  AOD15  Casablanca_Platform          downloaded  18586.3 kB  
+2026-12-18 11:51:16 ::A012_Get_AERONET_DirectSun::      34/528  AOD15  Eilat                        downloaded      0.0 kB  
+2026-12-18 11:51:17 ::A012_Get_AERONET_DirectSun::      35/528  AOD15  Davos                        downloaded  13799.4 kB  
+2026-12-18 11:51:17 ::A012_Get_AERONET_DirectSun::      36/528  AOD15  Dakar_Belair                 downloaded  16870.6 kB  
+2026-12-18 11:51:18 ::A012_Get_AERONET_DirectSun::      37/528  AOD15  ESP-VLC-ELPALMAR             downloaded  16834.9 kB  
+2026-12-18 11:51:20 ::A012_Get_AERONET_DirectSun::      38/528  AOD15  Ersa                         downloaded   2778.0 kB  
+2026-12-18 11:51:22 ::A012_Get_AERONET_DirectSun::      39/528  AOD15  Evora                        downloaded  16144.0 kB  
+2026-12-18 11:51:23 ::A012_Get_AERONET_DirectSun::      40/528  AOD15  El_Arenosillo                downloaded  35437.2 kB  
+2026-12-18 11:51:24 ::A012_Get_AERONET_DirectSun::      41/528  AOD15  FORTH_RSLab                  downloaded  20849.3 kB  
+2026-12-18 11:51:24 ::A012_Get_AERONET_DirectSun::      42/528  AOD15  Finokalia-FKL                downloaded  12385.8 kB  
+2026-12-18 11:51:26 ::A012_Get_AERONET_DirectSun::      43/528  AOD15  Gozo                         downloaded   3603.4 kB  
+2026-12-18 11:51:26 ::A012_Get_AERONET_DirectSun::      44/528  AOD15  Garmisch_KIT                 downloaded  10890.8 kB  
+2026-12-18 11:51:29 ::A012_Get_AERONET_DirectSun::      45/528  AOD15  Guadiana_UGR_4               downloaded  16036.4 kB  
+2026-12-18 11:51:29 ::A012_Get_AERONET_DirectSun::      46/528  AOD15  Helmos_NTUA                  downloaded   1015.5 kB  
+2026-12-18 11:51:30 ::A012_Get_AERONET_DirectSun::      47/528  AOD15  Halifax                      downloaded  12535.6 kB  
+2026-12-18 11:51:31 ::A012_Get_AERONET_DirectSun::      48/528  AOD15  Granada                      downloaded  33596.4 kB  
+2026-12-18 11:51:32 ::A012_Get_AERONET_DirectSun::      49/528  AOD15  IER_Cinzana                  downloaded   8299.2 kB  
+2026-12-18 11:51:33 ::A012_Get_AERONET_DirectSun::      50/528  AOD15  HohenpeissenbergDWD          downloaded  17136.9 kB  
+2026-12-18 11:51:34 ::A012_Get_AERONET_DirectSun::      51/528  AOD15  IMAA_Potenza                 downloaded  11543.6 kB  
+2026-12-18 11:51:35 ::A012_Get_AERONET_DirectSun::      52/528  AOD15  IUP_Heidelberg_DE            downloaded   2831.6 kB  
+2026-12-18 11:51:36 ::A012_Get_AERONET_DirectSun::      53/528  AOD15  IMS-METU-ERDEMLI             downloaded  18167.6 kB  
+2026-12-18 11:51:37 ::A012_Get_AERONET_DirectSun::      54/528  AOD15  Ilorin                       downloaded   4457.9 kB  
+2026-12-18 11:51:38 ::A012_Get_AERONET_DirectSun::      55/528  AOD15  Innsbruck_MUI                downloaded   7112.7 kB  
+2026-12-18 11:51:41 ::A012_Get_AERONET_DirectSun::      56/528  AOD15  KITcube_Bolzano              downloaded   4046.4 kB  
+2026-12-18 11:51:41 ::A012_Get_AERONET_DirectSun::      57/528  AOD15  Ispra                        downloaded  20313.3 kB  
+2026-12-18 11:51:42 ::A012_Get_AERONET_DirectSun::      58/528  AOD15  KAUST_Campus                 downloaded  24345.6 kB  
+2026-12-18 11:51:44 ::A012_Get_AERONET_DirectSun::      59/528  AOD15  Kanzelhohe_Obs               downloaded    856.9 kB  
+2026-12-18 11:51:44 ::A012_Get_AERONET_DirectSun::      60/528  AOD15  KLOCX_Kolsass                downloaded   3536.0 kB  
+2026-12-18 11:51:44 ::A012_Get_AERONET_DirectSun::      61/528  AOD15  Izana                        downloaded  46536.6 kB  
+2026-12-18 11:51:46 ::A012_Get_AERONET_DirectSun::      62/528  AOD15  Karlsruhe                    downloaded  10039.0 kB  
+2026-12-18 11:51:47 ::A012_Get_AERONET_DirectSun::      63/528  AOD15  Kosetice_NAOK                downloaded   3447.2 kB  
+2026-12-18 11:51:47 ::A012_Get_AERONET_DirectSun::      64/528  AOD15  Koforidua_ANUC               downloaded   7815.6 kB  
+2026-12-18 11:51:47 ::A012_Get_AERONET_DirectSun::      65/528  AOD15  LAMTO-STATION                downloaded   3988.3 kB  
+2026-12-18 11:51:48 ::A012_Get_AERONET_DirectSun::      66/528  AOD15  La_Laguna                    downloaded      0.0 kB  
+2026-12-18 11:51:50 ::A012_Get_AERONET_DirectSun::      67/528  AOD15  Laegeren                     downloaded   1813.6 kB  
+2026-12-18 11:51:50 ::A012_Get_AERONET_DirectSun::      68/528  AOD15  LAQUILA_Coppito              downloaded  14000.4 kB  
+2026-12-18 11:51:52 ::A012_Get_AERONET_DirectSun::      69/528  AOD15  La_Parguera                  downloaded  18892.7 kB  
+2026-12-18 11:51:52 ::A012_Get_AERONET_DirectSun::      70/528  AOD15  Lecce_University             downloaded    241.1 kB  
+2026-12-18 11:51:54 ::A012_Get_AERONET_DirectSun::      71/528  AOD15  Lampedusa                    downloaded  24845.9 kB  
+2026-12-18 11:51:54 ::A012_Get_AERONET_DirectSun::      72/528  AOD15  MAGIC_ORM_La_Palma           downloaded   8482.3 kB  
+2026-12-18 11:51:57 ::A012_Get_AERONET_DirectSun::      73/528  AOD15  Mainz                        downloaded   5327.7 kB  
+2026-12-18 11:51:58 ::A012_Get_AERONET_DirectSun::      74/528  AOD15  Madrid                       downloaded  28535.8 kB  
+2026-12-18 11:51:58 ::A012_Get_AERONET_DirectSun::      75/528  AOD15  Magurele_Inoe                downloaded  12629.4 kB  
+2026-12-18 11:51:59 ::A012_Get_AERONET_DirectSun::      76/528  AOD15  Majadas                      downloaded  17623.0 kB  
+2026-12-18 11:52:00 ::A012_Get_AERONET_DirectSun::      77/528  AOD15  Messina                      downloaded    100.2 kB  
+2026-12-18 11:52:01 ::A012_Get_AERONET_DirectSun::      78/528  AOD15  Marseille_ATMO               downloaded   5566.1 kB  
+2026-12-18 11:52:02 ::A012_Get_AERONET_DirectSun::      79/528  AOD15  Medenine-IRA                 downloaded   6227.6 kB  
+2026-12-18 11:52:03 ::A012_Get_AERONET_DirectSun::      80/528  AOD15  Migal                        downloaded   8856.0 kB  
+2026-12-18 11:52:05 ::A012_Get_AERONET_DirectSun::      81/528  AOD15  Mindelo_OSCM                 downloaded  11508.3 kB  
+2026-12-18 11:52:05 ::A012_Get_AERONET_DirectSun::      82/528  AOD15  Modena                       downloaded   4581.8 kB  
+2026-12-18 11:52:06 ::A012_Get_AERONET_DirectSun::      83/528  AOD15  Moldova                      downloaded  12775.6 kB  
+2026-12-18 11:52:07 ::A012_Get_AERONET_DirectSun::      84/528  AOD15  Momuy_MF                     downloaded   7897.0 kB  
+2026-12-18 11:52:07 ::A012_Get_AERONET_DirectSun::      85/528  AOD15  Mt_Cimone                    downloaded    731.5 kB  
+2026-12-18 11:52:09 ::A012_Get_AERONET_DirectSun::      86/528  AOD15  Mont_Joli                    downloaded  11782.4 kB  
+2026-12-18 11:52:10 ::A012_Get_AERONET_DirectSun::      87/528  AOD15  Munich_University            downloaded   9977.5 kB  
+2026-12-18 11:52:12 ::A012_Get_AERONET_DirectSun::      88/528  AOD15  NEON_GUAN                    downloaded  14649.6 kB  
+2026-12-18 11:52:12 ::A012_Get_AERONET_DirectSun::      89/528  AOD15  Murcia                       downloaded  23850.9 kB  
+2026-12-18 11:52:14 ::A012_Get_AERONET_DirectSun::      90/528  AOD15  Napoli_CeSMA                 downloaded  19802.1 kB  
+2026-12-18 11:52:15 ::A012_Get_AERONET_DirectSun::      91/528  AOD15  Ouagadougou                  downloaded      0.0 kB  
+2026-12-18 11:52:16 ::A012_Get_AERONET_DirectSun::      92/528  AOD15  Nicosia                      downloaded  25756.1 kB  
+2026-12-18 11:52:17 ::A012_Get_AERONET_DirectSun::      93/528  AOD15  OHP_OBSERVATOIRE             downloaded  19923.6 kB  
+2026-12-18 11:52:17 ::A012_Get_AERONET_DirectSun::      94/528  AOD15  Nimes_Symetrie               downloaded   6433.4 kB  
+2026-12-18 11:52:19 ::A012_Get_AERONET_DirectSun::      95/528  AOD15  PLOCAN_Tower                 downloaded   7155.4 kB  
+2026-12-18 11:52:21 ::A012_Get_AERONET_DirectSun::      96/528  AOD15  Palma_de_Mallorca            downloaded  11449.3 kB  
+2026-12-18 11:52:23 ::A012_Get_AERONET_DirectSun::      97/528  AOD15  Palencia                     downloaded  22891.2 kB  
+2026-12-18 11:52:23 ::A012_Get_AERONET_DirectSun::      98/528  AOD15  Paris                        downloaded   5308.6 kB  
+2026-12-18 11:52:23 ::A012_Get_AERONET_DirectSun::      99/528  AOD15  Palaiseau                    downloaded  15541.8 kB  
+2026-12-18 11:52:26 ::A012_Get_AERONET_DirectSun::     100/528  AOD15  Pic_du_midi                  downloaded   8358.9 kB  
+2026-12-18 11:52:26 ::A012_Get_AERONET_DirectSun::     101/528  AOD15  Payerne                      downloaded  15556.1 kB  
+2026-12-18 11:52:27 ::A012_Get_AERONET_DirectSun::     102/528  AOD15  Poprad-Ganovce               downloaded  11341.2 kB  
+2026-12-18 11:52:28 ::A012_Get_AERONET_DirectSun::     103/528  AOD15  REIMS_GSMA                   downloaded  17027.2 kB  
+2026-12-18 11:52:30 ::A012_Get_AERONET_DirectSun::     104/528  AOD15  Ragged_Point                 downloaded  11515.9 kB  
+2026-12-18 11:52:31 ::A012_Get_AERONET_DirectSun::     105/528  AOD15  Roque_Muchachos              downloaded   8047.1 kB  
+2026-12-18 11:52:32 ::A012_Get_AERONET_DirectSun::     106/528  AOD15  Rome_La_Sapienza             downloaded  22137.9 kB  
+2026-12-18 11:52:33 ::A012_Get_AERONET_DirectSun::     107/528  AOD15  Rome_Tor_Vergata             downloaded  28551.0 kB  
+2026-12-18 11:52:34 ::A012_Get_AERONET_DirectSun::     108/528  AOD15  San_Pietro_Capo              downloaded   1422.8 kB  
+2026-12-18 11:52:36 ::A012_Get_AERONET_DirectSun::     109/528  AOD15  Sirmione_Museo_GC            downloaded      4.0 kB  
+2026-12-18 11:52:36 ::A012_Get_AERONET_DirectSun::     110/528  AOD15  SEDE_BOKER                   downloaded  25232.1 kB  
+2026-12-18 11:52:38 ::A012_Get_AERONET_DirectSun::     111/528  AOD15  Santa_Cruz_Tenerife          downloaded  23985.2 kB  
+2026-12-18 11:52:39 ::A012_Get_AERONET_DirectSun::     112/528  AOD15  Skopje_Macedonia             downloaded   1459.0 kB  
+2026-12-18 11:52:39 ::A012_Get_AERONET_DirectSun::     113/528  AOD15  Section-7_Platform           downloaded  21164.8 kB  
+2026-12-18 11:52:41 ::A012_Get_AERONET_DirectSun::     114/528  AOD15  Sterzing_Airfield            downloaded   2659.4 kB  
+2026-12-18 11:52:41 ::A012_Get_AERONET_DirectSun::     115/528  AOD15  Tabernas_PSA-DLR             downloaded   1042.1 kB  
+2026-12-18 11:52:42 ::A012_Get_AERONET_DirectSun::     116/528  AOD15  Strzyzow                     downloaded   4111.4 kB  
+2026-12-18 11:52:42 ::A012_Get_AERONET_DirectSun::     117/528  AOD15  Sofia_IEBAS                  downloaded  24254.0 kB  
+2026-12-18 11:52:45 ::A012_Get_AERONET_DirectSun::     118/528  AOD15  Timisoara                    downloaded   5636.3 kB  
+2026-12-18 11:52:47 ::A012_Get_AERONET_DirectSun::     119/528  AOD15  Tel-Aviv_University          downloaded  19655.3 kB  
+2026-12-18 11:52:47 ::A012_Get_AERONET_DirectSun::     120/528  AOD15  Tamanrasset_INM              downloaded  25784.5 kB  
+2026-12-18 11:52:47 ::A012_Get_AERONET_DirectSun::     121/528  AOD15  Toulon                       downloaded      0.0 kB  
+2026-12-18 11:52:47 ::A012_Get_AERONET_DirectSun::     122/528  AOD15  Thessaloniki                 downloaded  20317.0 kB  
+2026-12-18 11:52:50 ::A012_Get_AERONET_DirectSun::     123/528  AOD15  Univ_Milano-Bicocca          downloaded   7590.4 kB  
+2026-12-18 11:52:51 ::A012_Get_AERONET_DirectSun::     124/528  AOD15  Toulouse_MF                  downloaded  12042.7 kB  
+2026-12-18 11:52:51 ::A012_Get_AERONET_DirectSun::     125/528  AOD15  Tudor_Hill                   downloaded  11725.4 kB  
+2026-12-18 11:52:52 ::A012_Get_AERONET_DirectSun::     126/528  AOD15  Valladolid                   downloaded  21505.0 kB  
+2026-12-18 11:52:53 ::A012_Get_AERONET_DirectSun::     127/528  AOD15  Yevpatoria                   downloaded      4.0 kB  
+2026-12-18 11:52:54 ::A012_Get_AERONET_DirectSun::     128/528  AOD15  Vienna_BOKU                  downloaded  10139.5 kB  
+2026-12-18 11:52:55 ::A012_Get_AERONET_DirectSun::     129/528  AOD15  Weizmann_Institute           downloaded  10965.4 kB  
+2026-12-18 11:52:56 ::A012_Get_AERONET_DirectSun::     130/528  AOD15  Zinder_Airport               downloaded   4653.5 kB  
+2026-12-18 11:52:57 ::A012_Get_AERONET_DirectSun::     131/528  AOD15  Zaragoza                     downloaded  17460.5 kB  
+2026-12-18 11:52:58 ::A012_Get_AERONET_DirectSun::     132/528  AOD15  Zugspitze_KIT                downloaded   6381.1 kB  
+2026-12-18 11:53:00 ::A012_Get_AERONET_DirectSun::     133/528  AOD20  AAU_Jackros_ET               downloaded  10901.9 kB  
+2026-12-18 11:53:01 ::A012_Get_AERONET_DirectSun::     134/528  AOD20  AAOT                         downloaded  21207.8 kB  
+2026-12-18 11:53:01 ::A012_Get_AERONET_DirectSun::     135/528  AOD20  ARM_Graciosa                 downloaded   8009.6 kB  
+2026-12-18 11:53:01 ::A012_Get_AERONET_DirectSun::     136/528  AOD20  ALERIA_MF                    downloaded  13814.3 kB  
+2026-12-18 11:53:02 ::A012_Get_AERONET_DirectSun::     137/528  AOD20  Agen_Palissy                 downloaded      0.0 kB  
+2026-12-18 11:53:05 ::A012_Get_AERONET_DirectSun::     138/528  AOD20  AgiaGalini_AUTH              downloaded   9473.2 kB  
+2026-12-18 11:53:06 ::A012_Get_AERONET_DirectSun::     139/528  AOD20  AgiaMarina_Xyliatou          downloaded  12330.1 kB  
+2026-12-18 11:53:06 ::A012_Get_AERONET_DirectSun::     140/528  AOD20  Aire_sur_Adour_MF            downloaded   4051.6 kB  
+2026-12-18 11:53:06 ::A012_Get_AERONET_DirectSun::     141/528  AOD20  ATHENS_NTUA                  downloaded  27114.4 kB  
+2026-12-18 11:53:08 ::A012_Get_AERONET_DirectSun::     142/528  AOD20  Apulian_Tavoliere            downloaded    398.8 kB  
+2026-12-18 11:53:09 ::A012_Get_AERONET_DirectSun::     143/528  AOD20  Antikythera_NOA              downloaded   7645.9 kB  
+2026-12-18 11:53:09 ::A012_Get_AERONET_DirectSun::     144/528  AOD20  Aras_de_los_Olmos            downloaded   1963.0 kB  
+2026-12-18 11:53:09 ::A012_Get_AERONET_DirectSun::     145/528  AOD20  Aosta                        downloaded   7672.1 kB  
+2026-12-18 11:53:11 ::A012_Get_AERONET_DirectSun::     146/528  AOD20  Arcachon                     downloaded   5846.0 kB  
+2026-12-18 11:53:12 ::A012_Get_AERONET_DirectSun::     147/528  AOD20  Bambey-ISRA                  downloaded   4684.9 kB  
+2026-12-18 11:53:13 ::A012_Get_AERONET_DirectSun::     148/528  AOD20  Banizoumbou                  downloaded      0.0 kB  
+2026-12-18 11:53:13 ::A012_Get_AERONET_DirectSun::     149/528  AOD20  Aubiere_LAMP                 downloaded  13361.8 kB  
+2026-12-18 11:53:15 ::A012_Get_AERONET_DirectSun::     150/528  AOD20  Brno_Airport                 downloaded      0.0 kB  
+2026-12-18 11:53:15 ::A012_Get_AERONET_DirectSun::     151/528  AOD20  Badajoz                      downloaded  28589.6 kB  
+2026-12-18 11:53:16 ::A012_Get_AERONET_DirectSun::     152/528  AOD20  Brest_MF                     downloaded   6453.0 kB  
+2026-12-18 11:53:17 ::A012_Get_AERONET_DirectSun::     153/528  AOD20  CATUC_Bamenda                downloaded      2.9 kB  
+2026-12-18 11:53:17 ::A012_Get_AERONET_DirectSun::     154/528  AOD20  Barcelona                    downloaded  16286.8 kB  
+2026-12-18 11:53:17 ::A012_Get_AERONET_DirectSun::     155/528  AOD20  Burjassot                    downloaded   1247.3 kB  
+2026-12-18 11:53:18 ::A012_Get_AERONET_DirectSun::     156/528  AOD20  CIBA                         downloaded      0.0 kB  
+2026-12-18 11:53:21 ::A012_Get_AERONET_DirectSun::     157/528  AOD20  CLUJ_UBB                     downloaded  11105.0 kB  
+2026-12-18 11:53:22 ::A012_Get_AERONET_DirectSun::     158/528  AOD20  Cabo_da_Roca                 downloaded  14612.5 kB  
+2026-12-18 11:53:23 ::A012_Get_AERONET_DirectSun::     159/528  AOD20  Cairo_EMA_2                  downloaded  10326.5 kB  
+2026-12-18 11:53:23 ::A012_Get_AERONET_DirectSun::     160/528  AOD20  Capo_Granitola               downloaded      0.0 kB  
+2026-12-18 11:53:24 ::A012_Get_AERONET_DirectSun::     161/528  AOD20  Cape_San_Juan                downloaded   4425.2 kB  
+2026-12-18 11:53:25 ::A012_Get_AERONET_DirectSun::     162/528  AOD20  CUT-TEPAK                    downloaded  38716.1 kB  
+2026-12-18 11:53:25 ::A012_Get_AERONET_DirectSun::     163/528  AOD20  Capo_Verde                   downloaded      0.0 kB  
+2026-12-18 11:53:29 ::A012_Get_AERONET_DirectSun::     164/528  AOD20  Davos                        downloaded  10876.5 kB  
+2026-12-18 11:53:29 ::A012_Get_AERONET_DirectSun::     165/528  AOD20  Casablanca_Platform          downloaded  18586.2 kB  
+2026-12-18 11:53:29 ::A012_Get_AERONET_DirectSun::     166/528  AOD20  Coruna                       downloaded  19730.5 kB  
+2026-12-18 11:53:29 ::A012_Get_AERONET_DirectSun::     167/528  AOD20  Dakar_Belair                 downloaded  16352.4 kB  
+2026-12-18 11:53:31 ::A012_Get_AERONET_DirectSun::     168/528  AOD20  Eilat                        downloaded      0.0 kB  
+2026-12-18 11:53:32 ::A012_Get_AERONET_DirectSun::     169/528  AOD20  Ersa                         downloaded   2777.9 kB  
+2026-12-18 11:53:32 ::A012_Get_AERONET_DirectSun::     170/528  AOD20  El_Arenosillo                downloaded   4603.6 kB  
+2026-12-18 11:53:33 ::A012_Get_AERONET_DirectSun::     171/528  AOD20  ESP-VLC-ELPALMAR             downloaded  10977.6 kB  
+2026-12-18 11:53:34 ::A012_Get_AERONET_DirectSun::     172/528  AOD20  Evora                        downloaded   4087.9 kB  
+2026-12-18 11:53:35 ::A012_Get_AERONET_DirectSun::     173/528  AOD20  Finokalia-FKL                downloaded    207.8 kB  
+2026-12-18 11:53:35 ::A012_Get_AERONET_DirectSun::     174/528  AOD20  Gozo                         downloaded      0.0 kB  
+2026-12-18 11:53:35 ::A012_Get_AERONET_DirectSun::     175/528  AOD20  FORTH_RSLab                  downloaded   3271.2 kB  
+2026-12-18 11:53:37 ::A012_Get_AERONET_DirectSun::     176/528  AOD20  Garmisch_KIT                 downloaded  10890.7 kB  
+2026-12-18 11:53:39 ::A012_Get_AERONET_DirectSun::     177/528  AOD20  Halifax                      downloaded   6838.7 kB  
+2026-12-18 11:53:39 ::A012_Get_AERONET_DirectSun::     178/528  AOD20  Helmos_NTUA                  downloaded   1015.5 kB  
+2026-12-18 11:53:40 ::A012_Get_AERONET_DirectSun::     179/528  AOD20  Guadiana_UGR_4               downloaded  16036.4 kB  
+2026-12-18 11:53:41 ::A012_Get_AERONET_DirectSun::     180/528  AOD20  Granada                      downloaded  31892.7 kB  
+2026-12-18 11:53:43 ::A012_Get_AERONET_DirectSun::     181/528  AOD20  IER_Cinzana                  downloaded   6309.5 kB  
+2026-12-18 11:53:44 ::A012_Get_AERONET_DirectSun::     182/528  AOD20  HohenpeissenbergDWD          downloaded  17136.9 kB  
+2026-12-18 11:53:44 ::A012_Get_AERONET_DirectSun::     183/528  AOD20  IMAA_Potenza                 downloaded  11234.8 kB  
+2026-12-18 11:53:46 ::A012_Get_AERONET_DirectSun::     184/528  AOD20  IUP_Heidelberg_DE            downloaded   2831.6 kB  
+2026-12-18 11:53:46 ::A012_Get_AERONET_DirectSun::     185/528  AOD20  IMS-METU-ERDEMLI             downloaded  12710.4 kB  
+2026-12-18 11:53:47 ::A012_Get_AERONET_DirectSun::     186/528  AOD20  Ilorin                       downloaded   3964.7 kB  
+2026-12-18 11:53:47 ::A012_Get_AERONET_DirectSun::     187/528  AOD20  Innsbruck_MUI                downloaded   7112.7 kB  
+2026-12-18 11:53:49 ::A012_Get_AERONET_DirectSun::     188/528  AOD20  KAUST_Campus                 downloaded   1230.8 kB  
+2026-12-18 11:53:51 ::A012_Get_AERONET_DirectSun::     189/528  AOD20  KITcube_Bolzano              downloaded   4046.3 kB  
+2026-12-18 11:53:51 ::A012_Get_AERONET_DirectSun::     190/528  AOD20  Ispra                        downloaded  20313.3 kB  
+2026-12-18 11:53:52 ::A012_Get_AERONET_DirectSun::     191/528  AOD20  KLOCX_Kolsass                downloaded   3536.0 kB  
+2026-12-18 11:53:52 ::A012_Get_AERONET_DirectSun::     192/528  AOD20  Kanzelhohe_Obs               downloaded      0.0 kB  
+2026-12-18 11:53:54 ::A012_Get_AERONET_DirectSun::     193/528  AOD20  Izana                        downloaded  46536.5 kB  
+2026-12-18 11:53:55 ::A012_Get_AERONET_DirectSun::     194/528  AOD20  Karlsruhe                    downloaded  10039.0 kB  
+2026-12-18 11:53:55 ::A012_Get_AERONET_DirectSun::     195/528  AOD20  Kosetice_NAOK                downloaded   3447.1 kB  
+2026-12-18 11:53:56 ::A012_Get_AERONET_DirectSun::     196/528  AOD20  Koforidua_ANUC               downloaded   5965.7 kB  
+2026-12-18 11:53:57 ::A012_Get_AERONET_DirectSun::     197/528  AOD20  La_Laguna                    downloaded      0.0 kB  
+2026-12-18 11:53:57 ::A012_Get_AERONET_DirectSun::     198/528  AOD20  LAMTO-STATION                downloaded   3988.2 kB  
+2026-12-18 11:53:59 ::A012_Get_AERONET_DirectSun::     199/528  AOD20  Laegeren                     downloaded      0.0 kB  
+2026-12-18 11:54:00 ::A012_Get_AERONET_DirectSun::     200/528  AOD20  La_Parguera                  downloaded  12053.1 kB  
+2026-12-18 11:54:00 ::A012_Get_AERONET_DirectSun::     201/528  AOD20  Lecce_University             downloaded      0.0 kB  
+2026-12-18 11:54:01 ::A012_Get_AERONET_DirectSun::     202/528  AOD20  Lampedusa                    downloaded   9375.9 kB  
+2026-12-18 11:54:03 ::A012_Get_AERONET_DirectSun::     203/528  AOD20  MAGIC_ORM_La_Palma           downloaded   8482.3 kB  
+2026-12-18 11:54:04 ::A012_Get_AERONET_DirectSun::     204/528  AOD20  LAQUILA_Coppito              downloaded  14000.3 kB  
+2026-12-18 11:54:05 ::A012_Get_AERONET_DirectSun::     205/528  AOD20  Magurele_Inoe                downloaded  12629.4 kB  
+2026-12-18 11:54:07 ::A012_Get_AERONET_DirectSun::     206/528  AOD20  Mainz                        downloaded   5327.7 kB  
+2026-12-18 11:54:07 ::A012_Get_AERONET_DirectSun::     207/528  AOD20  Madrid                       downloaded  28535.8 kB  
+2026-12-18 11:54:07 ::A012_Get_AERONET_DirectSun::     208/528  AOD20  Majadas                      downloaded   5758.5 kB  
+2026-12-18 11:54:08 ::A012_Get_AERONET_DirectSun::     209/528  AOD20  Messina                      downloaded      0.0 kB  
+2026-12-18 11:54:09 ::A012_Get_AERONET_DirectSun::     210/528  AOD20  Marseille_ATMO               downloaded   5566.1 kB  
+2026-12-18 11:54:10 ::A012_Get_AERONET_DirectSun::     211/528  AOD20  Medenine-IRA                 downloaded   6227.5 kB  
+2026-12-18 11:54:11 ::A012_Get_AERONET_DirectSun::     212/528  AOD20  Migal                        downloaded   7941.8 kB  
+2026-12-18 11:54:12 ::A012_Get_AERONET_DirectSun::     213/528  AOD20  Modena                       downloaded   4581.8 kB  
+2026-12-18 11:54:13 ::A012_Get_AERONET_DirectSun::     214/528  AOD20  Mindelo_OSCM                 downloaded  11508.2 kB  
+2026-12-18 11:54:14 ::A012_Get_AERONET_DirectSun::     215/528  AOD20  Moldova                      downloaded   7495.3 kB  
+2026-12-18 11:54:15 ::A012_Get_AERONET_DirectSun::     216/528  AOD20  Momuy_MF                     downloaded   7897.0 kB  
+2026-12-18 11:54:15 ::A012_Get_AERONET_DirectSun::     217/528  AOD20  Mt_Cimone                    downloaded    731.5 kB  
+2026-12-18 11:54:15 ::A012_Get_AERONET_DirectSun::     218/528  AOD20  Munich_University            downloaded      0.0 kB  
+2026-12-18 11:54:16 ::A012_Get_AERONET_DirectSun::     219/528  AOD20  Mont_Joli                    downloaded  11235.9 kB  
+2026-12-18 11:54:20 ::A012_Get_AERONET_DirectSun::     220/528  AOD20  NEON_GUAN                    downloaded  14649.5 kB  
+2026-12-18 11:54:20 ::A012_Get_AERONET_DirectSun::     221/528  AOD20  Napoli_CeSMA                 downloaded  19802.1 kB  
+2026-12-18 11:54:21 ::A012_Get_AERONET_DirectSun::     222/528  AOD20  Murcia                       downloaded  23850.9 kB  
+2026-12-18 11:54:22 ::A012_Get_AERONET_DirectSun::     223/528  AOD20  Ouagadougou                  downloaded      0.0 kB  
+2026-12-18 11:54:23 ::A012_Get_AERONET_DirectSun::     224/528  AOD20  Nimes_Symetrie               downloaded   6433.3 kB  
+2026-12-18 11:54:25 ::A012_Get_AERONET_DirectSun::     225/528  AOD20  OHP_OBSERVATOIRE             downloaded  19923.5 kB  
+2026-12-18 11:54:26 ::A012_Get_AERONET_DirectSun::     226/528  AOD20  Nicosia                      downloaded  25756.1 kB  
+2026-12-18 11:54:26 ::A012_Get_AERONET_DirectSun::     227/528  AOD20  PLOCAN_Tower                 downloaded   5623.6 kB  
+2026-12-18 11:54:28 ::A012_Get_AERONET_DirectSun::     228/528  AOD20  Palaiseau                    downloaded  15224.4 kB  
+2026-12-18 11:54:29 ::A012_Get_AERONET_DirectSun::     229/528  AOD20  Paris                        downloaded   5308.5 kB  
+2026-12-18 11:54:30 ::A012_Get_AERONET_DirectSun::     230/528  AOD20  Palma_de_Mallorca            downloaded  11449.3 kB  
+2026-12-18 11:54:31 ::A012_Get_AERONET_DirectSun::     231/528  AOD20  Palencia                     downloaded  21684.5 kB  
+2026-12-18 11:54:31 ::A012_Get_AERONET_DirectSun::     232/528  AOD20  Payerne                      downloaded   1496.0 kB  
+2026-12-18 11:54:32 ::A012_Get_AERONET_DirectSun::     233/528  AOD20  Pic_du_midi                  downloaded   8358.9 kB  
+2026-12-18 11:54:34 ::A012_Get_AERONET_DirectSun::     234/528  AOD20  Poprad-Ganovce               downloaded  11341.2 kB  
+2026-12-18 11:54:35 ::A012_Get_AERONET_DirectSun::     235/528  AOD20  Ragged_Point                 downloaded  11515.9 kB  
+2026-12-18 11:54:35 ::A012_Get_AERONET_DirectSun::     236/528  AOD20  REIMS_GSMA                   downloaded  17027.2 kB  
+2026-12-18 11:54:38 ::A012_Get_AERONET_DirectSun::     237/528  AOD20  Rome_Tor_Vergata             downloaded   9921.2 kB  
+2026-12-18 11:54:38 ::A012_Get_AERONET_DirectSun::     238/528  AOD20  Rome_La_Sapienza             downloaded  22137.9 kB  
+2026-12-18 11:54:38 ::A012_Get_AERONET_DirectSun::     239/528  AOD20  SEDE_BOKER                   downloaded   2202.4 kB  
+2026-12-18 11:54:39 ::A012_Get_AERONET_DirectSun::     240/528  AOD20  Roque_Muchachos              downloaded   8047.1 kB  
+2026-12-18 11:54:39 ::A012_Get_AERONET_DirectSun::     241/528  AOD20  San_Pietro_Capo              downloaded      0.0 kB  
+2026-12-18 11:54:40 ::A012_Get_AERONET_DirectSun::     242/528  AOD20  Sirmione_Museo_GC            downloaded      0.0 kB  
+2026-12-18 11:54:41 ::A012_Get_AERONET_DirectSun::     243/528  AOD20  Skopje_Macedonia             downloaded      0.0 kB  
+2026-12-18 11:54:44 ::A012_Get_AERONET_DirectSun::     244/528  AOD20  Santa_Cruz_Tenerife          downloaded  23985.2 kB  
+2026-12-18 11:54:44 ::A012_Get_AERONET_DirectSun::     245/528  AOD20  Sterzing_Airfield            downloaded   2659.4 kB  
+2026-12-18 11:54:44 ::A012_Get_AERONET_DirectSun::     246/528  AOD20  Section-7_Platform           downloaded  21164.8 kB  
+2026-12-18 11:54:46 ::A012_Get_AERONET_DirectSun::     247/528  AOD20  Sofia_IEBAS                  downloaded  21794.2 kB  
+2026-12-18 11:54:46 ::A012_Get_AERONET_DirectSun::     248/528  AOD20  Tamanrasset_INM              downloaded      0.0 kB  
+2026-12-18 11:54:46 ::A012_Get_AERONET_DirectSun::     249/528  AOD20  Tabernas_PSA-DLR             downloaded   1042.1 kB  
+2026-12-18 11:54:47 ::A012_Get_AERONET_DirectSun::     250/528  AOD20  Strzyzow                     downloaded   4111.4 kB  
+2026-12-18 11:54:48 ::A012_Get_AERONET_DirectSun::     251/528  AOD20  Toulon                       downloaded      0.0 kB  
+2026-12-18 11:54:51 ::A012_Get_AERONET_DirectSun::     252/528  AOD20  Tel-Aviv_University          downloaded  19655.3 kB  
+2026-12-18 11:54:51 ::A012_Get_AERONET_DirectSun::     253/528  AOD20  Thessaloniki                 downloaded  20316.9 kB  
+2026-12-18 11:54:52 ::A012_Get_AERONET_DirectSun::     254/528  AOD20  Toulouse_MF                  downloaded  11784.5 kB  
+2026-12-18 11:54:52 ::A012_Get_AERONET_DirectSun::     255/528  AOD20  Univ_Milano-Bicocca          downloaded      0.0 kB  
+2026-12-18 11:54:53 ::A012_Get_AERONET_DirectSun::     256/528  AOD20  Timisoara                    downloaded   5636.3 kB  
+2026-12-18 11:54:54 ::A012_Get_AERONET_DirectSun::     257/528  AOD20  Weizmann_Institute           downloaded      0.0 kB  
+2026-12-18 11:54:55 ::A012_Get_AERONET_DirectSun::     258/528  AOD20  Tudor_Hill                   downloaded  11725.3 kB  
+2026-12-18 11:54:56 ::A012_Get_AERONET_DirectSun::     259/528  AOD20  Yevpatoria                   downloaded      4.0 kB  
+2026-12-18 11:54:57 ::A012_Get_AERONET_DirectSun::     260/528  AOD20  Vienna_BOKU                  downloaded  10139.4 kB  
+2026-12-18 11:54:58 ::A012_Get_AERONET_DirectSun::     261/528  AOD20  Zinder_Airport               downloaded      0.0 kB  
+2026-12-18 11:54:58 ::A012_Get_AERONET_DirectSun::     262/528  AOD20  Valladolid                   downloaded  21504.9 kB  
+2026-12-18 11:54:59 ::A012_Get_AERONET_DirectSun::     263/528  AOD20  Zaragoza                     downloaded  17103.2 kB  
+2026-12-18 11:55:00 ::A012_Get_AERONET_DirectSun::     264/528  AOD20  Zugspitze_KIT                downloaded   6381.1 kB  
+2026-12-18 11:55:02 ::A012_Get_AERONET_DirectSun::     265/528  SDA15  AAU_Jackros_ET               downloaded   7150.9 kB  
+2026-12-18 11:55:03 ::A012_Get_AERONET_DirectSun::     266/528  SDA15  AAOT                         downloaded  13775.8 kB  
+2026-12-18 11:55:03 ::A012_Get_AERONET_DirectSun::     267/528  SDA15  ALERIA_MF                    downloaded  11099.9 kB  
+2026-12-18 11:55:04 ::A012_Get_AERONET_DirectSun::     268/528  SDA15  ARM_Graciosa                 downloaded   5237.0 kB  
+2026-12-18 11:55:06 ::A012_Get_AERONET_DirectSun::     269/528  SDA15  ATHENS_NTUA                  downloaded  17743.8 kB  
+2026-12-18 11:55:07 ::A012_Get_AERONET_DirectSun::     270/528  SDA15  AgiaGalini_AUTH              downloaded   6189.7 kB  
+2026-12-18 11:55:07 ::A012_Get_AERONET_DirectSun::     271/528  SDA15  AgiaMarina_Xyliatou          downloaded   8632.0 kB  
+2026-12-18 11:55:08 ::A012_Get_AERONET_DirectSun::     272/528  SDA15  Agen_Palissy                 downloaded   6060.2 kB  
+2026-12-18 11:55:09 ::A012_Get_AERONET_DirectSun::     273/528  SDA15  Aire_sur_Adour_MF            downloaded   2648.8 kB  
+2026-12-18 11:55:10 ::A012_Get_AERONET_DirectSun::     274/528  SDA15  Antikythera_NOA              downloaded   5013.2 kB  
+2026-12-18 11:55:10 ::A012_Get_AERONET_DirectSun::     275/528  SDA15  Aosta                        downloaded   5083.0 kB  
+2026-12-18 11:55:11 ::A012_Get_AERONET_DirectSun::     276/528  SDA15  Apulian_Tavoliere            downloaded    464.8 kB  
+2026-12-18 11:55:13 ::A012_Get_AERONET_DirectSun::     277/528  SDA15  Arcachon                     downloaded   3998.3 kB  
+2026-12-18 11:55:13 ::A012_Get_AERONET_DirectSun::     278/528  SDA15  Aras_de_los_Olmos            downloaded   8703.7 kB  
+2026-12-18 11:55:14 ::A012_Get_AERONET_DirectSun::     279/528  SDA15  Aubiere_LAMP                 downloaded   9231.6 kB  
+2026-12-18 11:55:15 ::A012_Get_AERONET_DirectSun::     280/528  SDA15  Badajoz                      downloaded  18541.7 kB  
+2026-12-18 11:55:15 ::A012_Get_AERONET_DirectSun::     281/528  SDA15  Banizoumbou                  downloaded   1035.9 kB  
+2026-12-18 11:55:16 ::A012_Get_AERONET_DirectSun::     282/528  SDA15  Bambey-ISRA                  downloaded   3829.2 kB  
+2026-12-18 11:55:18 ::A012_Get_AERONET_DirectSun::     283/528  SDA15  Brno_Airport                 downloaded    188.6 kB  
+2026-12-18 11:55:18 ::A012_Get_AERONET_DirectSun::     284/528  SDA15  Barcelona                    downloaded  10605.5 kB  
+2026-12-18 11:55:18 ::A012_Get_AERONET_DirectSun::     285/528  SDA15  Brest_MF                     downloaded   4190.6 kB  
+2026-12-18 11:55:20 ::A012_Get_AERONET_DirectSun::     286/528  SDA15  CATUC_Bamenda                downloaded    196.4 kB  
+2026-12-18 11:55:21 ::A012_Get_AERONET_DirectSun::     287/528  SDA15  CIBA                         downloaded    712.1 kB  
+2026-12-18 11:55:22 ::A012_Get_AERONET_DirectSun::     288/528  SDA15  Burjassot                    downloaded  19447.1 kB  
+2026-12-18 11:55:22 ::A012_Get_AERONET_DirectSun::     289/528  SDA15  CLUJ_UBB                     downloaded   7596.2 kB  
+2026-12-18 11:55:25 ::A012_Get_AERONET_DirectSun::     290/528  SDA15  Cabo_da_Roca                 downloaded  10170.1 kB  
+2026-12-18 11:55:26 ::A012_Get_AERONET_DirectSun::     291/528  SDA15  CUT-TEPAK                    downloaded  25978.7 kB  
+2026-12-18 11:55:26 ::A012_Get_AERONET_DirectSun::     292/528  SDA15  Cape_San_Juan                downloaded   7325.0 kB  
+2026-12-18 11:55:29 ::A012_Get_AERONET_DirectSun::     293/528  SDA15  Capo_Verde                   downloaded   6298.0 kB  
+2026-12-18 11:55:29 ::A012_Get_AERONET_DirectSun::     294/528  SDA15  Capo_Granitola               downloaded  13834.1 kB  
+2026-12-18 11:55:30 ::A012_Get_AERONET_DirectSun::     295/528  SDA15  Casablanca_Platform          downloaded  12070.8 kB  
+2026-12-18 11:55:33 ::A012_Get_AERONET_DirectSun::     296/528  SDA15  Dakar_Belair                 downloaded  10983.0 kB  
+2026-12-18 11:55:33 ::A012_Get_AERONET_DirectSun::     297/528  SDA15  Coruna                       downloaded  12684.3 kB  
+2026-12-18 11:55:33 ::A012_Get_AERONET_DirectSun::     298/528  SDA15  Davos                        downloaded   8939.8 kB  
+2026-12-18 11:55:35 ::A012_Get_AERONET_DirectSun::     299/528  SDA15  Eilat                        downloaded      0.0 kB  
+2026-12-18 11:55:37 ::A012_Get_AERONET_DirectSun::     300/528  SDA15  ESP-VLC-ELPALMAR             downloaded  11034.3 kB  
+2026-12-18 11:55:37 ::A012_Get_AERONET_DirectSun::     301/528  SDA15  Ersa                         downloaded   1772.4 kB  
+2026-12-18 11:55:39 ::A012_Get_AERONET_DirectSun::     302/528  SDA15  El_Arenosillo                downloaded  23221.4 kB  
+2026-12-18 11:55:41 ::A012_Get_AERONET_DirectSun::     303/528  SDA15  Evora                        downloaded  10471.9 kB  
+2026-12-18 11:55:42 ::A012_Get_AERONET_DirectSun::     304/528  SDA15  FORTH_RSLab                  downloaded  13557.2 kB  
+2026-12-18 11:55:42 ::A012_Get_AERONET_DirectSun::     305/528  SDA15  Finokalia-FKL                downloaded   8123.1 kB  
+2026-12-18 11:55:44 ::A012_Get_AERONET_DirectSun::     306/528  SDA15  Garmisch_KIT                 downloaded   7126.4 kB  
+2026-12-18 11:55:44 ::A012_Get_AERONET_DirectSun::     307/528  SDA15  Gozo                         downloaded   2330.1 kB  
+2026-12-18 11:55:48 ::A012_Get_AERONET_DirectSun::     308/528  SDA15  Granada                      downloaded  21880.9 kB  
+2026-12-18 11:55:48 ::A012_Get_AERONET_DirectSun::     309/528  SDA15  Halifax                      downloaded   6625.2 kB  
+2026-12-18 11:55:48 ::A012_Get_AERONET_DirectSun::     310/528  SDA15  Guadiana_UGR_4               downloaded  10529.1 kB  
+2026-12-18 11:55:50 ::A012_Get_AERONET_DirectSun::     311/528  SDA15  Cairo_EMA_2                  downloaded   7202.0 kB  
+2026-12-18 11:55:50 ::A012_Get_AERONET_DirectSun::     312/528  SDA15  Helmos_NTUA                  downloaded    663.6 kB  
+2026-12-18 11:55:51 ::A012_Get_AERONET_DirectSun::     313/528  SDA15  IER_Cinzana                  downloaded   5418.8 kB  
+2026-12-18 11:55:52 ::A012_Get_AERONET_DirectSun::     314/528  SDA15  HohenpeissenbergDWD          downloaded  11290.1 kB  
+2026-12-18 11:55:53 ::A012_Get_AERONET_DirectSun::     315/528  SDA15  IMAA_Potenza                 downloaded   7561.6 kB  
+2026-12-18 11:55:54 ::A012_Get_AERONET_DirectSun::     316/528  SDA15  IUP_Heidelberg_DE            downloaded   1863.1 kB  
+2026-12-18 11:55:54 ::A012_Get_AERONET_DirectSun::     317/528  SDA15  IMS-METU-ERDEMLI             downloaded  11931.8 kB  
+2026-12-18 11:55:55 ::A012_Get_AERONET_DirectSun::     318/528  SDA15  Ilorin                       downloaded   2860.3 kB  
+2026-12-18 11:55:56 ::A012_Get_AERONET_DirectSun::     319/528  SDA15  Innsbruck_MUI                downloaded   4660.1 kB  
+2026-12-18 11:55:59 ::A012_Get_AERONET_DirectSun::     320/528  SDA15  Ispra                        downloaded  13166.7 kB  
+2026-12-18 11:55:59 ::A012_Get_AERONET_DirectSun::     321/528  SDA15  KITcube_Bolzano              downloaded   2656.8 kB  
+2026-12-18 11:56:00 ::A012_Get_AERONET_DirectSun::     322/528  SDA15  Izana                        downloaded  26971.9 kB  
+2026-12-18 11:56:01 ::A012_Get_AERONET_DirectSun::     323/528  SDA15  KAUST_Campus                 downloaded  15906.8 kB  
+2026-12-18 11:56:02 ::A012_Get_AERONET_DirectSun::     324/528  SDA15  KLOCX_Kolsass                downloaded   2317.0 kB  
+2026-12-18 11:56:02 ::A012_Get_AERONET_DirectSun::     325/528  SDA15  Kanzelhohe_Obs               downloaded    563.0 kB  
+2026-12-18 11:56:04 ::A012_Get_AERONET_DirectSun::     326/528  SDA15  Karlsruhe                    downloaded   6415.7 kB  
+2026-12-18 11:56:04 ::A012_Get_AERONET_DirectSun::     327/528  SDA15  Koforidua_ANUC               downloaded   4932.7 kB  
+2026-12-18 11:56:04 ::A012_Get_AERONET_DirectSun::     328/528  SDA15  Kosetice_NAOK                downloaded   2260.6 kB  
+2026-12-18 11:56:05 ::A012_Get_AERONET_DirectSun::     329/528  SDA15  LAMTO-STATION                downloaded   2591.2 kB  
+2026-12-18 11:56:05 ::A012_Get_AERONET_DirectSun::     330/528  SDA15  La_Laguna                    downloaded      0.0 kB  
+2026-12-18 11:56:07 ::A012_Get_AERONET_DirectSun::     331/528  SDA15  Laegeren                     downloaded   1182.3 kB  
+2026-12-18 11:56:07 ::A012_Get_AERONET_DirectSun::     332/528  SDA15  LAQUILA_Coppito              downloaded   9197.6 kB  
+2026-12-18 11:56:08 ::A012_Get_AERONET_DirectSun::     333/528  SDA15  La_Parguera                  downloaded  12187.6 kB  
+2026-12-18 11:56:09 ::A012_Get_AERONET_DirectSun::     334/528  SDA15  Lecce_University             downloaded    158.5 kB  
+2026-12-18 11:56:10 ::A012_Get_AERONET_DirectSun::     335/528  SDA15  Lampedusa                    downloaded  16226.0 kB  
+2026-12-18 11:56:10 ::A012_Get_AERONET_DirectSun::     336/528  SDA15  MAGIC_ORM_La_Palma           downloaded   5579.7 kB  
+2026-12-18 11:56:13 ::A012_Get_AERONET_DirectSun::     337/528  SDA15  Mainz                        downloaded   3452.7 kB  
+2026-12-18 11:56:14 ::A012_Get_AERONET_DirectSun::     338/528  SDA15  Magurele_Inoe                downloaded   8271.5 kB  
+2026-12-18 11:56:15 ::A012_Get_AERONET_DirectSun::     339/528  SDA15  Majadas                      downloaded  11478.4 kB  
+2026-12-18 11:56:15 ::A012_Get_AERONET_DirectSun::     340/528  SDA15  Madrid                       downloaded  18392.1 kB  
+2026-12-18 11:56:16 ::A012_Get_AERONET_DirectSun::     341/528  SDA15  Messina                      downloaded     65.8 kB  
+2026-12-18 11:56:17 ::A012_Get_AERONET_DirectSun::     342/528  SDA15  Marseille_ATMO               downloaded   3641.9 kB  
+2026-12-18 11:56:17 ::A012_Get_AERONET_DirectSun::     343/528  SDA15  Medenine-IRA                 downloaded   4078.1 kB  
+2026-12-18 11:56:18 ::A012_Get_AERONET_DirectSun::     344/528  SDA15  Migal                        downloaded   5758.7 kB  
+2026-12-18 11:56:20 ::A012_Get_AERONET_DirectSun::     345/528  SDA15  Modena                       downloaded   2977.9 kB  
+2026-12-18 11:56:20 ::A012_Get_AERONET_DirectSun::     346/528  SDA15  Mindelo_OSCM                 downloaded   7527.1 kB  
+2026-12-18 11:56:21 ::A012_Get_AERONET_DirectSun::     347/528  SDA15  Moldova                      downloaded   8324.7 kB  
+2026-12-18 11:56:21 ::A012_Get_AERONET_DirectSun::     348/528  SDA15  Momuy_MF                     downloaded   5150.8 kB  
+2026-12-18 11:56:22 ::A012_Get_AERONET_DirectSun::     349/528  SDA15  Mt_Cimone                    downloaded    482.8 kB  
+2026-12-18 11:56:23 ::A012_Get_AERONET_DirectSun::     350/528  SDA15  Mont_Joli                    downloaded   7646.1 kB  
+2026-12-18 11:56:24 ::A012_Get_AERONET_DirectSun::     351/528  SDA15  Munich_University            downloaded   6561.2 kB  
+2026-12-18 11:56:26 ::A012_Get_AERONET_DirectSun::     352/528  SDA15  Murcia                       downloaded  15330.7 kB  
+2026-12-18 11:56:27 ::A012_Get_AERONET_DirectSun::     353/528  SDA15  NEON_GUAN                    downloaded   9570.8 kB  
+2026-12-18 11:56:27 ::A012_Get_AERONET_DirectSun::     354/528  SDA15  Napoli_CeSMA                 downloaded  12958.1 kB  
+2026-12-18 11:56:29 ::A012_Get_AERONET_DirectSun::     355/528  SDA15  Nicosia                      downloaded  16791.5 kB  
+2026-12-18 11:56:29 ::A012_Get_AERONET_DirectSun::     356/528  SDA15  Ouagadougou                  downloaded      0.0 kB  
+2026-12-18 11:56:29 ::A012_Get_AERONET_DirectSun::     357/528  SDA15  Nimes_Symetrie               downloaded   4207.9 kB  
+2026-12-18 11:56:31 ::A012_Get_AERONET_DirectSun::     358/528  SDA15  OHP_OBSERVATOIRE             downloaded  13087.9 kB  
+2026-12-18 11:56:33 ::A012_Get_AERONET_DirectSun::     359/528  SDA15  PLOCAN_Tower                 downloaded   4690.8 kB  
+2026-12-18 11:56:34 ::A012_Get_AERONET_DirectSun::     360/528  SDA15  Palencia                     downloaded  14924.4 kB  
+2026-12-18 11:56:34 ::A012_Get_AERONET_DirectSun::     361/528  SDA15  Palma_de_Mallorca            downloaded   7503.7 kB  
+2026-12-18 11:56:36 ::A012_Get_AERONET_DirectSun::     362/528  SDA15  Paris                        downloaded   3443.7 kB  
+2026-12-18 11:56:36 ::A012_Get_AERONET_DirectSun::     363/528  SDA15  Palaiseau                    downloaded  10127.9 kB  
+2026-12-18 11:56:37 ::A012_Get_AERONET_DirectSun::     364/528  SDA15  Pic_du_midi                  downloaded   5028.0 kB  
+2026-12-18 11:56:38 ::A012_Get_AERONET_DirectSun::     365/528  SDA15  Payerne                      downloaded  10129.9 kB  
+2026-12-18 11:56:39 ::A012_Get_AERONET_DirectSun::     366/528  SDA15  Poprad-Ganovce               downloaded   7436.7 kB  
+2026-12-18 11:56:40 ::A012_Get_AERONET_DirectSun::     367/528  SDA15  REIMS_GSMA                   downloaded  11111.5 kB  
+2026-12-18 11:56:41 ::A012_Get_AERONET_DirectSun::     368/528  SDA15  Ragged_Point                 downloaded   7546.9 kB  
+2026-12-18 11:56:42 ::A012_Get_AERONET_DirectSun::     369/528  SDA15  Rome_La_Sapienza             downloaded  14546.6 kB  
+2026-12-18 11:56:43 ::A012_Get_AERONET_DirectSun::     370/528  SDA15  Roque_Muchachos              downloaded   5212.7 kB  
+2026-12-18 11:56:44 ::A012_Get_AERONET_DirectSun::     371/528  SDA15  Rome_Tor_Vergata             downloaded  18772.5 kB  
+2026-12-18 11:56:45 ::A012_Get_AERONET_DirectSun::     372/528  SDA15  San_Pietro_Capo              downloaded    934.5 kB  
+2026-12-18 11:56:45 ::A012_Get_AERONET_DirectSun::     373/528  SDA15  SEDE_BOKER                   downloaded  16499.2 kB  
+2026-12-18 11:56:46 ::A012_Get_AERONET_DirectSun::     374/528  SDA15  Sirmione_Museo_GC            downloaded      3.0 kB  
+2026-12-18 11:56:48 ::A012_Get_AERONET_DirectSun::     375/528  SDA15  Santa_Cruz_Tenerife          downloaded  15804.8 kB  
+2026-12-18 11:56:48 ::A012_Get_AERONET_DirectSun::     376/528  SDA15  Skopje_Macedonia             downloaded    959.9 kB  
+2026-12-18 11:56:49 ::A012_Get_AERONET_DirectSun::     377/528  SDA15  Section-7_Platform           downloaded  13944.8 kB  
+2026-12-18 11:56:51 ::A012_Get_AERONET_DirectSun::     378/528  SDA15  Sofia_IEBAS                  downloaded  15869.9 kB  
+2026-12-18 11:56:51 ::A012_Get_AERONET_DirectSun::     379/528  SDA15  Sterzing_Airfield            downloaded   1745.5 kB  
+2026-12-18 11:56:51 ::A012_Get_AERONET_DirectSun::     380/528  SDA15  Strzyzow                     downloaded   2677.2 kB  
+2026-12-18 11:56:51 ::A012_Get_AERONET_DirectSun::     381/528  SDA15  Tabernas_PSA-DLR             downloaded    684.8 kB  
+2026-12-18 11:56:55 ::A012_Get_AERONET_DirectSun::     382/528  SDA15  Thessaloniki                 downloaded  13270.5 kB  
+2026-12-18 11:56:55 ::A012_Get_AERONET_DirectSun::     383/528  SDA15  Tel-Aviv_University          downloaded  12950.5 kB  
+2026-12-18 11:56:55 ::A012_Get_AERONET_DirectSun::     384/528  SDA15  Timisoara                    downloaded   3678.5 kB  
+2026-12-18 11:56:56 ::A012_Get_AERONET_DirectSun::     385/528  SDA15  Tamanrasset_INM              downloaded  16905.7 kB  
+2026-12-18 11:56:59 ::A012_Get_AERONET_DirectSun::     386/528  SDA15  Univ_Milano-Bicocca          downloaded   4998.1 kB  
+2026-12-18 11:57:02 ::A012_Get_AERONET_DirectSun::     387/528  SDA15  Toulon                       downloaded      0.0 kB  
+2026-12-18 11:57:03 ::A012_Get_AERONET_DirectSun::     388/528  SDA15  Valladolid                   downloaded  14046.1 kB  
+2026-12-18 11:57:04 ::A012_Get_AERONET_DirectSun::     389/528  SDA15  Tudor_Hill                   downloaded   7667.0 kB  
+2026-12-18 11:57:05 ::A012_Get_AERONET_DirectSun::     390/528  SDA15  Vienna_BOKU                  downloaded   6622.5 kB  
+2026-12-18 11:57:05 ::A012_Get_AERONET_DirectSun::     391/528  SDA15  Toulouse_MF                  downloaded   7878.0 kB  
+2026-12-18 11:57:05 ::A012_Get_AERONET_DirectSun::     392/528  SDA15  Yevpatoria                   downloaded      3.1 kB  
+2026-12-18 11:57:07 ::A012_Get_AERONET_DirectSun::     393/528  SDA15  Weizmann_Institute           downloaded   7214.2 kB  
+2026-12-18 11:57:08 ::A012_Get_AERONET_DirectSun::     394/528  SDA15  Zinder_Airport               downloaded   3047.0 kB  
+2026-12-18 11:57:09 ::A012_Get_AERONET_DirectSun::     395/528  SDA15  Zugspitze_KIT                downloaded   4129.6 kB  
+2026-12-18 11:57:09 ::A012_Get_AERONET_DirectSun::     396/528  SDA15  Zaragoza                     downloaded  11310.3 kB  
+2026-12-18 11:57:11 ::A012_Get_AERONET_DirectSun::     397/528  SDA20  AAOT                         downloaded  13881.0 kB  
+2026-12-18 11:57:11 ::A012_Get_AERONET_DirectSun::     398/528  SDA20  AAU_Jackros_ET               downloaded   7151.0 kB  
+2026-12-18 11:57:12 ::A012_Get_AERONET_DirectSun::     399/528  SDA20  ALERIA_MF                    downloaded   9008.8 kB  
+2026-12-18 11:57:13 ::A012_Get_AERONET_DirectSun::     400/528  SDA20  ARM_Graciosa                 downloaded   5213.7 kB  
+2026-12-18 11:57:13 ::A012_Get_AERONET_DirectSun::     401/528  SDA20  Agen_Palissy                 downloaded      0.0 kB  
+2026-12-18 11:57:16 ::A012_Get_AERONET_DirectSun::     402/528  SDA20  ATHENS_NTUA                  downloaded  17740.3 kB  
+2026-12-18 11:57:16 ::A012_Get_AERONET_DirectSun::     403/528  SDA20  Aire_sur_Adour_MF            downloaded   2657.6 kB  
+2026-12-18 11:57:17 ::A012_Get_AERONET_DirectSun::     404/528  SDA20  AgiaGalini_AUTH              downloaded   6199.6 kB  
+2026-12-18 11:57:17 ::A012_Get_AERONET_DirectSun::     405/528  SDA20  AgiaMarina_Xyliatou          downloaded   8115.3 kB  
+2026-12-18 11:57:19 ::A012_Get_AERONET_DirectSun::     406/528  SDA20  Apulian_Tavoliere            downloaded    261.7 kB  
+2026-12-18 11:57:19 ::A012_Get_AERONET_DirectSun::     407/528  SDA20  Antikythera_NOA              downloaded   5018.9 kB  
+2026-12-18 11:57:19 ::A012_Get_AERONET_DirectSun::     408/528  SDA20  Aosta                        downloaded   4993.2 kB  
+2026-12-18 11:57:19 ::A012_Get_AERONET_DirectSun::     409/528  SDA20  Aras_de_los_Olmos            downloaded   1282.7 kB  
+2026-12-18 11:57:22 ::A012_Get_AERONET_DirectSun::     410/528  SDA20  Arcachon                     downloaded   3874.3 kB  
+2026-12-18 11:57:22 ::A012_Get_AERONET_DirectSun::     411/528  SDA20  Bambey-ISRA                  downloaded   3043.1 kB  
+2026-12-18 11:57:23 ::A012_Get_AERONET_DirectSun::     412/528  SDA20  Aubiere_LAMP                 downloaded   8736.8 kB  
+2026-12-18 11:57:23 ::A012_Get_AERONET_DirectSun::     413/528  SDA20  Banizoumbou                  downloaded      0.0 kB  
+2026-12-18 11:57:24 ::A012_Get_AERONET_DirectSun::     414/528  SDA20  Badajoz                      downloaded  18653.6 kB  
+2026-12-18 11:57:25 ::A012_Get_AERONET_DirectSun::     415/528  SDA20  Brno_Airport                 downloaded      0.0 kB  
+2026-12-18 11:57:26 ::A012_Get_AERONET_DirectSun::     416/528  SDA20  Brest_MF                     downloaded   4192.1 kB  
+2026-12-18 11:57:26 ::A012_Get_AERONET_DirectSun::     417/528  SDA20  Barcelona                    downloaded  10620.3 kB  
+2026-12-18 11:57:27 ::A012_Get_AERONET_DirectSun::     418/528  SDA20  Burjassot                    downloaded    813.7 kB  
+2026-12-18 11:57:27 ::A012_Get_AERONET_DirectSun::     419/528  SDA20  CATUC_Bamenda                downloaded      2.3 kB  
+2026-12-18 11:57:28 ::A012_Get_AERONET_DirectSun::     420/528  SDA20  CIBA                         downloaded      0.0 kB  
+2026-12-18 11:57:30 ::A012_Get_AERONET_DirectSun::     421/528  SDA20  CLUJ_UBB                     downloaded   7239.2 kB  
+2026-12-18 11:57:31 ::A012_Get_AERONET_DirectSun::     422/528  SDA20  Cabo_da_Roca                 downloaded   9531.7 kB  
+2026-12-18 11:57:31 ::A012_Get_AERONET_DirectSun::     423/528  SDA20  Cairo_EMA_2                  downloaded   6750.3 kB  
+2026-12-18 11:57:32 ::A012_Get_AERONET_DirectSun::     424/528  SDA20  Capo_Granitola               downloaded      0.0 kB  
+2026-12-18 11:57:33 ::A012_Get_AERONET_DirectSun::     425/528  SDA20  Capo_Verde                   downloaded      0.0 kB  
+2026-12-18 11:57:33 ::A012_Get_AERONET_DirectSun::     426/528  SDA20  Cape_San_Juan                downloaded   2896.1 kB  
+2026-12-18 11:57:33 ::A012_Get_AERONET_DirectSun::     427/528  SDA20  CUT-TEPAK                    downloaded  25263.2 kB  
+2026-12-18 11:57:36 ::A012_Get_AERONET_DirectSun::     428/528  SDA20  Casablanca_Platform          downloaded  12284.5 kB  
+2026-12-18 11:57:37 ::A012_Get_AERONET_DirectSun::     429/528  SDA20  Davos                        downloaded   7095.5 kB  
+2026-12-18 11:57:37 ::A012_Get_AERONET_DirectSun::     430/528  SDA20  Coruna                       downloaded  12704.1 kB  
+2026-12-18 11:57:37 ::A012_Get_AERONET_DirectSun::     431/528  SDA20  Dakar_Belair                 downloaded  10674.5 kB  
+2026-12-18 11:57:39 ::A012_Get_AERONET_DirectSun::     432/528  SDA20  Eilat                        downloaded      0.0 kB  
+2026-12-18 11:57:40 ::A012_Get_AERONET_DirectSun::     433/528  SDA20  ESP-VLC-ELPALMAR             downloaded   7206.2 kB  
+2026-12-18 11:57:40 ::A012_Get_AERONET_DirectSun::     434/528  SDA20  El_Arenosillo                downloaded   3007.7 kB  
+2026-12-18 11:57:40 ::A012_Get_AERONET_DirectSun::     435/528  SDA20  Ersa                         downloaded   1802.7 kB  
+2026-12-18 11:57:41 ::A012_Get_AERONET_DirectSun::     436/528  SDA20  Evora                        downloaded   2660.6 kB  
+2026-12-18 11:57:42 ::A012_Get_AERONET_DirectSun::     437/528  SDA20  Finokalia-FKL                downloaded    136.4 kB  
+2026-12-18 11:57:43 ::A012_Get_AERONET_DirectSun::     438/528  SDA20  FORTH_RSLab                  downloaded   2149.4 kB  
+2026-12-18 11:57:43 ::A012_Get_AERONET_DirectSun::     439/528  SDA20  Gozo                         downloaded      0.0 kB  
+2026-12-18 11:57:44 ::A012_Get_AERONET_DirectSun::     440/528  SDA20  Garmisch_KIT                 downloaded   7127.4 kB  
+2026-12-18 11:57:46 ::A012_Get_AERONET_DirectSun::     441/528  SDA20  Helmos_NTUA                  downloaded    662.9 kB  
+2026-12-18 11:57:46 ::A012_Get_AERONET_DirectSun::     442/528  SDA20  Halifax                      downloaded   4399.2 kB  
+2026-12-18 11:57:47 ::A012_Get_AERONET_DirectSun::     443/528  SDA20  Guadiana_UGR_4               downloaded  10528.1 kB  
+2026-12-18 11:57:47 ::A012_Get_AERONET_DirectSun::     444/528  SDA20  Granada                      downloaded  20596.4 kB  
+2026-12-18 11:57:50 ::A012_Get_AERONET_DirectSun::     445/528  SDA20  IER_Cinzana                  downloaded   4098.2 kB  
+2026-12-18 11:57:51 ::A012_Get_AERONET_DirectSun::     446/528  SDA20  IMAA_Potenza                 downloaded   7349.5 kB  
+2026-12-18 11:57:51 ::A012_Get_AERONET_DirectSun::     447/528  SDA20  HohenpeissenbergDWD          downloaded  11303.7 kB  
+2026-12-18 11:57:51 ::A012_Get_AERONET_DirectSun::     448/528  SDA20  IMS-METU-ERDEMLI             downloaded   8347.8 kB  
+2026-12-18 11:57:53 ::A012_Get_AERONET_DirectSun::     449/528  SDA20  IUP_Heidelberg_DE            downloaded   1863.0 kB  
+2026-12-18 11:57:54 ::A012_Get_AERONET_DirectSun::     450/528  SDA20  Ilorin                       downloaded   2572.3 kB  
+2026-12-18 11:57:54 ::A012_Get_AERONET_DirectSun::     451/528  SDA20  Innsbruck_MUI                downloaded   4660.0 kB  
+2026-12-18 11:57:55 ::A012_Get_AERONET_DirectSun::     452/528  SDA20  Ispra                        downloaded  13212.4 kB  
+2026-12-18 11:57:56 ::A012_Get_AERONET_DirectSun::     453/528  SDA20  KAUST_Campus                 downloaded    805.0 kB  
+2026-12-18 11:57:57 ::A012_Get_AERONET_DirectSun::     454/528  SDA20  KITcube_Bolzano              downloaded   2656.0 kB  
+2026-12-18 11:57:58 ::A012_Get_AERONET_DirectSun::     455/528  SDA20  Kanzelhohe_Obs               downloaded      0.0 kB  
+2026-12-18 11:57:58 ::A012_Get_AERONET_DirectSun::     456/528  SDA20  KLOCX_Kolsass                downloaded   2317.0 kB  
+2026-12-18 11:57:59 ::A012_Get_AERONET_DirectSun::     457/528  SDA20  Izana                        downloaded  30915.4 kB  
+2026-12-18 11:58:00 ::A012_Get_AERONET_DirectSun::     458/528  SDA20  Karlsruhe                    downloaded   5979.0 kB  
+2026-12-18 11:58:01 ::A012_Get_AERONET_DirectSun::     459/528  SDA20  Koforidua_ANUC               downloaded   3854.4 kB  
+2026-12-18 11:58:01 ::A012_Get_AERONET_DirectSun::     460/528  SDA20  Kosetice_NAOK                downloaded   2258.4 kB  
+2026-12-18 11:58:02 ::A012_Get_AERONET_DirectSun::     461/528  SDA20  LAMTO-STATION                downloaded   2608.9 kB  
+2026-12-18 11:58:02 ::A012_Get_AERONET_DirectSun::     462/528  SDA20  La_Laguna                    downloaded      0.0 kB  
+2026-12-18 11:58:04 ::A012_Get_AERONET_DirectSun::     463/528  SDA20  LAQUILA_Coppito              downloaded   9190.3 kB  
+2026-12-18 11:58:04 ::A012_Get_AERONET_DirectSun::     464/528  SDA20  Laegeren                     downloaded      0.0 kB  
+2026-12-18 11:58:05 ::A012_Get_AERONET_DirectSun::     465/528  SDA20  La_Parguera                  downloaded   7873.3 kB  
+2026-12-18 11:58:05 ::A012_Get_AERONET_DirectSun::     466/528  SDA20  Lecce_University             downloaded      0.0 kB  
+2026-12-18 11:58:07 ::A012_Get_AERONET_DirectSun::     467/528  SDA20  Lampedusa                    downloaded   6122.4 kB  
+2026-12-18 11:58:07 ::A012_Get_AERONET_DirectSun::     468/528  SDA20  MAGIC_ORM_La_Palma           downloaded   5659.3 kB  
+2026-12-18 11:58:10 ::A012_Get_AERONET_DirectSun::     469/528  SDA20  Madrid                       downloaded  18452.5 kB  
+2026-12-18 11:58:10 ::A012_Get_AERONET_DirectSun::     470/528  SDA20  Mainz                        downloaded   3457.0 kB  
+2026-12-18 11:58:10 ::A012_Get_AERONET_DirectSun::     471/528  SDA20  Majadas                      downloaded   3751.0 kB  
+2026-12-18 11:58:11 ::A012_Get_AERONET_DirectSun::     472/528  SDA20  Magurele_Inoe                downloaded   8272.3 kB  
+2026-12-18 11:58:12 ::A012_Get_AERONET_DirectSun::     473/528  SDA20  Messina                      downloaded      0.0 kB  
+2026-12-18 11:58:12 ::A012_Get_AERONET_DirectSun::     474/528  SDA20  Marseille_ATMO               downloaded   3646.4 kB  
+2026-12-18 11:58:13 ::A012_Get_AERONET_DirectSun::     475/528  SDA20  Medenine-IRA                 downloaded   4085.5 kB  
+2026-12-18 11:58:15 ::A012_Get_AERONET_DirectSun::     476/528  SDA20  Migal                        downloaded   5163.3 kB  
+2026-12-18 11:58:15 ::A012_Get_AERONET_DirectSun::     477/528  SDA20  Modena                       downloaded   2976.5 kB  
+2026-12-18 11:58:16 ::A012_Get_AERONET_DirectSun::     478/528  SDA20  Mindelo_OSCM                 downloaded   7332.6 kB  
+2026-12-18 11:58:16 ::A012_Get_AERONET_DirectSun::     479/528  SDA20  Moldova                      downloaded   4883.1 kB  
+2026-12-18 11:58:18 ::A012_Get_AERONET_DirectSun::     480/528  SDA20  Momuy_MF                     downloaded   5145.7 kB  
+2026-12-18 11:58:18 ::A012_Get_AERONET_DirectSun::     481/528  SDA20  Mt_Cimone                    downloaded    484.1 kB  
+2026-12-18 11:58:18 ::A012_Get_AERONET_DirectSun::     482/528  SDA20  Munich_University            downloaded      0.0 kB  
+2026-12-18 11:58:19 ::A012_Get_AERONET_DirectSun::     483/528  SDA20  Mont_Joli                    downloaded   7316.9 kB  
+2026-12-18 11:58:22 ::A012_Get_AERONET_DirectSun::     484/528  SDA20  NEON_GUAN                    downloaded   9561.6 kB  
+2026-12-18 11:58:22 ::A012_Get_AERONET_DirectSun::     485/528  SDA20  Napoli_CeSMA                 downloaded  12959.0 kB  
+2026-12-18 11:58:22 ::A012_Get_AERONET_DirectSun::     486/528  SDA20  Murcia                       downloaded  15366.1 kB  
+2026-12-18 11:58:24 ::A012_Get_AERONET_DirectSun::     487/528  SDA20  Ouagadougou                  downloaded      0.0 kB  
+2026-12-18 11:58:25 ::A012_Get_AERONET_DirectSun::     488/528  SDA20  Nimes_Symetrie               downloaded   4187.3 kB  
+2026-12-18 11:58:26 ::A012_Get_AERONET_DirectSun::     489/528  SDA20  OHP_OBSERVATOIRE             downloaded  13104.8 kB  
+2026-12-18 11:58:27 ::A012_Get_AERONET_DirectSun::     490/528  SDA20  Nicosia                      downloaded  16793.7 kB  
+2026-12-18 11:58:27 ::A012_Get_AERONET_DirectSun::     491/528  SDA20  PLOCAN_Tower                 downloaded   3673.7 kB  
+2026-12-18 11:58:29 ::A012_Get_AERONET_DirectSun::     492/528  SDA20  Palaiseau                    downloaded   9918.9 kB  
+2026-12-18 11:58:30 ::A012_Get_AERONET_DirectSun::     493/528  SDA20  Paris                        downloaded   3443.1 kB  
+2026-12-18 11:58:30 ::A012_Get_AERONET_DirectSun::     494/528  SDA20  Palma_de_Mallorca            downloaded   7498.8 kB  
+2026-12-18 11:58:31 ::A012_Get_AERONET_DirectSun::     495/528  SDA20  Palencia                     downloaded  14127.9 kB  
+2026-12-18 11:58:31 ::A012_Get_AERONET_DirectSun::     496/528  SDA20  Payerne                      downloaded    974.2 kB  
+2026-12-18 11:58:33 ::A012_Get_AERONET_DirectSun::     497/528  SDA20  Pic_du_midi                  downloaded   5529.8 kB  
+2026-12-18 11:58:34 ::A012_Get_AERONET_DirectSun::     498/528  SDA20  Poprad-Ganovce               downloaded   7427.1 kB  
+2026-12-18 11:58:34 ::A012_Get_AERONET_DirectSun::     499/528  SDA20  REIMS_GSMA                   downloaded  11110.6 kB  
+2026-12-18 11:58:35 ::A012_Get_AERONET_DirectSun::     500/528  SDA20  Ragged_Point                 downloaded   7528.3 kB  
+2026-12-18 11:58:37 ::A012_Get_AERONET_DirectSun::     501/528  SDA20  Rome_Tor_Vergata             downloaded   6519.0 kB  
+2026-12-18 11:58:38 ::A012_Get_AERONET_DirectSun::     502/528  SDA20  SEDE_BOKER                   downloaded   1432.9 kB  
+2026-12-18 11:58:38 ::A012_Get_AERONET_DirectSun::     503/528  SDA20  Roque_Muchachos              downloaded   5386.0 kB  
+2026-12-18 11:58:38 ::A012_Get_AERONET_DirectSun::     504/528  SDA20  Rome_La_Sapienza             downloaded  14541.9 kB  
+2026-12-18 11:58:39 ::A012_Get_AERONET_DirectSun::     505/528  SDA20  San_Pietro_Capo              downloaded      0.0 kB  
+2026-12-18 11:58:39 ::A012_Get_AERONET_DirectSun::     506/528  SDA20  Sirmione_Museo_GC            downloaded      0.0 kB  
+2026-12-18 11:58:40 ::A012_Get_AERONET_DirectSun::     507/528  SDA20  Skopje_Macedonia             downloaded      0.0 kB  
+2026-12-18 11:58:42 ::A012_Get_AERONET_DirectSun::     508/528  SDA20  Santa_Cruz_Tenerife          downloaded  15782.1 kB  
+2026-12-18 11:58:42 ::A012_Get_AERONET_DirectSun::     509/528  SDA20  Section-7_Platform           downloaded  14003.2 kB  
+2026-12-18 11:58:43 ::A012_Get_AERONET_DirectSun::     510/528  SDA20  Sterzing_Airfield            downloaded   1739.7 kB  
+2026-12-18 11:58:44 ::A012_Get_AERONET_DirectSun::     511/528  SDA20  Sofia_IEBAS                  downloaded  14252.7 kB  
+2026-12-18 11:58:44 ::A012_Get_AERONET_DirectSun::     512/528  SDA20  Tabernas_PSA-DLR             downloaded    684.8 kB  
+2026-12-18 11:58:45 ::A012_Get_AERONET_DirectSun::     513/528  SDA20  Tamanrasset_INM              downloaded      0.0 kB  
+2026-12-18 11:58:45 ::A012_Get_AERONET_DirectSun::     514/528  SDA20  Strzyzow                     downloaded   2676.0 kB  
+2026-12-18 11:58:47 ::A012_Get_AERONET_DirectSun::     515/528  SDA20  Toulon                       downloaded      0.0 kB  
+2026-12-18 11:58:48 ::A012_Get_AERONET_DirectSun::     516/528  SDA20  Tel-Aviv_University          downloaded  12955.2 kB  
+2026-12-18 11:58:49 ::A012_Get_AERONET_DirectSun::     517/528  SDA20  Thessaloniki                 downloaded  13269.8 kB  
+2026-12-18 11:58:50 ::A012_Get_AERONET_DirectSun::     518/528  SDA20  Timisoara                    downloaded   3679.2 kB  
+2026-12-18 11:58:50 ::A012_Get_AERONET_DirectSun::     519/528  SDA20  Univ_Milano-Bicocca          downloaded      0.0 kB  
+2026-12-18 11:58:50 ::A012_Get_AERONET_DirectSun::     520/528  SDA20  Toulouse_MF                  downloaded   7702.1 kB  
+2026-12-18 11:58:51 ::A012_Get_AERONET_DirectSun::     521/528  SDA20  Tudor_Hill                   downloaded   7647.1 kB  
+2026-12-18 11:58:52 ::A012_Get_AERONET_DirectSun::     522/528  SDA20  Weizmann_Institute           downloaded      0.0 kB  
+2026-12-18 11:58:53 ::A012_Get_AERONET_DirectSun::     523/528  SDA20  Yevpatoria                   downloaded      3.1 kB  
+2026-12-18 11:58:54 ::A012_Get_AERONET_DirectSun::     524/528  SDA20  Vienna_BOKU                  downloaded   6626.2 kB  
+2026-12-18 11:58:54 ::A012_Get_AERONET_DirectSun::     525/528  SDA20  Valladolid                   downloaded  14041.4 kB  
+2026-12-18 11:58:55 ::A012_Get_AERONET_DirectSun::     526/528  SDA20  Zinder_Airport               downloaded      0.0 kB  
+2026-12-18 11:58:56 ::A012_Get_AERONET_DirectSun::     527/528  SDA20  Zaragoza                     downloaded  11116.4 kB  
+2026-12-18 11:58:57 ::A012_Get_AERONET_DirectSun::     528/528  SDA20  Zugspitze_KIT                downloaded   4208.3 kB  
+2026-12-18 11:58:57 ::A012_Get_AERONET_DirectSun:: Download log: /home/anatsis/AERRTml/process/side_data/stations/A012_Get_AERONET_DirectSun_AER_RF_DS_2025_download_log.csv
+2026-12-18 11:58:57 ::A012_Get_AERONET_DirectSun:: DB opened /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_DS.duckdb
+2026-12-18 11:58:57 ::A012_Get_AERONET_DirectSun:: ---- AOD15  ->  table 'aod15'
+2026-12-18 11:58:57 ::A012_Get_AERONET_DirectSun:: Header of AOD15 (99 columns, *Empty* dropped) from AAOT
+2026-12-18 11:58:58 ::A012_Get_AERONET_DirectSun:: Numeric columns: 93
+2026-12-18 11:58:58 ::A012_Get_AERONET_DirectSun:: Text columns:    ['Data_Quality_Level', 'AERONET_Site_Name', 'Last_Date_Processed']
+2026-12-18 11:58:58 ::A012_Get_AERONET_DirectSun::       1/132  AAOT                         rows  20132  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:58:59 ::A012_Get_AERONET_DirectSun::       2/132  AAU_Jackros_ET               rows  10165  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:00 ::A012_Get_AERONET_DirectSun::       3/132  ALERIA_MF                    rows  16032  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:00 ::A012_Get_AERONET_DirectSun::       4/132  ARM_Graciosa                 rows   7486  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:02 ::A012_Get_AERONET_DirectSun::       5/132  ATHENS_NTUA                  rows  25407  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:02 ::A012_Get_AERONET_DirectSun::       6/132  Agen_Palissy                 rows   8686  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:03 ::A012_Get_AERONET_DirectSun::       7/132  AgiaGalini_AUTH              rows   8803  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:04 ::A012_Get_AERONET_DirectSun::       8/132  AgiaMarina_Xyliatou          rows  12103  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:04 ::A012_Get_AERONET_DirectSun::       9/132  Aire_sur_Adour_MF            rows   3751  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:05 ::A012_Get_AERONET_DirectSun::      10/132  Antikythera_NOA              rows   7111  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:05 ::A012_Get_AERONET_DirectSun::      11/132  Aosta                        rows   7418  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:05 ::A012_Get_AERONET_DirectSun::      12/132  Apulian_Tavoliere            rows    654  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:06 ::A012_Get_AERONET_DirectSun::      13/132  Aras_de_los_Olmos            rows  12266  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:07 ::A012_Get_AERONET_DirectSun::      14/132  Arcachon                     rows   5493  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:08 ::A012_Get_AERONET_DirectSun::      15/132  Aubiere_LAMP                 rows  13233  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:09 ::A012_Get_AERONET_DirectSun::      16/132  Badajoz                      rows  26929  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:10 ::A012_Get_AERONET_DirectSun::      17/132  Bambey-ISRA                  rows   5544  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:10 ::A012_Get_AERONET_DirectSun::      18/132  Banizoumbou                  rows   1512  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:11 ::A012_Get_AERONET_DirectSun::      19/132  Barcelona                    rows  15329  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:11 ::A012_Get_AERONET_DirectSun::      20/132  Brest_MF                     rows   6077  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:12 ::A012_Get_AERONET_DirectSun::      21/132  Brno_Airport                 rows    266  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:13 ::A012_Get_AERONET_DirectSun::      22/132  Burjassot                    rows  28071  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:13 ::A012_Get_AERONET_DirectSun::      23/132  CATUC_Bamenda                rows    276  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:14 ::A012_Get_AERONET_DirectSun::      24/132  CIBA                         rows   1036  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:14 ::A012_Get_AERONET_DirectSun::      25/132  CLUJ_UBB                     rows  10985  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:17 ::A012_Get_AERONET_DirectSun::      26/132  CUT-TEPAK                    rows  37509  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:18 ::A012_Get_AERONET_DirectSun::      27/132  Cabo_da_Roca                 rows  14778  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:18 ::A012_Get_AERONET_DirectSun::      28/132  Cairo_EMA_2                  rows  10432  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:19 ::A012_Get_AERONET_DirectSun::      29/132  Cape_San_Juan                rows  10427  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:20 ::A012_Get_AERONET_DirectSun::      30/132  Capo_Granitola               rows  19671  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:21 ::A012_Get_AERONET_DirectSun::      31/132  Capo_Verde                   rows   9049  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:22 ::A012_Get_AERONET_DirectSun::      32/132  Casablanca_Platform          rows  17180  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:23 ::A012_Get_AERONET_DirectSun::      33/132  Coruna                       rows  18686  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:24 ::A012_Get_AERONET_DirectSun::      34/132  Dakar_Belair                 rows  15785  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:25 ::A012_Get_AERONET_DirectSun::      35/132  Davos                        rows  13082  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:26 ::A012_Get_AERONET_DirectSun::      36/132  ESP-VLC-ELPALMAR             rows  15658  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:26 ::A012_Get_AERONET_DirectSun::      37/132  Eilat                        no data
+2026-12-18 11:59:27 ::A012_Get_AERONET_DirectSun::      38/132  El_Arenosillo                rows  33141  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:28 ::A012_Get_AERONET_DirectSun::      39/132  Ersa                         rows   2643  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:29 ::A012_Get_AERONET_DirectSun::      40/132  Evora                        rows  15269  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:30 ::A012_Get_AERONET_DirectSun::      41/132  FORTH_RSLab                  rows  19568  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:31 ::A012_Get_AERONET_DirectSun::      42/132  Finokalia-FKL                rows  11556  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:31 ::A012_Get_AERONET_DirectSun::      43/132  Garmisch_KIT                 rows  10187  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:32 ::A012_Get_AERONET_DirectSun::      44/132  Gozo                         rows   3401  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:33 ::A012_Get_AERONET_DirectSun::      45/132  Granada                      rows  31733  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:34 ::A012_Get_AERONET_DirectSun::      46/132  Guadiana_UGR_4               rows  14939  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:35 ::A012_Get_AERONET_DirectSun::      47/132  Halifax                      rows  11815  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:35 ::A012_Get_AERONET_DirectSun::      48/132  Helmos_NTUA                  rows    948  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:36 ::A012_Get_AERONET_DirectSun::      49/132  HohenpeissenbergDWD          rows  15842  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:38 ::A012_Get_AERONET_DirectSun::      50/132  IER_Cinzana                  rows   7770  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:38 ::A012_Get_AERONET_DirectSun::      51/132  IMAA_Potenza                 rows  10791  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:39 ::A012_Get_AERONET_DirectSun::      52/132  IMS-METU-ERDEMLI             rows  16911  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:40 ::A012_Get_AERONET_DirectSun::      53/132  IUP_Heidelberg_DE            rows   2627  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:40 ::A012_Get_AERONET_DirectSun::      54/132  Ilorin                       rows   4225  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:41 ::A012_Get_AERONET_DirectSun::      55/132  Innsbruck_MUI                rows   6637  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:42 ::A012_Get_AERONET_DirectSun::      56/132  Ispra                        rows  19247  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:44 ::A012_Get_AERONET_DirectSun::      57/132  Izana                        rows  44020  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:46 ::A012_Get_AERONET_DirectSun::      58/132  KAUST_Campus                 rows  22807  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:46 ::A012_Get_AERONET_DirectSun::      59/132  KITcube_Bolzano              rows   3764  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:46 ::A012_Get_AERONET_DirectSun::      60/132  KLOCX_Kolsass                rows   3305  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:47 ::A012_Get_AERONET_DirectSun::      61/132  Kanzelhohe_Obs               rows    795  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:47 ::A012_Get_AERONET_DirectSun::      62/132  Karlsruhe                    rows   9415  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:48 ::A012_Get_AERONET_DirectSun::      63/132  Koforidua_ANUC               rows   7291  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:48 ::A012_Get_AERONET_DirectSun::      64/132  Kosetice_NAOK                rows   3215  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:49 ::A012_Get_AERONET_DirectSun::      65/132  LAMTO-STATION                rows   3727  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:49 ::A012_Get_AERONET_DirectSun::      66/132  LAQUILA_Coppito              rows  13022  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:50 ::A012_Get_AERONET_DirectSun::      67/132  La_Laguna                    no data
+2026-12-18 11:59:50 ::A012_Get_AERONET_DirectSun::      68/132  La_Parguera                  rows  17716  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:51 ::A012_Get_AERONET_DirectSun::      69/132  Laegeren                     rows   1711  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:52 ::A012_Get_AERONET_DirectSun::      70/132  Lampedusa                    rows  23390  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:52 ::A012_Get_AERONET_DirectSun::      71/132  Lecce_University             rows    221  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:53 ::A012_Get_AERONET_DirectSun::      72/132  MAGIC_ORM_La_Palma           rows   7833  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:54 ::A012_Get_AERONET_DirectSun::      73/132  Madrid                       rows  26931  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:55 ::A012_Get_AERONET_DirectSun::      74/132  Magurele_Inoe                rows  11802  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:55 ::A012_Get_AERONET_DirectSun::      75/132  Mainz                        rows   5057  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:56 ::A012_Get_AERONET_DirectSun::      76/132  Majadas                      rows  16631  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:57 ::A012_Get_AERONET_DirectSun::      77/132  Marseille_ATMO               rows   5203  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:57 ::A012_Get_AERONET_DirectSun::      78/132  Medenine-IRA                 rows   5832  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:57 ::A012_Get_AERONET_DirectSun::      79/132  Messina                      rows     92  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:58 ::A012_Get_AERONET_DirectSun::      80/132  Migal                        rows   8400  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:59 ::A012_Get_AERONET_DirectSun::      81/132  Mindelo_OSCM                 rows  10772  (outside Range 0, lunar 0, dup 0)
+2026-12-18 11:59:59 ::A012_Get_AERONET_DirectSun::      82/132  Modena                       rows   4338  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:00 ::A012_Get_AERONET_DirectSun::      83/132  Moldova                      rows  12057  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:00 ::A012_Get_AERONET_DirectSun::      84/132  Momuy_MF                     rows   7439  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:01 ::A012_Get_AERONET_DirectSun::      85/132  Mont_Joli                    rows  11078  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:01 ::A012_Get_AERONET_DirectSun::      86/132  Mt_Cimone                    rows    683  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:03 ::A012_Get_AERONET_DirectSun::      87/132  Munich_University            rows   9254  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:05 ::A012_Get_AERONET_DirectSun::      88/132  Murcia                       rows  22535  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:05 ::A012_Get_AERONET_DirectSun::      89/132  NEON_GUAN                    rows  13779  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:07 ::A012_Get_AERONET_DirectSun::      90/132  Napoli_CeSMA                 rows  18556  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:08 ::A012_Get_AERONET_DirectSun::      91/132  Nicosia                      rows  24310  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:08 ::A012_Get_AERONET_DirectSun::      92/132  Nimes_Symetrie               rows   6001  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:09 ::A012_Get_AERONET_DirectSun::      93/132  OHP_OBSERVATOIRE             rows  18516  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:10 ::A012_Get_AERONET_DirectSun::      94/132  Ouagadougou                  no data
+2026-12-18 12:00:10 ::A012_Get_AERONET_DirectSun::      95/132  PLOCAN_Tower                 rows   6688  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:11 ::A012_Get_AERONET_DirectSun::      96/132  Palaiseau                    rows  14645  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:13 ::A012_Get_AERONET_DirectSun::      97/132  Palencia                     rows  21566  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:14 ::A012_Get_AERONET_DirectSun::      98/132  Palma_de_Mallorca            rows  10610  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:14 ::A012_Get_AERONET_DirectSun::      99/132  Paris                        rows   5043  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:15 ::A012_Get_AERONET_DirectSun::     100/132  Payerne                      rows  14699  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:16 ::A012_Get_AERONET_DirectSun::     101/132  Pic_du_midi                  rows   7825  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:16 ::A012_Get_AERONET_DirectSun::     102/132  Poprad-Ganovce               rows  10578  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:17 ::A012_Get_AERONET_DirectSun::     103/132  REIMS_GSMA                   rows  16000  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:18 ::A012_Get_AERONET_DirectSun::     104/132  Ragged_Point                 rows  10770  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:19 ::A012_Get_AERONET_DirectSun::     105/132  Rome_La_Sapienza             rows  20571  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:21 ::A012_Get_AERONET_DirectSun::     106/132  Rome_Tor_Vergata             rows  26511  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:21 ::A012_Get_AERONET_DirectSun::     107/132  Roque_Muchachos              rows   7479  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:23 ::A012_Get_AERONET_DirectSun::     108/132  SEDE_BOKER                   rows  23680  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:23 ::A012_Get_AERONET_DirectSun::     109/132  San_Pietro_Capo              rows   1322  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:24 ::A012_Get_AERONET_DirectSun::     110/132  Santa_Cruz_Tenerife          rows  22149  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:25 ::A012_Get_AERONET_DirectSun::     111/132  Section-7_Platform           rows  19581  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:25 ::A012_Get_AERONET_DirectSun::     112/132  Sirmione_Museo_GC            rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:26 ::A012_Get_AERONET_DirectSun::     113/132  Skopje_Macedonia             rows   1352  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:27 ::A012_Get_AERONET_DirectSun::     114/132  Sofia_IEBAS                  rows  22729  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:27 ::A012_Get_AERONET_DirectSun::     115/132  Sterzing_Airfield            rows   2455  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:28 ::A012_Get_AERONET_DirectSun::     116/132  Strzyzow                     rows   3875  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:28 ::A012_Get_AERONET_DirectSun::     117/132  Tabernas_PSA-DLR             rows    965  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:30 ::A012_Get_AERONET_DirectSun::     118/132  Tamanrasset_INM              rows  23985  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:31 ::A012_Get_AERONET_DirectSun::     119/132  Tel-Aviv_University          rows  18166  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:32 ::A012_Get_AERONET_DirectSun::     120/132  Thessaloniki                 rows  18977  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:33 ::A012_Get_AERONET_DirectSun::     121/132  Timisoara                    rows   5302  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:33 ::A012_Get_AERONET_DirectSun::     122/132  Toulon                       no data
+2026-12-18 12:00:34 ::A012_Get_AERONET_DirectSun::     123/132  Toulouse_MF                  rows  11294  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:34 ::A012_Get_AERONET_DirectSun::     124/132  Tudor_Hill                   rows  11016  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:35 ::A012_Get_AERONET_DirectSun::     125/132  Univ_Milano-Bicocca          rows   7012  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:36 ::A012_Get_AERONET_DirectSun::     126/132  Valladolid                   rows  20184  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:37 ::A012_Get_AERONET_DirectSun::     127/132  Vienna_BOKU                  rows   9511  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:37 ::A012_Get_AERONET_DirectSun::     128/132  Weizmann_Institute           rows  10159  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:38 ::A012_Get_AERONET_DirectSun::     129/132  Yevpatoria                   rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:40 ::A012_Get_AERONET_DirectSun::     130/132  Zaragoza                     rows  16401  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:40 ::A012_Get_AERONET_DirectSun::     131/132  Zinder_Airport               rows   4344  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:40 ::A012_Get_AERONET_DirectSun::     132/132  Zugspitze_KIT                rows   5953  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:41 ::A012_Get_AERONET_DirectSun:: ---- AOD20  ->  table 'aod20'
+2026-12-18 12:00:41 ::A012_Get_AERONET_DirectSun:: Header of AOD20 (99 columns, *Empty* dropped) from AAOT
+2026-12-18 12:00:41 ::A012_Get_AERONET_DirectSun:: Numeric columns: 93
+2026-12-18 12:00:41 ::A012_Get_AERONET_DirectSun:: Text columns:    ['Data_Quality_Level', 'AERONET_Site_Name', 'Last_Date_Processed']
+2026-12-18 12:00:42 ::A012_Get_AERONET_DirectSun::       1/132  AAOT                         rows  20132  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:43 ::A012_Get_AERONET_DirectSun::       2/132  AAU_Jackros_ET               rows  10165  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:44 ::A012_Get_AERONET_DirectSun::       3/132  ALERIA_MF                    rows  13016  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:44 ::A012_Get_AERONET_DirectSun::       4/132  ARM_Graciosa                 rows   7486  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:46 ::A012_Get_AERONET_DirectSun::       5/132  ATHENS_NTUA                  rows  25407  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:46 ::A012_Get_AERONET_DirectSun::       6/132  Agen_Palissy                 no data
+2026-12-18 12:00:46 ::A012_Get_AERONET_DirectSun::       7/132  AgiaGalini_AUTH              rows   8803  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:47 ::A012_Get_AERONET_DirectSun::       8/132  AgiaMarina_Xyliatou          rows  11377  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:48 ::A012_Get_AERONET_DirectSun::       9/132  Aire_sur_Adour_MF            rows   3751  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:48 ::A012_Get_AERONET_DirectSun::      10/132  Antikythera_NOA              rows   7111  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:49 ::A012_Get_AERONET_DirectSun::      11/132  Aosta                        rows   7275  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:49 ::A012_Get_AERONET_DirectSun::      12/132  Apulian_Tavoliere            rows    367  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:49 ::A012_Get_AERONET_DirectSun::      13/132  Aras_de_los_Olmos            rows   1813  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:50 ::A012_Get_AERONET_DirectSun::      14/132  Arcachon                     rows   5493  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:50 ::A012_Get_AERONET_DirectSun::      15/132  Aubiere_LAMP                 rows  12520  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:52 ::A012_Get_AERONET_DirectSun::      16/132  Badajoz                      rows  26929  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:52 ::A012_Get_AERONET_DirectSun::      17/132  Bambey-ISRA                  rows   4392  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:53 ::A012_Get_AERONET_DirectSun::      18/132  Banizoumbou                  no data
+2026-12-18 12:00:53 ::A012_Get_AERONET_DirectSun::      19/132  Barcelona                    rows  15329  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:54 ::A012_Get_AERONET_DirectSun::      20/132  Brest_MF                     rows   6077  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:54 ::A012_Get_AERONET_DirectSun::      21/132  Brno_Airport                 no data
+2026-12-18 12:00:54 ::A012_Get_AERONET_DirectSun::      22/132  Burjassot                    rows   1174  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:54 ::A012_Get_AERONET_DirectSun::      23/132  CATUC_Bamenda                no data
+2026-12-18 12:00:54 ::A012_Get_AERONET_DirectSun::      24/132  CIBA                         no data
+2026-12-18 12:00:55 ::A012_Get_AERONET_DirectSun::      25/132  CLUJ_UBB                     rows  10472  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:57 ::A012_Get_AERONET_DirectSun::      26/132  CUT-TEPAK                    rows  36480  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:57 ::A012_Get_AERONET_DirectSun::      27/132  Cabo_da_Roca                 rows  13670  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:58 ::A012_Get_AERONET_DirectSun::      28/132  Cairo_EMA_2                  rows   9691  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:59 ::A012_Get_AERONET_DirectSun::      29/132  Cape_San_Juan                rows   4132  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:00:59 ::A012_Get_AERONET_DirectSun::      30/132  Capo_Granitola               no data
+2026-12-18 12:00:59 ::A012_Get_AERONET_DirectSun::      31/132  Capo_Verde                   no data
+2026-12-18 12:00:59 ::A012_Get_AERONET_DirectSun::      32/132  Casablanca_Platform          rows  17180  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:00 ::A012_Get_AERONET_DirectSun::      33/132  Coruna                       rows  18686  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:01 ::A012_Get_AERONET_DirectSun::      34/132  Dakar_Belair                 rows  15300  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:02 ::A012_Get_AERONET_DirectSun::      35/132  Davos                        rows  10314  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:03 ::A012_Get_AERONET_DirectSun::      36/132  ESP-VLC-ELPALMAR             rows  10212  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:03 ::A012_Get_AERONET_DirectSun::      37/132  Eilat                        no data
+2026-12-18 12:01:03 ::A012_Get_AERONET_DirectSun::      38/132  El_Arenosillo                rows   4306  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:04 ::A012_Get_AERONET_DirectSun::      39/132  Ersa                         rows   2643  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:04 ::A012_Get_AERONET_DirectSun::      40/132  Evora                        rows   3871  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:04 ::A012_Get_AERONET_DirectSun::      41/132  FORTH_RSLab                  rows   3069  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:04 ::A012_Get_AERONET_DirectSun::      42/132  Finokalia-FKL                rows    192  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:05 ::A012_Get_AERONET_DirectSun::      43/132  Garmisch_KIT                 rows  10187  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:05 ::A012_Get_AERONET_DirectSun::      44/132  Gozo                         no data
+2026-12-18 12:01:07 ::A012_Get_AERONET_DirectSun::      45/132  Granada                      rows  30125  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:08 ::A012_Get_AERONET_DirectSun::      46/132  Guadiana_UGR_4               rows  14939  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:09 ::A012_Get_AERONET_DirectSun::      47/132  Halifax                      rows   6439  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:09 ::A012_Get_AERONET_DirectSun::      48/132  Helmos_NTUA                  rows    948  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:10 ::A012_Get_AERONET_DirectSun::      49/132  HohenpeissenbergDWD          rows  15842  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:10 ::A012_Get_AERONET_DirectSun::      50/132  IER_Cinzana                  rows   5909  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:11 ::A012_Get_AERONET_DirectSun::      51/132  IMAA_Potenza                 rows  10502  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:12 ::A012_Get_AERONET_DirectSun::      52/132  IMS-METU-ERDEMLI             rows  11831  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:12 ::A012_Get_AERONET_DirectSun::      53/132  IUP_Heidelberg_DE            rows   2627  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:13 ::A012_Get_AERONET_DirectSun::      54/132  Ilorin                       rows   3758  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:13 ::A012_Get_AERONET_DirectSun::      55/132  Innsbruck_MUI                rows   6637  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:14 ::A012_Get_AERONET_DirectSun::      56/132  Ispra                        rows  19247  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:17 ::A012_Get_AERONET_DirectSun::      57/132  Izana                        rows  44020  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:17 ::A012_Get_AERONET_DirectSun::      58/132  KAUST_Campus                 rows   1153  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:18 ::A012_Get_AERONET_DirectSun::      59/132  KITcube_Bolzano              rows   3764  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:18 ::A012_Get_AERONET_DirectSun::      60/132  KLOCX_Kolsass                rows   3305  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:18 ::A012_Get_AERONET_DirectSun::      61/132  Kanzelhohe_Obs               no data
+2026-12-18 12:01:19 ::A012_Get_AERONET_DirectSun::      62/132  Karlsruhe                    rows   9415  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:19 ::A012_Get_AERONET_DirectSun::      63/132  Koforidua_ANUC               rows   5566  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:19 ::A012_Get_AERONET_DirectSun::      64/132  Kosetice_NAOK                rows   3215  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:20 ::A012_Get_AERONET_DirectSun::      65/132  LAMTO-STATION                rows   3727  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:20 ::A012_Get_AERONET_DirectSun::      66/132  LAQUILA_Coppito              rows  13022  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:21 ::A012_Get_AERONET_DirectSun::      67/132  La_Laguna                    no data
+2026-12-18 12:01:21 ::A012_Get_AERONET_DirectSun::      68/132  La_Parguera                  rows  11308  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:22 ::A012_Get_AERONET_DirectSun::      69/132  Laegeren                     no data
+2026-12-18 12:01:22 ::A012_Get_AERONET_DirectSun::      70/132  Lampedusa                    rows   8831  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:22 ::A012_Get_AERONET_DirectSun::      71/132  Lecce_University             no data
+2026-12-18 12:01:23 ::A012_Get_AERONET_DirectSun::      72/132  MAGIC_ORM_La_Palma           rows   7833  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:24 ::A012_Get_AERONET_DirectSun::      73/132  Madrid                       rows  26931  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:25 ::A012_Get_AERONET_DirectSun::      74/132  Magurele_Inoe                rows  11802  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:25 ::A012_Get_AERONET_DirectSun::      75/132  Mainz                        rows   5057  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:26 ::A012_Get_AERONET_DirectSun::      76/132  Majadas                      rows   5434  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:26 ::A012_Get_AERONET_DirectSun::      77/132  Marseille_ATMO               rows   5203  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:26 ::A012_Get_AERONET_DirectSun::      78/132  Medenine-IRA                 rows   5832  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:27 ::A012_Get_AERONET_DirectSun::      79/132  Messina                      no data
+2026-12-18 12:01:27 ::A012_Get_AERONET_DirectSun::      80/132  Migal                        rows   7534  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:28 ::A012_Get_AERONET_DirectSun::      81/132  Mindelo_OSCM                 rows  10772  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:28 ::A012_Get_AERONET_DirectSun::      82/132  Modena                       rows   4338  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:29 ::A012_Get_AERONET_DirectSun::      83/132  Moldova                      rows   7077  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:29 ::A012_Get_AERONET_DirectSun::      84/132  Momuy_MF                     rows   7439  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:30 ::A012_Get_AERONET_DirectSun::      85/132  Mont_Joli                    rows  10564  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:30 ::A012_Get_AERONET_DirectSun::      86/132  Mt_Cimone                    rows    683  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:30 ::A012_Get_AERONET_DirectSun::      87/132  Munich_University            no data
+2026-12-18 12:01:32 ::A012_Get_AERONET_DirectSun::      88/132  Murcia                       rows  22535  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:33 ::A012_Get_AERONET_DirectSun::      89/132  NEON_GUAN                    rows  13779  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:35 ::A012_Get_AERONET_DirectSun::      90/132  Napoli_CeSMA                 rows  18556  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:36 ::A012_Get_AERONET_DirectSun::      91/132  Nicosia                      rows  24310  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:36 ::A012_Get_AERONET_DirectSun::      92/132  Nimes_Symetrie               rows   6001  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:38 ::A012_Get_AERONET_DirectSun::      93/132  OHP_OBSERVATOIRE             rows  18516  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:38 ::A012_Get_AERONET_DirectSun::      94/132  Ouagadougou                  no data
+2026-12-18 12:01:38 ::A012_Get_AERONET_DirectSun::      95/132  PLOCAN_Tower                 rows   5257  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:39 ::A012_Get_AERONET_DirectSun::      96/132  Palaiseau                    rows  14346  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:40 ::A012_Get_AERONET_DirectSun::      97/132  Palencia                     rows  20428  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:41 ::A012_Get_AERONET_DirectSun::      98/132  Palma_de_Mallorca            rows  10610  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:41 ::A012_Get_AERONET_DirectSun::      99/132  Paris                        rows   5043  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:41 ::A012_Get_AERONET_DirectSun::     100/132  Payerne                      rows   1414  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:43 ::A012_Get_AERONET_DirectSun::     101/132  Pic_du_midi                  rows   7825  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:44 ::A012_Get_AERONET_DirectSun::     102/132  Poprad-Ganovce               rows  10578  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:45 ::A012_Get_AERONET_DirectSun::     103/132  REIMS_GSMA                   rows  16000  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:45 ::A012_Get_AERONET_DirectSun::     104/132  Ragged_Point                 rows  10770  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:46 ::A012_Get_AERONET_DirectSun::     105/132  Rome_La_Sapienza             rows  20571  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:47 ::A012_Get_AERONET_DirectSun::     106/132  Rome_Tor_Vergata             rows   9216  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:48 ::A012_Get_AERONET_DirectSun::     107/132  Roque_Muchachos              rows   7479  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:48 ::A012_Get_AERONET_DirectSun::     108/132  SEDE_BOKER                   rows   2065  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:48 ::A012_Get_AERONET_DirectSun::     109/132  San_Pietro_Capo              no data
+2026-12-18 12:01:49 ::A012_Get_AERONET_DirectSun::     110/132  Santa_Cruz_Tenerife          rows  22149  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:50 ::A012_Get_AERONET_DirectSun::     111/132  Section-7_Platform           rows  19581  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:50 ::A012_Get_AERONET_DirectSun::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:01:50 ::A012_Get_AERONET_DirectSun::     113/132  Skopje_Macedonia             no data
+2026-12-18 12:01:52 ::A012_Get_AERONET_DirectSun::     114/132  Sofia_IEBAS                  rows  20424  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:53 ::A012_Get_AERONET_DirectSun::     115/132  Sterzing_Airfield            rows   2455  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:53 ::A012_Get_AERONET_DirectSun::     116/132  Strzyzow                     rows   3875  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:53 ::A012_Get_AERONET_DirectSun::     117/132  Tabernas_PSA-DLR             rows    965  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:53 ::A012_Get_AERONET_DirectSun::     118/132  Tamanrasset_INM              no data
+2026-12-18 12:01:54 ::A012_Get_AERONET_DirectSun::     119/132  Tel-Aviv_University          rows  18166  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:55 ::A012_Get_AERONET_DirectSun::     120/132  Thessaloniki                 rows  18977  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:56 ::A012_Get_AERONET_DirectSun::     121/132  Timisoara                    rows   5302  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:56 ::A012_Get_AERONET_DirectSun::     122/132  Toulon                       no data
+2026-12-18 12:01:57 ::A012_Get_AERONET_DirectSun::     123/132  Toulouse_MF                  rows  11052  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:57 ::A012_Get_AERONET_DirectSun::     124/132  Tudor_Hill                   rows  11016  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:01:58 ::A012_Get_AERONET_DirectSun::     125/132  Univ_Milano-Bicocca          no data
+2026-12-18 12:01:58 ::A012_Get_AERONET_DirectSun::     126/132  Valladolid                   rows  20184  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:00 ::A012_Get_AERONET_DirectSun::     127/132  Vienna_BOKU                  rows   9511  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:00 ::A012_Get_AERONET_DirectSun::     128/132  Weizmann_Institute           no data
+2026-12-18 12:02:00 ::A012_Get_AERONET_DirectSun::     129/132  Yevpatoria                   rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:01 ::A012_Get_AERONET_DirectSun::     130/132  Zaragoza                     rows  16065  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:01 ::A012_Get_AERONET_DirectSun::     131/132  Zinder_Airport               no data
+2026-12-18 12:02:02 ::A012_Get_AERONET_DirectSun::     132/132  Zugspitze_KIT                rows   5953  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:02 ::A012_Get_AERONET_DirectSun:: ---- SDA15  ->  table 'sda15'
+2026-12-18 12:02:02 ::A012_Get_AERONET_DirectSun:: Header of SDA15 (70 columns, *Empty* dropped) from AAOT
+2026-12-18 12:02:03 ::A012_Get_AERONET_DirectSun:: Numeric columns: 63
+2026-12-18 12:02:03 ::A012_Get_AERONET_DirectSun:: Text columns:    ['Last_Processing_Date', 'Data_Quality_Level', 'AERONET_Site_Name', 'Measurement_Type(solar or lunar)']
+2026-12-18 12:02:03 ::A012_Get_AERONET_DirectSun::       1/132  AAOT                         rows  20116  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:03 ::A012_Get_AERONET_DirectSun::       2/132  AAU_Jackros_ET               rows  10161  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:04 ::A012_Get_AERONET_DirectSun::       3/132  ALERIA_MF                    rows  16027  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:05 ::A012_Get_AERONET_DirectSun::       4/132  ARM_Graciosa                 rows   7469  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:06 ::A012_Get_AERONET_DirectSun::       5/132  ATHENS_NTUA                  rows  25404  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:06 ::A012_Get_AERONET_DirectSun::       6/132  Agen_Palissy                 rows   8685  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:07 ::A012_Get_AERONET_DirectSun::       7/132  AgiaGalini_AUTH              rows   8783  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:07 ::A012_Get_AERONET_DirectSun::       8/132  AgiaMarina_Xyliatou          rows  12102  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:07 ::A012_Get_AERONET_DirectSun::       9/132  Aire_sur_Adour_MF            rows   3730  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:08 ::A012_Get_AERONET_DirectSun::      10/132  Antikythera_NOA              rows   7102  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:08 ::A012_Get_AERONET_DirectSun::      11/132  Aosta                        rows   7414  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:08 ::A012_Get_AERONET_DirectSun::      12/132  Apulian_Tavoliere            rows    654  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:09 ::A012_Get_AERONET_DirectSun::      13/132  Aras_de_los_Olmos            rows  12255  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:10 ::A012_Get_AERONET_DirectSun::      14/132  Arcachon                     rows   5492  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:10 ::A012_Get_AERONET_DirectSun::      15/132  Aubiere_LAMP                 rows  13216  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:11 ::A012_Get_AERONET_DirectSun::      16/132  Badajoz                      rows  26878  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:12 ::A012_Get_AERONET_DirectSun::      17/132  Bambey-ISRA                  rows   5495  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:12 ::A012_Get_AERONET_DirectSun::      18/132  Banizoumbou                  rows   1487  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:12 ::A012_Get_AERONET_DirectSun::      19/132  Barcelona                    rows  15289  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:13 ::A012_Get_AERONET_DirectSun::      20/132  Brest_MF                     rows   6050  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:13 ::A012_Get_AERONET_DirectSun::      21/132  Brno_Airport                 rows    266  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:14 ::A012_Get_AERONET_DirectSun::      22/132  Burjassot                    rows  28039  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:14 ::A012_Get_AERONET_DirectSun::      23/132  CATUC_Bamenda                rows    276  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:14 ::A012_Get_AERONET_DirectSun::      24/132  CIBA                         rows   1036  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:15 ::A012_Get_AERONET_DirectSun::      25/132  CLUJ_UBB                     rows  10978  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:17 ::A012_Get_AERONET_DirectSun::      26/132  CUT-TEPAK                    rows  37493  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:17 ::A012_Get_AERONET_DirectSun::      27/132  Cabo_da_Roca                 rows  14537  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:18 ::A012_Get_AERONET_DirectSun::      28/132  Cairo_EMA_2                  rows  10335  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:18 ::A012_Get_AERONET_DirectSun::      29/132  Cape_San_Juan                rows  10425  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:19 ::A012_Get_AERONET_DirectSun::      30/132  Capo_Granitola               rows  19662  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:20 ::A012_Get_AERONET_DirectSun::      31/132  Capo_Verde                   rows   9044  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:21 ::A012_Get_AERONET_DirectSun::      32/132  Casablanca_Platform          rows  16925  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:22 ::A012_Get_AERONET_DirectSun::      33/132  Coruna                       rows  18471  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:22 ::A012_Get_AERONET_DirectSun::      34/132  Dakar_Belair                 rows  15692  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:23 ::A012_Get_AERONET_DirectSun::      35/132  Davos                        rows  13034  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:24 ::A012_Get_AERONET_DirectSun::      36/132  ESP-VLC-ELPALMAR             rows  15624  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:24 ::A012_Get_AERONET_DirectSun::      37/132  Eilat                        no data
+2026-12-18 12:02:25 ::A012_Get_AERONET_DirectSun::      38/132  El_Arenosillo                rows  33141  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:25 ::A012_Get_AERONET_DirectSun::      39/132  Ersa                         rows   2599  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:26 ::A012_Get_AERONET_DirectSun::      40/132  Evora                        rows  15264  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:27 ::A012_Get_AERONET_DirectSun::      41/132  FORTH_RSLab                  rows  19450  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:28 ::A012_Get_AERONET_DirectSun::      42/132  Finokalia-FKL                rows  11556  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:28 ::A012_Get_AERONET_DirectSun::      43/132  Garmisch_KIT                 rows  10178  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:29 ::A012_Get_AERONET_DirectSun::      44/132  Gozo                         rows   3401  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:30 ::A012_Get_AERONET_DirectSun::      45/132  Granada                      rows  31710  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:30 ::A012_Get_AERONET_DirectSun::      46/132  Guadiana_UGR_4               rows  14939  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:31 ::A012_Get_AERONET_DirectSun::      47/132  Halifax                      rows   9578  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:31 ::A012_Get_AERONET_DirectSun::      48/132  Helmos_NTUA                  rows    947  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:32 ::A012_Get_AERONET_DirectSun::      49/132  HohenpeissenbergDWD          rows  15841  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:32 ::A012_Get_AERONET_DirectSun::      50/132  IER_Cinzana                  rows   7750  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:33 ::A012_Get_AERONET_DirectSun::      51/132  IMAA_Potenza                 rows  10789  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:34 ::A012_Get_AERONET_DirectSun::      52/132  IMS-METU-ERDEMLI             rows  16909  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:35 ::A012_Get_AERONET_DirectSun::      53/132  IUP_Heidelberg_DE            rows   2627  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:35 ::A012_Get_AERONET_DirectSun::      54/132  Ilorin                       rows   4170  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:35 ::A012_Get_AERONET_DirectSun::      55/132  Innsbruck_MUI                rows   6636  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:36 ::A012_Get_AERONET_DirectSun::      56/132  Ispra                        rows  19180  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:37 ::A012_Get_AERONET_DirectSun::      57/132  Izana                        rows  39177  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:38 ::A012_Get_AERONET_DirectSun::      58/132  KAUST_Campus                 rows  22756  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:39 ::A012_Get_AERONET_DirectSun::      59/132  KITcube_Bolzano              rows   3764  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:39 ::A012_Get_AERONET_DirectSun::      60/132  KLOCX_Kolsass                rows   3305  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:39 ::A012_Get_AERONET_DirectSun::      61/132  Kanzelhohe_Obs               rows    795  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:40 ::A012_Get_AERONET_DirectSun::      62/132  Karlsruhe                    rows   9230  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:40 ::A012_Get_AERONET_DirectSun::      63/132  Koforidua_ANUC               rows   7020  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:40 ::A012_Get_AERONET_DirectSun::      64/132  Kosetice_NAOK                rows   3214  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:41 ::A012_Get_AERONET_DirectSun::      65/132  LAMTO-STATION                rows   3695  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:41 ::A012_Get_AERONET_DirectSun::      66/132  LAQUILA_Coppito              rows  13020  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:41 ::A012_Get_AERONET_DirectSun::      67/132  La_Laguna                    no data
+2026-12-18 12:02:42 ::A012_Get_AERONET_DirectSun::      68/132  La_Parguera                  rows  17478  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:42 ::A012_Get_AERONET_DirectSun::      69/132  Laegeren                     rows   1711  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:43 ::A012_Get_AERONET_DirectSun::      70/132  Lampedusa                    rows  23385  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:43 ::A012_Get_AERONET_DirectSun::      71/132  Lecce_University             rows    221  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:44 ::A012_Get_AERONET_DirectSun::      72/132  MAGIC_ORM_La_Palma           rows   7823  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:45 ::A012_Get_AERONET_DirectSun::      73/132  Madrid                       rows  26741  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:46 ::A012_Get_AERONET_DirectSun::      74/132  Magurele_Inoe                rows  11799  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:46 ::A012_Get_AERONET_DirectSun::      75/132  Mainz                        rows   5048  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:47 ::A012_Get_AERONET_DirectSun::      76/132  Majadas                      rows  16617  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:48 ::A012_Get_AERONET_DirectSun::      77/132  Marseille_ATMO               rows   5195  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:48 ::A012_Get_AERONET_DirectSun::      78/132  Medenine-IRA                 rows   5819  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:48 ::A012_Get_AERONET_DirectSun::      79/132  Messina                      rows     92  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:49 ::A012_Get_AERONET_DirectSun::      80/132  Migal                        rows   8400  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:49 ::A012_Get_AERONET_DirectSun::      81/132  Mindelo_OSCM                 rows  10757  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:50 ::A012_Get_AERONET_DirectSun::      82/132  Modena                       rows   4338  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:50 ::A012_Get_AERONET_DirectSun::      83/132  Moldova                      rows  12054  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:51 ::A012_Get_AERONET_DirectSun::      84/132  Momuy_MF                     rows   7438  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:51 ::A012_Get_AERONET_DirectSun::      85/132  Mont_Joli                    rows  11008  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:52 ::A012_Get_AERONET_DirectSun::      86/132  Mt_Cimone                    rows    683  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:52 ::A012_Get_AERONET_DirectSun::      87/132  Munich_University            rows   9251  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:53 ::A012_Get_AERONET_DirectSun::      88/132  Murcia                       rows  22325  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:53 ::A012_Get_AERONET_DirectSun::      89/132  NEON_GUAN                    rows  13772  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:54 ::A012_Get_AERONET_DirectSun::      90/132  Napoli_CeSMA                 rows  18555  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:55 ::A012_Get_AERONET_DirectSun::      91/132  Nicosia                      rows  24304  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:56 ::A012_Get_AERONET_DirectSun::      92/132  Nimes_Symetrie               rows   5985  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:56 ::A012_Get_AERONET_DirectSun::      93/132  OHP_OBSERVATOIRE             rows  18510  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:56 ::A012_Get_AERONET_DirectSun::      94/132  Ouagadougou                  no data
+2026-12-18 12:02:57 ::A012_Get_AERONET_DirectSun::      95/132  PLOCAN_Tower                 rows   6686  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:58 ::A012_Get_AERONET_DirectSun::      96/132  Palaiseau                    rows  14626  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:02:58 ::A012_Get_AERONET_DirectSun::      97/132  Palencia                     rows  21551  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:00 ::A012_Get_AERONET_DirectSun::      98/132  Palma_de_Mallorca            rows  10606  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:00 ::A012_Get_AERONET_DirectSun::      99/132  Paris                        rows   5036  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:00 ::A012_Get_AERONET_DirectSun::     100/132  Payerne                      rows  14691  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:01 ::A012_Get_AERONET_DirectSun::     101/132  Pic_du_midi                  rows   7190  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:01 ::A012_Get_AERONET_DirectSun::     102/132  Poprad-Ganovce               rows  10574  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:02 ::A012_Get_AERONET_DirectSun::     103/132  REIMS_GSMA                   rows  15979  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:03 ::A012_Get_AERONET_DirectSun::     104/132  Ragged_Point                 rows  10768  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:04 ::A012_Get_AERONET_DirectSun::     105/132  Rome_La_Sapienza             rows  20567  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:04 ::A012_Get_AERONET_DirectSun::     106/132  Rome_Tor_Vergata             rows  26509  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:06 ::A012_Get_AERONET_DirectSun::     107/132  Roque_Muchachos              rows   7367  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:06 ::A012_Get_AERONET_DirectSun::     108/132  SEDE_BOKER                   rows  23676  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:07 ::A012_Get_AERONET_DirectSun::     109/132  San_Pietro_Capo              rows   1322  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:07 ::A012_Get_AERONET_DirectSun::     110/132  Santa_Cruz_Tenerife          rows  22122  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:08 ::A012_Get_AERONET_DirectSun::     111/132  Section-7_Platform           rows  19574  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:09 ::A012_Get_AERONET_DirectSun::     112/132  Sirmione_Museo_GC            rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:09 ::A012_Get_AERONET_DirectSun::     113/132  Skopje_Macedonia             rows   1352  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:10 ::A012_Get_AERONET_DirectSun::     114/132  Sofia_IEBAS                  rows  22726  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:10 ::A012_Get_AERONET_DirectSun::     115/132  Sterzing_Airfield            rows   2453  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:10 ::A012_Get_AERONET_DirectSun::     116/132  Strzyzow                     rows   3870  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:10 ::A012_Get_AERONET_DirectSun::     117/132  Tabernas_PSA-DLR             rows    965  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:12 ::A012_Get_AERONET_DirectSun::     118/132  Tamanrasset_INM              rows  23949  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:13 ::A012_Get_AERONET_DirectSun::     119/132  Tel-Aviv_University          rows  18152  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:14 ::A012_Get_AERONET_DirectSun::     120/132  Thessaloniki                 rows  18977  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:14 ::A012_Get_AERONET_DirectSun::     121/132  Timisoara                    rows   5301  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:14 ::A012_Get_AERONET_DirectSun::     122/132  Toulon                       no data
+2026-12-18 12:03:14 ::A012_Get_AERONET_DirectSun::     123/132  Toulouse_MF                  rows  11292  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:15 ::A012_Get_AERONET_DirectSun::     124/132  Tudor_Hill                   rows  11013  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:16 ::A012_Get_AERONET_DirectSun::     125/132  Univ_Milano-Bicocca          rows   7007  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:16 ::A012_Get_AERONET_DirectSun::     126/132  Valladolid                   rows  20166  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:17 ::A012_Get_AERONET_DirectSun::     127/132  Vienna_BOKU                  rows   9498  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:17 ::A012_Get_AERONET_DirectSun::     128/132  Weizmann_Institute           rows  10151  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:18 ::A012_Get_AERONET_DirectSun::     129/132  Yevpatoria                   rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:18 ::A012_Get_AERONET_DirectSun::     130/132  Zaragoza                     rows  16322  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:19 ::A012_Get_AERONET_DirectSun::     131/132  Zinder_Airport               rows   4339  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:20 ::A012_Get_AERONET_DirectSun::     132/132  Zugspitze_KIT                rows   5876  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:20 ::A012_Get_AERONET_DirectSun:: ---- SDA20  ->  table 'sda20'
+2026-12-18 12:03:20 ::A012_Get_AERONET_DirectSun:: Header of SDA20 (70 columns, *Empty* dropped) from AAOT
+2026-12-18 12:03:21 ::A012_Get_AERONET_DirectSun:: Numeric columns: 63
+2026-12-18 12:03:21 ::A012_Get_AERONET_DirectSun:: Text columns:    ['Last_Processing_Date', 'Data_Quality_Level', 'AERONET_Site_Name', 'Measurement_Type(solar or lunar)']
+2026-12-18 12:03:21 ::A012_Get_AERONET_DirectSun::       1/132  AAOT                         rows  20102  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:21 ::A012_Get_AERONET_DirectSun::       2/132  AAU_Jackros_ET               rows  10161  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:22 ::A012_Get_AERONET_DirectSun::       3/132  ALERIA_MF                    rows  13009  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:22 ::A012_Get_AERONET_DirectSun::       4/132  ARM_Graciosa                 rows   7435  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:23 ::A012_Get_AERONET_DirectSun::       5/132  ATHENS_NTUA                  rows  25399  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:24 ::A012_Get_AERONET_DirectSun::       6/132  Agen_Palissy                 no data
+2026-12-18 12:03:24 ::A012_Get_AERONET_DirectSun::       7/132  AgiaGalini_AUTH              rows   8796  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:24 ::A012_Get_AERONET_DirectSun::       8/132  AgiaMarina_Xyliatou          rows  11376  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:25 ::A012_Get_AERONET_DirectSun::       9/132  Aire_sur_Adour_MF            rows   3740  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:25 ::A012_Get_AERONET_DirectSun::      10/132  Antikythera_NOA              rows   7108  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:26 ::A012_Get_AERONET_DirectSun::      11/132  Aosta                        rows   7271  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:26 ::A012_Get_AERONET_DirectSun::      12/132  Apulian_Tavoliere            rows    367  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:26 ::A012_Get_AERONET_DirectSun::      13/132  Aras_de_los_Olmos            rows   1804  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:26 ::A012_Get_AERONET_DirectSun::      14/132  Arcachon                     rows   5322  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:27 ::A012_Get_AERONET_DirectSun::      15/132  Aubiere_LAMP                 rows  12508  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:28 ::A012_Get_AERONET_DirectSun::      16/132  Badajoz                      rows  26900  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:28 ::A012_Get_AERONET_DirectSun::      17/132  Bambey-ISRA                  rows   4366  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:28 ::A012_Get_AERONET_DirectSun::      18/132  Banizoumbou                  no data
+2026-12-18 12:03:29 ::A012_Get_AERONET_DirectSun::      19/132  Barcelona                    rows  15308  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:29 ::A012_Get_AERONET_DirectSun::      20/132  Brest_MF                     rows   6051  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:29 ::A012_Get_AERONET_DirectSun::      21/132  Brno_Airport                 no data
+2026-12-18 12:03:30 ::A012_Get_AERONET_DirectSun::      22/132  Burjassot                    rows   1174  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:30 ::A012_Get_AERONET_DirectSun::      23/132  CATUC_Bamenda                no data
+2026-12-18 12:03:30 ::A012_Get_AERONET_DirectSun::      24/132  CIBA                         no data
+2026-12-18 12:03:30 ::A012_Get_AERONET_DirectSun::      25/132  CLUJ_UBB                     rows  10462  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:31 ::A012_Get_AERONET_DirectSun::      26/132  CUT-TEPAK                    rows  36460  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:32 ::A012_Get_AERONET_DirectSun::      27/132  Cabo_da_Roca                 rows  13612  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:33 ::A012_Get_AERONET_DirectSun::      28/132  Cairo_EMA_2                  rows   9682  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:33 ::A012_Get_AERONET_DirectSun::      29/132  Cape_San_Juan                rows   4127  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:33 ::A012_Get_AERONET_DirectSun::      30/132  Capo_Granitola               no data
+2026-12-18 12:03:33 ::A012_Get_AERONET_DirectSun::      31/132  Capo_Verde                   no data
+2026-12-18 12:03:34 ::A012_Get_AERONET_DirectSun::      32/132  Casablanca_Platform          rows  17153  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:35 ::A012_Get_AERONET_DirectSun::      33/132  Coruna                       rows  18469  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:35 ::A012_Get_AERONET_DirectSun::      34/132  Dakar_Belair                 rows  15247  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:36 ::A012_Get_AERONET_DirectSun::      35/132  Davos                        rows  10309  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:37 ::A012_Get_AERONET_DirectSun::      36/132  ESP-VLC-ELPALMAR             rows  10205  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:37 ::A012_Get_AERONET_DirectSun::      37/132  Eilat                        no data
+2026-12-18 12:03:37 ::A012_Get_AERONET_DirectSun::      38/132  El_Arenosillo                rows   4298  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:37 ::A012_Get_AERONET_DirectSun::      39/132  Ersa                         rows   2631  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:38 ::A012_Get_AERONET_DirectSun::      40/132  Evora                        rows   3871  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:38 ::A012_Get_AERONET_DirectSun::      41/132  FORTH_RSLab                  rows   3069  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:38 ::A012_Get_AERONET_DirectSun::      42/132  Finokalia-FKL                rows    192  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:39 ::A012_Get_AERONET_DirectSun::      43/132  Garmisch_KIT                 rows  10172  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:39 ::A012_Get_AERONET_DirectSun::      44/132  Gozo                         no data
+2026-12-18 12:03:40 ::A012_Get_AERONET_DirectSun::      45/132  Granada                      rows  29846  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:40 ::A012_Get_AERONET_DirectSun::      46/132  Guadiana_UGR_4               rows  14937  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:41 ::A012_Get_AERONET_DirectSun::      47/132  Halifax                      rows   6348  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:41 ::A012_Get_AERONET_DirectSun::      48/132  Helmos_NTUA                  rows    946  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:42 ::A012_Get_AERONET_DirectSun::      49/132  HohenpeissenbergDWD          rows  15833  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:42 ::A012_Get_AERONET_DirectSun::      50/132  IER_Cinzana                  rows   5862  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:43 ::A012_Get_AERONET_DirectSun::      51/132  IMAA_Potenza                 rows  10484  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:43 ::A012_Get_AERONET_DirectSun::      52/132  IMS-METU-ERDEMLI             rows  11830  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:44 ::A012_Get_AERONET_DirectSun::      53/132  IUP_Heidelberg_DE            rows   2627  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:44 ::A012_Get_AERONET_DirectSun::      54/132  Ilorin                       rows   3749  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:44 ::A012_Get_AERONET_DirectSun::      55/132  Innsbruck_MUI                rows   6631  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:45 ::A012_Get_AERONET_DirectSun::      56/132  Ispra                        rows  19153  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:47 ::A012_Get_AERONET_DirectSun::      57/132  Izana                        rows  43996  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:48 ::A012_Get_AERONET_DirectSun::      58/132  KAUST_Campus                 rows   1153  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:48 ::A012_Get_AERONET_DirectSun::      59/132  KITcube_Bolzano              rows   3763  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:48 ::A012_Get_AERONET_DirectSun::      60/132  KLOCX_Kolsass                rows   3305  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:48 ::A012_Get_AERONET_DirectSun::      61/132  Kanzelhohe_Obs               no data
+2026-12-18 12:03:49 ::A012_Get_AERONET_DirectSun::      62/132  Karlsruhe                    rows   8574  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:49 ::A012_Get_AERONET_DirectSun::      63/132  Koforidua_ANUC               rows   5478  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:49 ::A012_Get_AERONET_DirectSun::      64/132  Kosetice_NAOK                rows   3211  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:50 ::A012_Get_AERONET_DirectSun::      65/132  LAMTO-STATION                rows   3719  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:50 ::A012_Get_AERONET_DirectSun::      66/132  LAQUILA_Coppito              rows  13009  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:50 ::A012_Get_AERONET_DirectSun::      67/132  La_Laguna                    no data
+2026-12-18 12:03:51 ::A012_Get_AERONET_DirectSun::      68/132  La_Parguera                  rows  11295  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:51 ::A012_Get_AERONET_DirectSun::      69/132  Laegeren                     no data
+2026-12-18 12:03:51 ::A012_Get_AERONET_DirectSun::      70/132  Lampedusa                    rows   8830  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:51 ::A012_Get_AERONET_DirectSun::      71/132  Lecce_University             no data
+2026-12-18 12:03:52 ::A012_Get_AERONET_DirectSun::      72/132  MAGIC_ORM_La_Palma           rows   7833  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:53 ::A012_Get_AERONET_DirectSun::      73/132  Madrid                       rows  26798  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:54 ::A012_Get_AERONET_DirectSun::      74/132  Magurele_Inoe                rows  11800  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:54 ::A012_Get_AERONET_DirectSun::      75/132  Mainz                        rows   5054  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:55 ::A012_Get_AERONET_DirectSun::      76/132  Majadas                      rows   5432  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:55 ::A012_Get_AERONET_DirectSun::      77/132  Marseille_ATMO               rows   5201  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:55 ::A012_Get_AERONET_DirectSun::      78/132  Medenine-IRA                 rows   5829  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:55 ::A012_Get_AERONET_DirectSun::      79/132  Messina                      no data
+2026-12-18 12:03:56 ::A012_Get_AERONET_DirectSun::      80/132  Migal                        rows   7533  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:56 ::A012_Get_AERONET_DirectSun::      81/132  Mindelo_OSCM                 rows  10478  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:56 ::A012_Get_AERONET_DirectSun::      82/132  Modena                       rows   4336  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:57 ::A012_Get_AERONET_DirectSun::      83/132  Moldova                      rows   7069  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:58 ::A012_Get_AERONET_DirectSun::      84/132  Momuy_MF                     rows   7431  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:58 ::A012_Get_AERONET_DirectSun::      85/132  Mont_Joli                    rows  10526  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:58 ::A012_Get_AERONET_DirectSun::      86/132  Mt_Cimone                    rows    683  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:03:58 ::A012_Get_AERONET_DirectSun::      87/132  Munich_University            no data
+2026-12-18 12:03:59 ::A012_Get_AERONET_DirectSun::      88/132  Murcia                       rows  22369  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:00 ::A012_Get_AERONET_DirectSun::      89/132  NEON_GUAN                    rows  13759  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:01 ::A012_Get_AERONET_DirectSun::      90/132  Napoli_CeSMA                 rows  18552  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:02 ::A012_Get_AERONET_DirectSun::      91/132  Nicosia                      rows  24307  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:02 ::A012_Get_AERONET_DirectSun::      92/132  Nimes_Symetrie               rows   5955  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:03 ::A012_Get_AERONET_DirectSun::      93/132  OHP_OBSERVATOIRE             rows  18507  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:03 ::A012_Get_AERONET_DirectSun::      94/132  Ouagadougou                  no data
+2026-12-18 12:04:04 ::A012_Get_AERONET_DirectSun::      95/132  PLOCAN_Tower                 rows   5232  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:04 ::A012_Get_AERONET_DirectSun::      96/132  Palaiseau                    rows  14324  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:05 ::A012_Get_AERONET_DirectSun::      97/132  Palencia                     rows  20399  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:06 ::A012_Get_AERONET_DirectSun::      98/132  Palma_de_Mallorca            rows  10599  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:06 ::A012_Get_AERONET_DirectSun::      99/132  Paris                        rows   5035  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:06 ::A012_Get_AERONET_DirectSun::     100/132  Payerne                      rows   1414  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:07 ::A012_Get_AERONET_DirectSun::     101/132  Pic_du_midi                  rows   7789  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:07 ::A012_Get_AERONET_DirectSun::     102/132  Poprad-Ganovce               rows  10560  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:08 ::A012_Get_AERONET_DirectSun::     103/132  REIMS_GSMA                   rows  15977  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:09 ::A012_Get_AERONET_DirectSun::     104/132  Ragged_Point                 rows  10742  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:09 ::A012_Get_AERONET_DirectSun::     105/132  Rome_La_Sapienza             rows  20560  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:10 ::A012_Get_AERONET_DirectSun::     106/132  Rome_Tor_Vergata             rows   9213  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:10 ::A012_Get_AERONET_DirectSun::     107/132  Roque_Muchachos              rows   7475  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:11 ::A012_Get_AERONET_DirectSun::     108/132  SEDE_BOKER                   rows   2062  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:11 ::A012_Get_AERONET_DirectSun::     109/132  San_Pietro_Capo              no data
+2026-12-18 12:04:12 ::A012_Get_AERONET_DirectSun::     110/132  Santa_Cruz_Tenerife          rows  22087  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:12 ::A012_Get_AERONET_DirectSun::     111/132  Section-7_Platform           rows  19566  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:13 ::A012_Get_AERONET_DirectSun::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:04:13 ::A012_Get_AERONET_DirectSun::     113/132  Skopje_Macedonia             no data
+2026-12-18 12:04:14 ::A012_Get_AERONET_DirectSun::     114/132  Sofia_IEBAS                  rows  20411  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:14 ::A012_Get_AERONET_DirectSun::     115/132  Sterzing_Airfield            rows   2445  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:15 ::A012_Get_AERONET_DirectSun::     116/132  Strzyzow                     rows   3868  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:15 ::A012_Get_AERONET_DirectSun::     117/132  Tabernas_PSA-DLR             rows    965  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:15 ::A012_Get_AERONET_DirectSun::     118/132  Tamanrasset_INM              no data
+2026-12-18 12:04:16 ::A012_Get_AERONET_DirectSun::     119/132  Tel-Aviv_University          rows  18158  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:16 ::A012_Get_AERONET_DirectSun::     120/132  Thessaloniki                 rows  18976  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:17 ::A012_Get_AERONET_DirectSun::     121/132  Timisoara                    rows   5302  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:17 ::A012_Get_AERONET_DirectSun::     122/132  Toulon                       no data
+2026-12-18 12:04:17 ::A012_Get_AERONET_DirectSun::     123/132  Toulouse_MF                  rows  11040  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:18 ::A012_Get_AERONET_DirectSun::     124/132  Tudor_Hill                   rows  10985  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:18 ::A012_Get_AERONET_DirectSun::     125/132  Univ_Milano-Bicocca          no data
+2026-12-18 12:04:19 ::A012_Get_AERONET_DirectSun::     126/132  Valladolid                   rows  20159  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:19 ::A012_Get_AERONET_DirectSun::     127/132  Vienna_BOKU                  rows   9503  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:19 ::A012_Get_AERONET_DirectSun::     128/132  Weizmann_Institute           no data
+2026-12-18 12:04:19 ::A012_Get_AERONET_DirectSun::     129/132  Yevpatoria                   rows      1  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:20 ::A012_Get_AERONET_DirectSun::     130/132  Zaragoza                     rows  16038  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:20 ::A012_Get_AERONET_DirectSun::     131/132  Zinder_Airport               no data
+2026-12-18 12:04:20 ::A012_Get_AERONET_DirectSun::     132/132  Zugspitze_KIT                rows   5938  (outside Range 0, lunar 0, dup 0)
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Table aod15: 1511169 rows, 128 stations, 2025-01-01 04:52:39 .. 2025-12-31 20:08:05
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Table aod20: 1142626 rows, 108 stations, 2025-01-01 04:52:39 .. 2025-12-31 20:08:05
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Table sda15: 1499851 rows, 128 stations, 2025-01-01 04:52:39 .. 2025-12-31 20:08:05
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Table sda20: 1139010 rows, 108 stations, 2025-01-01 04:52:39 .. 2025-12-31 20:08:05
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Station summary: /home/anatsis/AERRTml/process/side_data/stations/A012_Get_AERONET_DirectSun_AER_RF_DS_2025_stations_summary.csv
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Level comparison: /home/anatsis/AERRTml/process/side_data/stations/A012_Get_AERONET_DirectSun_AER_RF_DS_2025_levels.csv
+2026-12-18 12:04:21 ::A012_Get_AERONET_DirectSun:: Report: /home/anatsis/AERRTml/process/side_data/stations/A012_Get_AERONET_DirectSun_AER_RF_DS_2025_report.txt
+2026-12-18 12:04:25 ::A012_Get_AERONET_DirectSun:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A012_Get_AERONET_DirectSun_AER_RF_DS_2025_*.png
+2026-12-18 12:04:25 ::A012_Get_AERONET_DirectSun:: Done in 0:13:49.084956

@@ -9,7 +9,7 @@ targets) for the stations of A011, and store it in a duckdb.
 Scientific logic, step by step
   1. Read the selected stations (Stations.File, from A011).
   2. Download, for every station and enabled scan (Inversions.Scans: ALM15,
-     HYB15, ...), the inversion product Inversions.Product (FRC: fluxes and
+     HYB15, ALM20, HYB20), the inversion product Inversions.Product (FRC: fluxes and
      radiative forcing) for the whole Range, all points (AVG 10).
      One raw text file (gzip, .txt.gz) per station and scan is kept on disk
      (Data.Raw_path/INV_<Product>_<SCAN><LEVEL>/).
@@ -29,6 +29,11 @@ Scientific logic, step by step
   5. The columns of InversionColumns are renamed to the target names
      (INV_RF_BOA, ...). The script stops when one is missing and prints the
      headers of the file. All other columns keep the AERONET names.
+  Steps 6 to 10 are done for each level apart (15 = Level 1.5, 20 = Level 2.0),
+  every level has its own tables, reports and plots. The levels are NOT merged:
+  a Level 2.0 retrieval is also in Level 1.5, merging would count it twice.
+  The fail-safes on "too few" stop only for Inversions.MainLevel, the level
+  used in the next steps, for the other level they are warnings.
   6. Double counting fail-safe: an ALM and a HYB retrieval of one station
      within Inversions.DuplicateMin minutes are the same sky conditions,
      only the Inversions.PreferScan one is kept.
@@ -47,10 +52,11 @@ Scientific logic, step by step
 
 Output
     duckdb:  <Data.AERONET_duckdb>_<DataScheme>_INV.duckdb
-             table inversions           kept retrievals, used by A020 / A030
-             table inversions_dropped   dropped retrievals with drop_reason
-             table stations_inversions  counts and flags per station
-             table download_log         one row per station and scan
+             table inversions_lev<L>           kept retrievals, used by A020 / A030
+             table inversions_dropped_lev<L>   dropped retrievals with drop_reason
+             table stations_inversions_lev<L>  counts and flags per station
+             table download_log                one row per station and scan
+             (<L> = 15, 20)
     NOTE a separate db from A012 (_DS.duckdb): A012 and A013 run at the same
     time in the Slurm chain, duckdb allows one writer.
 
@@ -147,6 +153,10 @@ TARGETS      = cnf.get("Targets", {}).get("TargetVars", {}) or {}
 ##  Scans to download: the service flag is <SCAN><LEVEL>, e.g. ALM15
 SCAN_FLAGS = [s for s, on in INV["Scans"].items() if on]
 
+##  Levels of the enabled scans, each level is processed apart (steps 6-10)
+LEVELS     = sorted({int(s[3:]) for s in SCAN_FLAGS if s[3:].isdigit()})
+MAIN_LEVEL = int(INV["MainLevel"])
+
 ##  Scan type text in the file (Retrieval_Measurement_Scan_Type) of each scan code
 SCAN_TYPE = {"ALM": "Almucantar", "HYB": "Hybrid"}
 
@@ -158,6 +168,7 @@ LAST_DAY  = (RANGE_UNTIL - pd.Timedelta(seconds = 1)).normalize()
 log(f"Range:          {RANGE_START} .. {RANGE_UNTIL}  (request days {FIRST_DAY:%F} .. {LAST_DAY:%F})")
 log(f"Service:        {INV['ServiceURL']}")
 log(f"Product:        {PRODUCT}  Scans: {SCAN_FLAGS}  AVG: {INV['AVG']}")
+log(f"Levels:         {LEVELS}  MainLevel: {MAIN_LEVEL}")
 log(f"DuplicateMin:   {DUP_MIN}  PreferScan: {PREFER}")
 log(f"MinInversions:  {MIN_INV}")
 log(f"Target columns: {INV_COLS}")
@@ -175,6 +186,8 @@ if len(SCAN_FLAGS) == 0:
 bad_flags = [s for s in SCAN_FLAGS if not re.fullmatch(r"(ALM|HYB)(10|15|20)", s)]
 if bad_flags:
     stop(f"Inversions.Scans must be ALM / HYB with level 10, 15 or 20, got {bad_flags}")
+if MAIN_LEVEL not in LEVELS:
+    stop(f"Inversions.MainLevel {MAIN_LEVEL} has no enabled scan in Inversions.Scans {SCAN_FLAGS}")
 if int(INV["AVG"]) != 10:
     stop(f"Inversions.AVG must be 10 (all points), got {INV['AVG']}")
 if PREFER not in ("ALM", "HYB"):
@@ -183,10 +196,14 @@ if len(INV_COLS) == 0:
     stop("InversionColumns is empty, there are no targets to read")
 if not STATIONS_FL.is_file():
     stop(f"Stations file not found, run A011 first: {STATIONS_FL}")
-if not DB_FILE.parent.is_dir():
-    stop(f"Folder of the output db does not exist: {DB_FILE.parent}")
 
+##  Output folders are created when missing (the first run on the hpc stopped
+##  here because Data.AERONET_duckdb pointed to a folder not made yet)
+for folder in [DB_FILE.parent, RAW_DIR]:
+    if not folder.is_dir():
+        log(f"Create missing folder: {folder}")
 RAW_DIR.mkdir(parents = True, exist_ok = True)
+DB_FILE.parent.mkdir(parents = True, exist_ok = True)
 PLOTS_DIR.mkdir(parents = True, exist_ok = True)
 
 
@@ -303,12 +320,19 @@ for flag in SCAN_FLAGS:
         raw_file = Path(row.file)
         info, df = read_aeronet_text(read_raw(raw_file))
 
+        ##  A reply with only the title line ("AERONET Data Download ...") and no
+        ##  header is how the service answers when a level has no data at all for
+        ##  the site (seen for Level 2.0 of 2025): no data, not a format error
+        title_only = all(l.startswith("AERONET Data Download") for l in info if l.strip())
+        if df is None and title_only:
+            df = pd.DataFrame()
+
         if df is None:
             print("\n".join(info))
             stop(f"No 'AERONET_Site,' header in {raw_file}, first lines above")
 
         if len(df) == 0:
-            per_file.append(dict(Site = site, scan = scan, rows_file = 0, rows_range = 0,
+            per_file.append(dict(Site = site, scan = scan, level = level, rows_file = 0, rows_range = 0,
                                  dup_time = 0))
             log(f"   {i:4d}/{len(scan_log)}  {site:<28s} no data")
             continue
@@ -382,7 +406,7 @@ for flag in SCAN_FLAGS:
             log(f"   WARNING {site} {flag}: {n_dup} duplicate times, the first is kept")
             typed = typed[~typed.time.duplicated()]
 
-        per_file.append(dict(Site = site, scan = scan, rows_file = n_file,
+        per_file.append(dict(Site = site, scan = scan, level = level, rows_file = n_file,
                              rows_range = len(typed), dup_time = n_dup))
         frames.append(typed)
         log(f"   {i:4d}/{len(scan_log)}  {site:<28s} retrievals {len(typed):5d}  "
@@ -397,312 +421,376 @@ per_file = pd.DataFrame(per_file)
 
 ##  Target names, the AERONET name is in the profile and in the report
 inv = inv.rename(columns = {v: k for k, v in INV_COLS.items()})
-log(f"Retrievals read: {len(inv)}  ({inv.groupby('scan').size().to_dict()})")
+log(f"Retrievals read: {len(inv)}  ({inv.groupby(['level', 'scan']).size().to_dict()})")
 
-if len(inv) == 0:
-    stop("No inversion inside the Range")
+##  All levels, each level is taken from here in the loop below
+inv_all = inv
 
-
-##  6. ALM / HYB duplicates  ---------------------------------------------------
-##  For every retrieval of the other scan, find the nearest retrieval of the
-##  preferred scan at the same station. Closer than DuplicateMin -> duplicate
-inv = inv.sort_values("time").reset_index(drop = True)
-inv["drop_reason"] = ""
-
-other = "HYB" if PREFER == "ALM" else "ALM"
-pref_t  = inv[inv.scan == PREFER][["Site", "time"]].rename(columns = {"time": "time_pref"})
-pref_t["time"] = pref_t.time_pref
-oth     = inv[inv.scan == other][["Site", "time"]].reset_index()
-n_dup_scan = 0
-if len(pref_t) > 0 and len(oth) > 0:
-    near = pd.merge_asof(oth.sort_values("time"), pref_t.sort_values("time"),
-                         on = "time", by = "Site", direction = "nearest",
-                         tolerance = pd.Timedelta(minutes = DUP_MIN))
-    dup_idx = near.loc[near.time_pref.notna(), "index"]
-    inv.loc[dup_idx, "drop_reason"] = "duplicate_scan"
-    n_dup_scan = len(dup_idx)
-    if n_dup_scan > 0:
-        dt = (near.time - near.time_pref).abs().dt.total_seconds() / 60
-        log(f"Time difference of the duplicates [min]: {dt.dropna().describe().round(2).to_dict()}")
-log(f"{other} retrievals within {DUP_MIN} min of a {PREFER} one (dropped): {n_dup_scan}")
-
-
-##  7. MinInversions per station  ----------------------------------------------
-kept_n = (inv[inv.drop_reason == ""].groupby("Site").size()
-          .reindex(stations.Site, fill_value = 0))
-few    = kept_n[kept_n < MIN_INV]
-inv.loc[(inv.drop_reason == "") & inv.Site.isin(few.index), "drop_reason"] = "min_inversions"
-log(f"Stations with < {MIN_INV} retrievals: {len(few)} "
-    f"(with zero: {(few == 0).sum()})")
-
-st_inv = stations[["Site", "latitude", "longitude", "elevation_m"]].copy()
-for scan in ["ALM", "HYB"]:
-    st_inv[f"n_{scan}"] = st_inv.Site.map(inv[inv.scan == scan].groupby("Site").size()).fillna(0).astype(int)
-st_inv["n_duplicate_scan"] = st_inv.Site.map(inv[inv.drop_reason == "duplicate_scan"]
-                                             .groupby("Site").size()).fillna(0).astype(int)
-st_inv["n_kept"]           = st_inv.Site.map(kept_n).astype(int)
-st_inv["ok_min_inversions"] = st_inv.n_kept >= MIN_INV
-st_inv.insert(0, "Data_Scheme", DATA_SCHEME)
-
-kept    = inv[inv.drop_reason == ""].drop(columns = ["drop_reason"]).reset_index(drop = True)
-dropped = inv[inv.drop_reason != ""].reset_index(drop = True)
-n_st_ok = int(st_inv.ok_min_inversions.sum())
-log(f"Kept retrievals: {len(kept)} at {n_st_ok} stations,  dropped: {len(dropped)} "
-    f"{dropped.drop_reason.value_counts().to_dict()}")
-
-##  Fail-safe: retrievals must be left, and the station-wise split must be possible
-if len(kept) == 0:
-    stop("No retrieval left after the duplicate and MinInversions filters")
-if SPLITS["Method"] == "station":
-    min_pct  = min(SPLITS["Train"], SPLITS["Valid"], SPLITS["Test"])
-    smallest = int(np.floor(n_st_ok * min_pct / 100))
-    log(f"Station split check: {n_st_ok} stations -> smallest set ~{smallest} "
-        f"(need {SPLITS['MinStationsPerSet']})")
-    if smallest < SPLITS["MinStationsPerSet"]:
-        st_inv.to_csv(STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations.csv", index = False)
-        stop(f"Too few stations with >= {MIN_INV} retrievals for a station-wise split: {n_st_ok}. "
-             f"Lower Stations.MinInversions, enable more scans, or widen the Domain")
-
-
-##  8. Write the tables and read back  -----------------------------------------
+##  Download log in the db, once for all levels
 con = ibis.duckdb.connect(str(DB_FILE))
 log(f"DB opened {DB_FILE}")
-write_table(con, "inversions",          kept)
-write_table(con, "inversions_dropped",  dropped)
-write_table(con, "stations_inversions", st_inv)
-write_table(con, "download_log",        dl_log)
+write_table(con, "download_log", dl_log)
 
-##  Counts per station and scan in the db must equal the DataFrame
-tbl  = con.table("inversions")
-db_n = (tbl.group_by(["Site", "scan"]).aggregate(n = tbl.count())
-           .execute().set_index(["Site", "scan"]).n.sort_index())
-df_n = kept.groupby(["Site", "scan"]).size().sort_index()
-if not db_n.equals(df_n.astype(db_n.dtype)):
-    print(pd.concat([db_n.rename("db"), df_n.rename("df")], axis = 1).to_string())
-    stop("Counts of table inversions differ from the kept retrievals")
-tr = tbl.aggregate(t0 = tbl.time.min(), t1 = tbl.time.max(), n = tbl.count()).execute().iloc[0]
-log(f"Table inversions: {tr.n} rows, {tr.t0} .. {tr.t1}")
-if tr.t0 < RANGE_START or tr.t1 >= RANGE_UNTIL:
-    stop("Table inversions has times outside the Range")
-for name in ["inversions_dropped", "stations_inversions"]:
-    log(f"Table {name}: {con.table(name).count().execute()} rows")
+level_counts = []   ##  kept retrievals per station and level, for the comparison
+
+
+
+##  Steps 6 to 10, for each level apart  ======================================
+##  Level 2.0 retrievals are also in Level 1.5, so the levels are never merged:
+##  every level gets its own tables (suffix _lev15, _lev20), reports and plots
+for LEV in LEVELS:
+    IS_MAIN = LEV == MAIN_LEVEL
+    LSFX    = f"_lev{LEV}"
+    log(f"======== Level {LEV}  {'(MainLevel)' if IS_MAIN else ''}  ========")
+
+    inv = inv_all[inv_all.level == LEV].copy()
+    if len(inv) == 0:
+        if IS_MAIN:
+            stop(f"No lev{LEV} inversion inside the Range (MainLevel)")
+        log(f"WARNING: no lev{LEV} inversion inside the Range, no tables for this level")
+        continue
+
+    ##  6. ALM / HYB duplicates  ---------------------------------------------------
+    ##  For every retrieval of the other scan, find the nearest retrieval of the
+    ##  preferred scan at the same station. Closer than DuplicateMin -> duplicate
+    inv = inv.sort_values("time").reset_index(drop = True)
+    inv["drop_reason"] = ""
+
+    other = "HYB" if PREFER == "ALM" else "ALM"
+    pref_t  = inv[inv.scan == PREFER][["Site", "time"]].rename(columns = {"time": "time_pref"})
+    pref_t["time"] = pref_t.time_pref
+    oth     = inv[inv.scan == other][["Site", "time"]].reset_index()
+    n_dup_scan = 0
+    if len(pref_t) > 0 and len(oth) > 0:
+        near = pd.merge_asof(oth.sort_values("time"), pref_t.sort_values("time"),
+                             on = "time", by = "Site", direction = "nearest",
+                             tolerance = pd.Timedelta(minutes = DUP_MIN))
+        dup_idx = near.loc[near.time_pref.notna(), "index"]
+        inv.loc[dup_idx, "drop_reason"] = "duplicate_scan"
+        n_dup_scan = len(dup_idx)
+        if n_dup_scan > 0:
+            dt = (near.time - near.time_pref).abs().dt.total_seconds() / 60
+            log(f"Time difference of the duplicates [min]: {dt.dropna().describe().round(2).to_dict()}")
+    log(f"{other} retrievals within {DUP_MIN} min of a {PREFER} one (dropped): {n_dup_scan}")
+
+
+    ##  7. MinInversions per station  ----------------------------------------------
+    kept_n = (inv[inv.drop_reason == ""].groupby("Site").size()
+              .reindex(stations.Site, fill_value = 0))
+    few    = kept_n[kept_n < MIN_INV]
+    inv.loc[(inv.drop_reason == "") & inv.Site.isin(few.index), "drop_reason"] = "min_inversions"
+    log(f"Stations with < {MIN_INV} retrievals: {len(few)} "
+        f"(with zero: {(few == 0).sum()})")
+
+    st_inv = stations[["Site", "latitude", "longitude", "elevation_m"]].copy()
+    for scan in ["ALM", "HYB"]:
+        st_inv[f"n_{scan}"] = st_inv.Site.map(inv[inv.scan == scan].groupby("Site").size()).fillna(0).astype(int)
+    st_inv["n_duplicate_scan"] = st_inv.Site.map(inv[inv.drop_reason == "duplicate_scan"]
+                                                 .groupby("Site").size()).fillna(0).astype(int)
+    st_inv["n_kept"]           = st_inv.Site.map(kept_n).astype(int)
+    st_inv["ok_min_inversions"] = st_inv.n_kept >= MIN_INV
+    st_inv.insert(0, "Data_Scheme", DATA_SCHEME)
+
+    kept    = inv[inv.drop_reason == ""].drop(columns = ["drop_reason"]).reset_index(drop = True)
+    dropped = inv[inv.drop_reason != ""].reset_index(drop = True)
+    n_st_ok = int(st_inv.ok_min_inversions.sum())
+    log(f"Kept retrievals: {len(kept)} at {n_st_ok} stations,  dropped: {len(dropped)} "
+        f"{dropped.drop_reason.value_counts().to_dict()}")
+
+    ##  Fail-safe: retrievals must be left, and the station-wise split must be possible
+    ##  (stop for the MainLevel, warning for the other level)
+    if len(kept) == 0:
+        if IS_MAIN:
+            stop(f"No retrieval left after the duplicate and MinInversions filters (lev{LEV})")
+        log(f"WARNING: no lev{LEV} retrieval left after the filters, no tables for this level")
+        continue
+    if SPLITS["Method"] == "station":
+        min_pct  = min(SPLITS["Train"], SPLITS["Valid"], SPLITS["Test"])
+        smallest = int(np.floor(n_st_ok * min_pct / 100))
+        log(f"Station split check: {n_st_ok} stations -> smallest set ~{smallest} "
+            f"(need {SPLITS['MinStationsPerSet']})")
+        if smallest < SPLITS["MinStationsPerSet"]:
+            msg = (f"Too few lev{LEV} stations with >= {MIN_INV} retrievals for a station-wise "
+                   f"split: {n_st_ok}. Lower Stations.MinInversions, enable more scans, or widen the Domain")
+            if IS_MAIN:
+                st_inv.to_csv(STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations{LSFX}.csv", index = False)
+                stop(msg)
+            log(f"WARNING: {msg}")
+
+
+    ##  8. Write the tables and read back  -----------------------------------------
+    write_table(con, f"inversions{LSFX}",          kept)
+    write_table(con, f"inversions_dropped{LSFX}",  dropped)
+    write_table(con, f"stations_inversions{LSFX}", st_inv)
+
+    ##  Counts per station and scan in the db must equal the DataFrame
+    tbl  = con.table(f"inversions{LSFX}")
+    db_n = (tbl.group_by(["Site", "scan"]).aggregate(n = tbl.count())
+               .execute().set_index(["Site", "scan"]).n.sort_index())
+    df_n = kept.groupby(["Site", "scan"]).size().sort_index()
+    if not db_n.equals(df_n.astype(db_n.dtype)):
+        print(pd.concat([db_n.rename("db"), df_n.rename("df")], axis = 1).to_string())
+        stop(f"Counts of table inversions{LSFX} differ from the kept retrievals")
+    tr = tbl.aggregate(t0 = tbl.time.min(), t1 = tbl.time.max(), n = tbl.count()).execute().iloc[0]
+    log(f"Table inversions{LSFX}: {tr.n} rows, {tr.t0} .. {tr.t1}")
+    if tr.t0 < RANGE_START or tr.t1 >= RANGE_UNTIL:
+        stop(f"Table inversions{LSFX} has times outside the Range")
+    for name in [f"inversions_dropped{LSFX}", f"stations_inversions{LSFX}"]:
+        log(f"Table {name}: {con.table(name).count().execute()} rows")
+
+    ##  for the level comparison after the loop
+    level_counts.append(st_inv[["Site", "n_kept"]].assign(level = LEV))
+
+
+    ##  9. Checks and report  ------------------------------------------------------
+    ##  a. Targets against the physical limits of the profile (counted only, the
+    ##     limits are applied later, when the target dataset is exported)
+    target_rows = []
+    for tname in INV_COLS:
+        v   = kept[tname]
+        lim = (TARGETS.get(tname) or {}).get("physical_limits") or {}
+        lo, hi = lim.get("lower"), lim.get("upper")
+        target_rows.append(dict(
+            target = tname, aeronet_column = INV_COLS[tname], n = int(v.notna().sum()),
+            n_null = int(v.isna().sum()),
+            min = v.min(), p01 = v.quantile(0.01), median = v.median(),
+            p99 = v.quantile(0.99), max = v.max(),
+            lower = lo, upper = hi,
+            n_below = int((v < lo).sum()) if lo is not None else np.nan,
+            n_above = int((v > hi).sum()) if hi is not None else np.nan,
+        ))
+    target_stats = pd.DataFrame(target_rows)
+
+    ##  b. Atmospheric forcing, shortwave: RF_atm = RF_TOA - RF_BOA >= 0 expected
+    n_atm_neg = np.nan
+    if {"INV_RF_BOA", "INV_RF_TOA"} <= set(kept.columns):
+        rf_atm    = kept.INV_RF_TOA - kept.INV_RF_BOA
+        n_atm_neg = int((rf_atm < -1).sum())          ##  1 W/m2 tolerance for rounding
+
+    ##  c. AERONET quality information of the kept retrievals
+    c_l2r  = "If_Retrieval_is_L2(without_L2_0.4_AOD_440_threshold)"
+    c_l2a  = "If_AOD_is_L2"
+    c_a440 = "Coincident_AOD440nm"
+    c_sky  = "Sky_Residual(%)"
+    c_sza  = "Average_Solar_Zenith_Angles_for_Flux_Calculation(Degrees)"
+    qual = {}
+    for c in [c_l2r, c_l2a, c_a440, c_sky, c_sza]:
+        if c not in kept.columns:
+            log(f"WARNING column {c} not in the file, its check is skipped")
+    qual["frac_retrieval_L2_criteria"] = kept[c_l2r].eq(1).mean() if c_l2r in kept else np.nan
+    qual["frac_AOD_is_L2"]             = kept[c_l2a].eq(1).mean() if c_l2a in kept else np.nan
+    ##  L2 needs AOD440 >= 0.4 for the absorption products; the forcing is given
+    ##  also below that, its uncertainty is larger there (CHECK if to filter later)
+    qual["frac_AOD440_ge_0.4"]         = kept[c_a440].ge(0.4).mean() if c_a440 in kept else np.nan
+    qual["median_sky_residual_%"]      = kept[c_sky].median() if c_sky in kept else np.nan
+
+    ##  d. per station and scan, from the files
+    per_station = (st_inv.merge(per_file[per_file.level == LEV].pivot_table(index = "Site", columns = "scan",
+                                                     values = "rows_file", aggfunc = "sum")
+                                        .add_prefix("file_").reset_index(),
+                                on = "Site", how = "left"))
+
+    st_inv_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations{LSFX}.csv"
+    per_station.to_csv(st_inv_file, index = False)
+    log(f"Station table: {st_inv_file}")
+
+    report_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_report{LSFX}.txt"
+    with open(report_file, "w") as f:
+        f.write(f"{SCRIPT_NAME}  {datetime.now():%F %T}\n")
+        f.write(f"Profile:    {profile_file}\n")
+        f.write(f"DataScheme: {DATA_SCHEME}\n")
+        f.write(f"Range:      {RANGE_START} .. {RANGE_UNTIL}\n")
+        f.write(f"Product:    {PRODUCT}   Scans: {SCAN_FLAGS}\n")
+        f.write(f"Level:      lev{LEV}   (MainLevel: {MAIN_LEVEL})\n")
+        f.write(f"DB:         {DB_FILE}\n")
+        f.write(f"Raw files:  {RAW_DIR}\n\n")
+        f.write("Downloads:\n")
+        f.write(dl_log.groupby(["flag", "status"]).size().to_string() + "\n\n")
+        f.write(f"Retrievals in Range:          {len(inv)}  {inv.groupby('scan').size().to_dict()}\n")
+        f.write(f"Dropped duplicate_scan:       {n_dup_scan}  ({other} within {DUP_MIN} min of {PREFER})\n")
+        f.write(f"Dropped min_inversions:       {(dropped.drop_reason == 'min_inversions').sum()}  "
+                f"(stations < {MIN_INV}: {len(few)})\n")
+        f.write(f"Kept:                         {len(kept)}  {kept.groupby('scan').size().to_dict()}\n")
+        f.write(f"Stations kept:                {n_st_ok} / {len(stations)}\n")
+        f.write(f"Stations without any retrieval: {list(kept_n.index[kept_n == 0])}\n")
+        f.write(f"Stations below MinInversions:   {list(few.index[few > 0])}\n\n")
+        f.write("Quality of the kept retrievals:\n")
+        for k, v in qual.items():
+            f.write(f"   {k:<28s} {v:.3f}\n")
+        f.write(f"\nAtmospheric forcing RF_TOA - RF_BOA < -1 W/m2 (not expected in SW): {n_atm_neg}\n\n")
+        f.write("Targets (kept retrievals), physical_limits from Targets.TargetVars:\n")
+        with pd.option_context("display.width", 300, "display.max_columns", 30):
+            f.write(target_stats.to_string(index = False) + "\n")
+            f.write("\nPer station:\n")
+            f.write(per_station.to_string(index = False) + "\n")
+    log(f"Report: {report_file}")
+
+    ##  Also on the log, these decide if the targets are usable
+    log("Targets summary:")
+    print(target_stats[["target", "n", "min", "median", "max", "n_below", "n_above"]].to_string(index = False))
+    for k, v in qual.items():
+        log(f"   {k:<28s} {v:.3f}")
+    log(f"Atmospheric forcing < -1 W/m2: {n_atm_neg}")
+
+
+    ##  10. Plots  -----------------------------------------------------------------
+    pfx = PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}{LSFX}"
+    scan_colors = {"ALM": "tab:blue", "HYB": "tab:orange"}
+
+    ##  a. Retrievals per station and scan, with the MinInversions line
+    s = st_inv.sort_values("Site").reset_index(drop = True)
+    fig, ax = plt.subplots(figsize = (13, 4.5))
+    xx = np.arange(len(s))
+    ax.bar(xx, s.n_ALM, color = scan_colors["ALM"], label = "ALM")
+    ax.bar(xx, s.n_HYB, bottom = s.n_ALM, color = scan_colors["HYB"], label = "HYB")
+    ax.axhline(MIN_INV, c = "r", ls = "--", lw = 1, label = f"MinInversions {MIN_INV}")
+    ax.set_xticks(xx)
+    ax.set_xticklabels(s.Site, rotation = 90, fontsize = 4)
+    ax.set_ylabel("retrievals in Range")
+    ax.set_title(f"{PRODUCT} retrievals per station, kept stations {n_st_ok} / {len(s)}")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(f"{pfx}_per_station.png", dpi = 150)
+    plt.close(fig)
+
+    ##  b. Distributions of the targets, per scan, with the physical limits
+    nt  = len(INV_COLS)
+    fig, axs = plt.subplots(1, nt, figsize = (4 * nt, 3.8))
+    axs = np.atleast_1d(axs)
+    for ax, tname in zip(axs, INV_COLS):
+        vals = kept[tname].dropna()
+        if len(vals) == 0:
+            continue
+        bins = np.linspace(vals.quantile(0.001), vals.quantile(0.999), 60)
+        for scan in ["ALM", "HYB"]:
+            ax.hist(kept.loc[kept.scan == scan, tname].dropna(), bins = bins, histtype = "step",
+                    color = scan_colors[scan], label = scan)
+        lim = (TARGETS.get(tname) or {}).get("physical_limits") or {}
+        for k in ["lower", "upper"]:
+            if lim.get(k) is not None:
+                ax.axvline(lim[k], c = "r", ls = "--", lw = 1)
+        ax.set_xlabel(f"{tname}\n{INV_COLS[tname]}", fontsize = 8)
+        ax.legend(fontsize = 7)
+    fig.suptitle(f"Targets, kept retrievals ({len(kept)})")
+    fig.tight_layout()
+    fig.savefig(f"{pfx}_targets_hist.png", dpi = 150)
+    plt.close(fig)
+
+    ##  c. Forcing against coincident AOD 440 (colour SZA), and TOA against BOA
+    if {"INV_RF_BOA", "INV_RF_TOA"} <= set(kept.columns) and c_a440 in kept and c_sza in kept:
+        fig, axs = plt.subplots(1, 3, figsize = (15, 4.5))
+        for ax, tname in zip(axs[:2], ["INV_RF_BOA", "INV_RF_TOA"]):
+            sc = ax.scatter(kept[c_a440], kept[tname], c = kept[c_sza], s = 2, cmap = "plasma")
+            ax.set_xlabel("Coincident AOD 440 nm")
+            ax.set_ylabel(f"{tname} [W/m2]")
+            ax.grid(alpha = 0.3)
+        fig.colorbar(sc, ax = axs[1], label = "SZA [°]")
+        axs[2].scatter(kept.INV_RF_BOA, kept.INV_RF_TOA, s = 2, c = kept.scan.map(scan_colors))
+        lo = np.nanmin([kept.INV_RF_BOA.min(), kept.INV_RF_TOA.min()])
+        axs[2].plot([lo, 0], [lo, 0], "k--", lw = 1, label = "1:1 (no absorption)")
+        axs[2].set_title("blue ALM, orange HYB", fontsize = 8)
+        axs[2].set_xlabel("INV_RF_BOA [W/m2]")
+        axs[2].set_ylabel("INV_RF_TOA [W/m2]")
+        axs[2].legend(fontsize = 8)
+        axs[2].grid(alpha = 0.3)
+        fig.tight_layout()
+        fig.savefig(f"{pfx}_forcing_vs_AOD.png", dpi = 150)
+        plt.close(fig)
+
+    ##  d. When the retrievals are: hour of day (UTC) and month, per scan
+    fig, axs = plt.subplots(1, 2, figsize = (11, 4))
+    for scan in ["ALM", "HYB"]:
+        tt = kept.loc[kept.scan == scan, "time"]
+        axs[0].hist(tt.dt.hour + tt.dt.minute / 60, bins = np.arange(0, 24.5, 0.5),
+                    histtype = "step", color = scan_colors[scan], label = scan)
+        axs[1].hist(tt.dt.month, bins = np.arange(0.5, 13.5, 1), histtype = "step",
+                    color = scan_colors[scan], label = scan)
+    axs[0].set_xlabel("hour UTC")
+    axs[1].set_xlabel("month")
+    axs[0].legend()
+    fig.suptitle("Kept retrievals in time")
+    fig.tight_layout()
+    fig.savefig(f"{pfx}_time_of_retrievals.png", dpi = 150)
+    plt.close(fig)
+
+    ##  e. Map, size = kept retrievals, red x = dropped station
+    fig, ax = plt.subplots(figsize = (11, 6))
+    bad = st_inv[~st_inv.ok_min_inversions]
+    ax.scatter(bad.longitude, bad.latitude, marker = "x", c = "tab:red",
+               label = f"< {MIN_INV} retrievals ({len(bad)})")
+    okk = st_inv[st_inv.ok_min_inversions]
+    sc = ax.scatter(okk.longitude, okk.latitude, c = okk.n_kept, s = 10 + 80 * okk.n_kept / max(1, okk.n_kept.max()),
+                    cmap = "viridis", edgecolor = "k", linewidth = 0.3, label = f"kept ({len(okk)})")
+    fig.colorbar(sc, ax = ax, label = "kept retrievals")
+    ax.set_xlabel("Longitude [°]")
+    ax.set_ylabel("Latitude [°]")
+    ax.legend(loc = "lower left", fontsize = 8)
+    ax.grid(alpha = 0.3)
+    ax.set_title(f"Inversion stations, {DATA_SCHEME}")
+    fig.tight_layout()
+    fig.savefig(f"{pfx}_map.png", dpi = 150)
+    plt.close(fig)
+
+    ##  f. One time series per station (all retrievals, dropped ones as x)
+    if INV["Plot"]["Enable"]:
+        st_dir = PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}{LSFX}_stations"
+        st_dir.mkdir(parents = True, exist_ok = True)
+        for site, g in inv.groupby("Site"):
+            if INV["Plot"]["Stations"] != "all" and site not in INV["Plot"]["Stations"]:
+                continue
+            rf_cols = [c for c in ["INV_RF_BOA", "INV_RF_TOA"] if c in g.columns]
+            fig, axs = plt.subplots(len(rf_cols), 1, figsize = (11, 2.8 * len(rf_cols)),
+                                    sharex = True, squeeze = False)
+            for ax, c in zip(axs[:, 0], rf_cols):
+                for scan in ["ALM", "HYB"]:
+                    gk = g[(g.scan == scan) & (g.drop_reason == "")]
+                    gd = g[(g.scan == scan) & (g.drop_reason != "")]
+                    ax.plot(gk.time, gk[c], ".", ms = 3, c = scan_colors[scan], label = f"{scan} kept {len(gk)}")
+                    if len(gd):
+                        ax.plot(gd.time, gd[c], "x", ms = 3, c = scan_colors[scan], alpha = 0.6,
+                                label = f"{scan} dropped {len(gd)}")
+                ax.set_ylabel(f"{c} [W/m2]")
+                ax.grid(alpha = 0.3)
+                ax.legend(fontsize = 7)
+            axs[0, 0].set_xlim(RANGE_START, RANGE_UNTIL)
+            fig.suptitle(f"{site}  {PRODUCT}")
+            fig.tight_layout()
+            fig.savefig(st_dir / f"{site}_{PRODUCT}.png", dpi = 110)
+            plt.close(fig)
+
+    log(f"Plots saved: {pfx}_*.png")
+
 con.disconnect()
 
 
-##  9. Checks and report  ------------------------------------------------------
-##  a. Targets against the physical limits of the profile (counted only, the
-##     limits are applied later, when the target dataset is exported)
-target_rows = []
-for tname in INV_COLS:
-    v   = kept[tname]
-    lim = (TARGETS.get(tname) or {}).get("physical_limits") or {}
-    lo, hi = lim.get("lower"), lim.get("upper")
-    target_rows.append(dict(
-        target = tname, aeronet_column = INV_COLS[tname], n = int(v.notna().sum()),
-        n_null = int(v.isna().sum()),
-        min = v.min(), p01 = v.quantile(0.01), median = v.median(),
-        p99 = v.quantile(0.99), max = v.max(),
-        lower = lo, upper = hi,
-        n_below = int((v < lo).sum()) if lo is not None else np.nan,
-        n_above = int((v > hi).sum()) if hi is not None else np.nan,
-    ))
-target_stats = pd.DataFrame(target_rows)
-
-##  b. Atmospheric forcing, shortwave: RF_atm = RF_TOA - RF_BOA >= 0 expected
-n_atm_neg = np.nan
-if {"INV_RF_BOA", "INV_RF_TOA"} <= set(kept.columns):
-    rf_atm    = kept.INV_RF_TOA - kept.INV_RF_BOA
-    n_atm_neg = int((rf_atm < -1).sum())          ##  1 W/m2 tolerance for rounding
-
-##  c. AERONET quality information of the kept retrievals
-c_l2r  = "If_Retrieval_is_L2(without_L2_0.4_AOD_440_threshold)"
-c_l2a  = "If_AOD_is_L2"
-c_a440 = "Coincident_AOD440nm"
-c_sky  = "Sky_Residual(%)"
-c_sza  = "Average_Solar_Zenith_Angles_for_Flux_Calculation(Degrees)"
-qual = {}
-for c in [c_l2r, c_l2a, c_a440, c_sky, c_sza]:
-    if c not in kept.columns:
-        log(f"WARNING column {c} not in the file, its check is skipped")
-qual["frac_retrieval_L2_criteria"] = kept[c_l2r].eq(1).mean() if c_l2r in kept else np.nan
-qual["frac_AOD_is_L2"]             = kept[c_l2a].eq(1).mean() if c_l2a in kept else np.nan
-##  L2 needs AOD440 >= 0.4 for the absorption products; the forcing is given
-##  also below that, its uncertainty is larger there (CHECK if to filter later)
-qual["frac_AOD440_ge_0.4"]         = kept[c_a440].ge(0.4).mean() if c_a440 in kept else np.nan
-qual["median_sky_residual_%"]      = kept[c_sky].median() if c_sky in kept else np.nan
-
-##  d. per station and scan, from the files
-per_station = (st_inv.merge(per_file.pivot_table(index = "Site", columns = "scan",
-                                                 values = "rows_file", aggfunc = "sum")
-                                    .add_prefix("file_").reset_index(),
-                            on = "Site", how = "left"))
-
-st_inv_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations.csv"
-per_station.to_csv(st_inv_file, index = False)
-log(f"Station table: {st_inv_file}")
-
-report_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_report.txt"
-with open(report_file, "w") as f:
-    f.write(f"{SCRIPT_NAME}  {datetime.now():%F %T}\n")
-    f.write(f"Profile:    {profile_file}\n")
-    f.write(f"DataScheme: {DATA_SCHEME}\n")
-    f.write(f"Range:      {RANGE_START} .. {RANGE_UNTIL}\n")
-    f.write(f"Product:    {PRODUCT}   Scans: {SCAN_FLAGS}\n")
-    f.write(f"DB:         {DB_FILE}\n")
-    f.write(f"Raw files:  {RAW_DIR}\n\n")
-    f.write("Downloads:\n")
-    f.write(dl_log.groupby(["flag", "status"]).size().to_string() + "\n\n")
-    f.write(f"Retrievals in Range:          {len(inv)}  {inv.groupby('scan').size().to_dict()}\n")
-    f.write(f"Dropped duplicate_scan:       {n_dup_scan}  ({other} within {DUP_MIN} min of {PREFER})\n")
-    f.write(f"Dropped min_inversions:       {(dropped.drop_reason == 'min_inversions').sum()}  "
-            f"(stations < {MIN_INV}: {len(few)})\n")
-    f.write(f"Kept:                         {len(kept)}  {kept.groupby('scan').size().to_dict()}\n")
-    f.write(f"Stations kept:                {n_st_ok} / {len(stations)}\n")
-    f.write(f"Stations without any retrieval: {list(kept_n.index[kept_n == 0])}\n")
-    f.write(f"Stations below MinInversions:   {list(few.index[few > 0])}\n\n")
-    f.write("Quality of the kept retrievals:\n")
-    for k, v in qual.items():
-        f.write(f"   {k:<28s} {v:.3f}\n")
-    f.write(f"\nAtmospheric forcing RF_TOA - RF_BOA < -1 W/m2 (not expected in SW): {n_atm_neg}\n\n")
-    f.write("Targets (kept retrievals), physical_limits from Targets.TargetVars:\n")
-    with pd.option_context("display.width", 300, "display.max_columns", 30):
-        f.write(target_stats.to_string(index = False) + "\n")
-        f.write("\nPer station:\n")
-        f.write(per_station.to_string(index = False) + "\n")
-log(f"Report: {report_file}")
-
-##  Also on the log, these decide if the targets are usable
-log("Targets summary:")
-print(target_stats[["target", "n", "min", "median", "max", "n_below", "n_above"]].to_string(index = False))
-for k, v in qual.items():
-    log(f"   {k:<28s} {v:.3f}")
-log(f"Atmospheric forcing < -1 W/m2: {n_atm_neg}")
-
-
-##  10. Plots  -----------------------------------------------------------------
-pfx = PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}"
-scan_colors = {"ALM": "tab:blue", "HYB": "tab:orange"}
-
-##  a. Retrievals per station and scan, with the MinInversions line
-s = st_inv.sort_values("Site").reset_index(drop = True)
-fig, ax = plt.subplots(figsize = (13, 4.5))
-xx = np.arange(len(s))
-ax.bar(xx, s.n_ALM, color = scan_colors["ALM"], label = "ALM")
-ax.bar(xx, s.n_HYB, bottom = s.n_ALM, color = scan_colors["HYB"], label = "HYB")
-ax.axhline(MIN_INV, c = "r", ls = "--", lw = 1, label = f"MinInversions {MIN_INV}")
-ax.set_xticks(xx)
-ax.set_xticklabels(s.Site, rotation = 90, fontsize = 4)
-ax.set_ylabel("retrievals in Range")
-ax.set_title(f"{PRODUCT} retrievals per station, kept stations {n_st_ok} / {len(s)}")
-ax.legend()
-fig.tight_layout()
-fig.savefig(f"{pfx}_per_station.png", dpi = 150)
-plt.close(fig)
-
-##  b. Distributions of the targets, per scan, with the physical limits
-nt  = len(INV_COLS)
-fig, axs = plt.subplots(1, nt, figsize = (4 * nt, 3.8))
-axs = np.atleast_1d(axs)
-for ax, tname in zip(axs, INV_COLS):
-    vals = kept[tname].dropna()
-    if len(vals) == 0:
-        continue
-    bins = np.linspace(vals.quantile(0.001), vals.quantile(0.999), 60)
-    for scan in ["ALM", "HYB"]:
-        ax.hist(kept.loc[kept.scan == scan, tname].dropna(), bins = bins, histtype = "step",
-                color = scan_colors[scan], label = scan)
-    lim = (TARGETS.get(tname) or {}).get("physical_limits") or {}
-    for k in ["lower", "upper"]:
-        if lim.get(k) is not None:
-            ax.axvline(lim[k], c = "r", ls = "--", lw = 1)
-    ax.set_xlabel(f"{tname}\n{INV_COLS[tname]}", fontsize = 8)
-    ax.legend(fontsize = 7)
-fig.suptitle(f"Targets, kept retrievals ({len(kept)})")
-fig.tight_layout()
-fig.savefig(f"{pfx}_targets_hist.png", dpi = 150)
-plt.close(fig)
-
-##  c. Forcing against coincident AOD 440 (colour SZA), and TOA against BOA
-if {"INV_RF_BOA", "INV_RF_TOA"} <= set(kept.columns) and c_a440 in kept and c_sza in kept:
-    fig, axs = plt.subplots(1, 3, figsize = (15, 4.5))
-    for ax, tname in zip(axs[:2], ["INV_RF_BOA", "INV_RF_TOA"]):
-        sc = ax.scatter(kept[c_a440], kept[tname], c = kept[c_sza], s = 2, cmap = "plasma")
-        ax.set_xlabel("Coincident AOD 440 nm")
-        ax.set_ylabel(f"{tname} [W/m2]")
+##  11. Level 2.0 against Level 1.5  -------------------------------------------
+##  Kept retrievals per station of each level, and the fraction of the 1.5
+##  retrievals that are also 2.0 (2025 may not be calibrated everywhere yet)
+if len(level_counts) > 1:
+    lev_cmp = (pd.concat(level_counts)
+                 .pivot_table(index = "Site", columns = "level", values = "n_kept", fill_value = 0)
+                 .astype(int)
+                 .add_prefix("n_kept_lev"))
+    if {"n_kept_lev15", "n_kept_lev20"} <= set(lev_cmp.columns):
+        n15 = lev_cmp.n_kept_lev15
+        lev_cmp["frac_20_of_15"] = (lev_cmp.n_kept_lev20 / n15.where(n15 > 0)).round(3)
+        log(f"Kept retrievals lev20 / lev15: {lev_cmp.n_kept_lev20.sum()} / {n15.sum()},  "
+            f"stations with lev15 but no lev20: {int(((n15 > 0) & (lev_cmp.n_kept_lev20 == 0)).sum())},  "
+            f"median station fraction {lev_cmp.frac_20_of_15.median():.3f}")
+        fig, ax = plt.subplots(figsize = (5.5, 5))
+        ax.scatter(n15, lev_cmp.n_kept_lev20, s = 10)
+        mx = max(1, n15.max())
+        ax.plot([0, mx], [0, mx], "k--", lw = 1, label = "1:1")
+        ax.set_xlabel("kept retrievals lev15")
+        ax.set_ylabel("kept retrievals lev20")
+        ax.set_title("Inversions, one point per station")
+        ax.legend()
         ax.grid(alpha = 0.3)
-    fig.colorbar(sc, ax = axs[1], label = "SZA [°]")
-    axs[2].scatter(kept.INV_RF_BOA, kept.INV_RF_TOA, s = 2, c = kept.scan.map(scan_colors))
-    lo = np.nanmin([kept.INV_RF_BOA.min(), kept.INV_RF_TOA.min()])
-    axs[2].plot([lo, 0], [lo, 0], "k--", lw = 1, label = "1:1 (no absorption)")
-    axs[2].set_title("blue ALM, orange HYB", fontsize = 8)
-    axs[2].set_xlabel("INV_RF_BOA [W/m2]")
-    axs[2].set_ylabel("INV_RF_TOA [W/m2]")
-    axs[2].legend(fontsize = 8)
-    axs[2].grid(alpha = 0.3)
-    fig.tight_layout()
-    fig.savefig(f"{pfx}_forcing_vs_AOD.png", dpi = 150)
-    plt.close(fig)
-
-##  d. When the retrievals are: hour of day (UTC) and month, per scan
-fig, axs = plt.subplots(1, 2, figsize = (11, 4))
-for scan in ["ALM", "HYB"]:
-    tt = kept.loc[kept.scan == scan, "time"]
-    axs[0].hist(tt.dt.hour + tt.dt.minute / 60, bins = np.arange(0, 24.5, 0.5),
-                histtype = "step", color = scan_colors[scan], label = scan)
-    axs[1].hist(tt.dt.month, bins = np.arange(0.5, 13.5, 1), histtype = "step",
-                color = scan_colors[scan], label = scan)
-axs[0].set_xlabel("hour UTC")
-axs[1].set_xlabel("month")
-axs[0].legend()
-fig.suptitle("Kept retrievals in time")
-fig.tight_layout()
-fig.savefig(f"{pfx}_time_of_retrievals.png", dpi = 150)
-plt.close(fig)
-
-##  e. Map, size = kept retrievals, red x = dropped station
-fig, ax = plt.subplots(figsize = (11, 6))
-bad = st_inv[~st_inv.ok_min_inversions]
-ax.scatter(bad.longitude, bad.latitude, marker = "x", c = "tab:red",
-           label = f"< {MIN_INV} retrievals ({len(bad)})")
-okk = st_inv[st_inv.ok_min_inversions]
-sc = ax.scatter(okk.longitude, okk.latitude, c = okk.n_kept, s = 10 + 80 * okk.n_kept / max(1, okk.n_kept.max()),
-                cmap = "viridis", edgecolor = "k", linewidth = 0.3, label = f"kept ({len(okk)})")
-fig.colorbar(sc, ax = ax, label = "kept retrievals")
-ax.set_xlabel("Longitude [°]")
-ax.set_ylabel("Latitude [°]")
-ax.legend(loc = "lower left", fontsize = 8)
-ax.grid(alpha = 0.3)
-ax.set_title(f"Inversion stations, {DATA_SCHEME}")
-fig.tight_layout()
-fig.savefig(f"{pfx}_map.png", dpi = 150)
-plt.close(fig)
-
-##  f. One time series per station (all retrievals, dropped ones as x)
-if INV["Plot"]["Enable"]:
-    st_dir = PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations"
-    st_dir.mkdir(parents = True, exist_ok = True)
-    for site, g in inv.groupby("Site"):
-        if INV["Plot"]["Stations"] != "all" and site not in INV["Plot"]["Stations"]:
-            continue
-        rf_cols = [c for c in ["INV_RF_BOA", "INV_RF_TOA"] if c in g.columns]
-        fig, axs = plt.subplots(len(rf_cols), 1, figsize = (11, 2.8 * len(rf_cols)),
-                                sharex = True, squeeze = False)
-        for ax, c in zip(axs[:, 0], rf_cols):
-            for scan in ["ALM", "HYB"]:
-                gk = g[(g.scan == scan) & (g.drop_reason == "")]
-                gd = g[(g.scan == scan) & (g.drop_reason != "")]
-                ax.plot(gk.time, gk[c], ".", ms = 3, c = scan_colors[scan], label = f"{scan} kept {len(gk)}")
-                if len(gd):
-                    ax.plot(gd.time, gd[c], "x", ms = 3, c = scan_colors[scan], alpha = 0.6,
-                            label = f"{scan} dropped {len(gd)}")
-            ax.set_ylabel(f"{c} [W/m2]")
-            ax.grid(alpha = 0.3)
-            ax.legend(fontsize = 7)
-        axs[0, 0].set_xlim(RANGE_START, RANGE_UNTIL)
-        fig.suptitle(f"{site}  {PRODUCT}")
         fig.tight_layout()
-        fig.savefig(st_dir / f"{site}_{PRODUCT}.png", dpi = 110)
+        fig.savefig(PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}_levels_15_vs_20.png", dpi = 150)
         plt.close(fig)
+    lev_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_levels.csv"
+    lev_cmp.to_csv(lev_file)
+    log(f"Level comparison: {lev_file}")
 
-log(f"Plots saved: {pfx}_*.png")
 log(f"Done in {datetime.now() - TIC}")

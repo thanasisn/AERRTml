@@ -42,7 +42,7 @@ LOGs:
     Run:        "/home/anatsis/AERRTml/00_LOGs/Run_hpc.log"
     Repo:       "/home/anatsis/AERRTml/process/side_data/hpc/AERML_repo_"
     RMetrics:   "/home/anatsis/AERRTml/process/side_data/Retrieval_metrics_"
-    Plots:      "/home/anatsis/AERRTml/01_REPORTS/plots"
+    Plots:      "/home/anatsis/AERRTml/01_REPORTS/hpc_plots"
 
 ##  Spatial setup  -------------------------------------------------------------
 ##  Only used to select the stations, no grid in this project
@@ -85,7 +85,12 @@ DirectSun:
     ##  CHECK: 2025 Level 2.0 may still be incomplete (needs post field calibration)
     ##  15 : Level 1.5 (cloud screened, quality controlled)
     ##  20 : Level 2.0 (quality assured)
-    Level:       15
+    ##  Every level of the list is downloaded to its own folder and table
+    ##  (aod15, aod20, ...), the levels are never merged (2.0 is a subset of 1.5)
+    Levels:      [15, 20]
+    ##  Level used by the next steps (A020 / A030), the "no data" fail-safes
+    ##  stop only for this level, the other level gives warnings
+    MainLevel:   15
     ##  10 = all points
     AVG:         10
     Products:
@@ -102,11 +107,15 @@ Inversions:
     ##  Level codes of the service, set one or both to yes
     ##  ALM : almucantar scans, need SZA >= ~50°, morning / afternoon only
     ##  HYB : hybrid scans, also at smaller SZA, more points around noon
+    ##  Each level goes to its own tables (inversions_lev15, inversions_lev20, ...)
     Scans:
         ALM15:   yes
         HYB15:   yes
-        ALM20:   no
-        HYB20:   no
+        ALM20:   yes
+        HYB20:   yes
+    ##  Level used by the next steps (A020 / A030), its fail-safes stop the run
+    ##  (MinInversions, station split), for the other level they are warnings
+    MainLevel:   15
     ##  FRC : radiative forcing (target),  ALL : every retrieval in one file
     ##  ALL is needed only for Features.UseInversionProps
     Product:     "FRC"
@@ -122,14 +131,14 @@ Inversions:
 
 ##  INPUT DATA  ----------------------------------------------------------------
 Data:
-    Raw_path:          "/home/anatsis/DATA_SAT/AERONET/v3_AERML"
-    Data_path:         "/home/anatsis/DATA_AERML/"
+    Raw_path:          "/home/anatsis/DATA_SAT/AERONET/v3_AERRTml"
+    Data_path:         "/home/anatsis/DATA_AERRTml/"
     ##  raw tables per product: direct sun, SDA, inversions
-    AERONET_duckdb:    "/home/anatsis/DATA_AERML/AERONET"
+    AERONET_duckdb:    "/home/anatsis/DATA_AERRTml/AERONET"
     ##  matched rows: one inversion + matched direct sun features
-    Main_duckdb:       "/home/anatsis/DATA_AERML/Main_AER"
-    Retrieve_duckdb:   "/home/anatsis/DATA_AERML/Retrieve"
-    Test_best:         "/home/anatsis/DATA_AERML/Best_to_test.json"
+    Main_duckdb:       "/home/anatsis/DATA_AERRTml/Main_AER"
+    Retrieve_duckdb:   "/home/anatsis/DATA_AERRTml/Retrieve"
+    Test_best:         "/home/anatsis/DATA_AERRTml/Best_to_test.json"
     Models_dir:        "/home/anatsis/AERRTml/process/side_data/Models_evaluations/"
     SideData_dir:      "/home/anatsis/AERRTml/process/side_data/"
 

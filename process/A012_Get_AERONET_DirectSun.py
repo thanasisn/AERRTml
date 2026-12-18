@@ -9,7 +9,11 @@ A011 and store them in a duckdb, one table per product.
 Scientific logic, step by step
   1. Read the selected stations (Stations.File, from A011).
   2. Download, for every station and product (DirectSun.Products: AOD, SDA),
-     the all points file (AVG 10) of DirectSun.Level for the whole Range.
+     the all points file (AVG 10) of every level in DirectSun.Levels
+     (15 = Level 1.5, 20 = Level 2.0) for the whole Range.
+     Each level goes to its own raw folder and table, the levels are NOT
+     merged: Level 2.0 rows are a subset of the Level 1.5 rows (after the
+     post field calibration), merging them would count a measurement twice.
      One raw text file (gzip, .txt.gz) per station and product is kept on disk
      (Data.Raw_path/<PRODUCT><LEVEL>/), so the tables can be rebuilt and
      checked without downloading again.
@@ -35,12 +39,17 @@ Scientific logic, step by step
   7. Per station summary (csv + report): rows, days with data, first / last
      time, availability of the AOD bands used as features (440, 500, 675,
      870, 1020 nm), values outside physical ranges (counted, not removed).
+     Level 2.0 against Level 1.5: rows per station of each level, the
+     fraction of the 1.5 rows that reached 2.0 (2025 may not be calibrated
+     everywhere yet).
   8. Plots: daily counts of all stations, distributions, and one time series
-     image per station (DirectSun.Plot).
+     image per station (DirectSun.Plot), for every product and level.
+  Fail-safes on "no data" stop only for DirectSun.MainLevel, the level used
+  in the next steps; an empty other level is reported as a warning.
 
 Output
     duckdb:  <Data.AERONET_duckdb>_<DataScheme>_DS.duckdb
-             tables  aod<LEVEL>, sda<LEVEL>   (e.g. aod15, sda15)
+             tables  aod<LEVEL>, sda<LEVEL>   (e.g. aod15, sda15, aod20, sda20)
              table   download_log   (one row per station and product)
     NOTE A013 writes the inversions to a separate db (_INV.duckdb): A012 and
     A013 run at the same time in the Slurm chain, duckdb allows one writer.
@@ -109,11 +118,15 @@ STATIONS_FL  = Path(cnf["Stations"]["File"])
 RAW_DIR      = Path(cnf["Data"]["Raw_path"])
 DB_FILE      = Path(f"{cnf['Data']['AERONET_duckdb']}_{DATA_SCHEME}_DS.duckdb")
 PLOTS_DIR    = Path(cnf["LOGs"]["Plots"])
-LEVEL        = int(DS["Level"])
+LEVELS       = [int(l) for l in DS["Levels"]]
+MAIN_LEVEL   = int(DS["MainLevel"])
 FILL_VALUE   = float(DS["FillValue"])
 
 ##  Products to download: the service flag is <PRODUCT><LEVEL>, e.g. AOD15
 PRODUCTS = [p for p, on in DS["Products"].items() if on]
+
+##  Every product at every level, e.g. [("AOD", 15), ("AOD", 20), ("SDA", 15), ...]
+TAGS = [(prod, lev) for prod in PRODUCTS for lev in LEVELS]
 
 ##  Days requested: the service includes both days, Until is exclusive
 FIRST_DAY = RANGE_START.normalize()
@@ -122,7 +135,7 @@ LAST_DAY  = (RANGE_UNTIL - pd.Timedelta(seconds = 1)).normalize()
 ##  Show the options, so the log documents the run
 log(f"Range:        {RANGE_START} .. {RANGE_UNTIL}  (request days {FIRST_DAY:%F} .. {LAST_DAY:%F})")
 log(f"Service:      {DS['ServiceURL']}")
-log(f"Products:     {PRODUCTS}  Level: {LEVEL}  AVG: {DS['AVG']}")
+log(f"Products:     {PRODUCTS}  Levels: {LEVELS}  MainLevel: {MAIN_LEVEL}  AVG: {DS['AVG']}")
 log(f"Stations:     {STATIONS_FL}")
 log(f"Raw files:    {RAW_DIR}")
 log(f"Output db:    {DB_FILE}")
@@ -132,8 +145,11 @@ log(f"Download:     NWorkers={DL['NWorkers']}  Pause={DL['Pause']}  "
 ##  Sanity of the options
 if RANGE_UNTIL <= RANGE_START:
     stop("Range.Until must be after Range.Start")
-if LEVEL not in (10, 15, 20):
-    stop(f"DirectSun.Level must be 10, 15 or 20, got {LEVEL}")
+bad_lev = [l for l in LEVELS if l not in (15, 20)]
+if len(LEVELS) == 0 or bad_lev or len(set(LEVELS)) != len(LEVELS):
+    stop(f"DirectSun.Levels must be a list of 15 and / or 20 without repeats, got {LEVELS}")
+if MAIN_LEVEL not in LEVELS:
+    stop(f"DirectSun.MainLevel {MAIN_LEVEL} is not in DirectSun.Levels {LEVELS}")
 if int(DS["AVG"]) != 10:
     stop(f"DirectSun.AVG must be 10 (all points), the matching to the inversions needs it, got {DS['AVG']}")
 if len(PRODUCTS) == 0:
@@ -143,10 +159,14 @@ if unknown:
     stop(f"Unknown DirectSun.Products: {sorted(unknown)}, only AOD and SDA are handled")
 if not STATIONS_FL.is_file():
     stop(f"Stations file not found, run A011 first: {STATIONS_FL}")
-if not DB_FILE.parent.is_dir():
-    stop(f"Folder of the output db does not exist: {DB_FILE.parent}")
 
+##  Output folders are created when missing (the first run on the hpc stopped
+##  here because Data.AERONET_duckdb pointed to a folder not made yet)
+for folder in [DB_FILE.parent, RAW_DIR]:
+    if not folder.is_dir():
+        log(f"Create missing folder: {folder}")
 RAW_DIR.mkdir(parents = True, exist_ok = True)
+DB_FILE.parent.mkdir(parents = True, exist_ok = True)
 PLOTS_DIR.mkdir(parents = True, exist_ok = True)
 
 
@@ -167,15 +187,15 @@ if (stations.Data_Scheme != DATA_SCHEME).any():
 ##  One task per station and product, the raw text is kept as it came (gzip)
 ##  File name has the requested days, a different Range gives other files
 tasks = []
-for prod in PRODUCTS:
-    tag      = f"{prod}{LEVEL}"
+for prod, lev in TAGS:
+    tag      = f"{prod}{lev}"
     prod_dir = RAW_DIR / tag
     prod_dir.mkdir(parents = True, exist_ok = True)
     for site in stations.Site:
         raw_file = prod_dir / f"{site}_{FIRST_DAY:%Y%m%d}_{LAST_DAY:%Y%m%d}.txt.gz"
         url      = build_url(DS["ServiceURL"], site, FIRST_DAY, LAST_DAY,
                              {tag: 1, "AVG": DS["AVG"]})
-        tasks.append(dict(product = prod, tag = tag, Site = site,
+        tasks.append(dict(product = prod, level = lev, tag = tag, Site = site,
                           file = raw_file, url = url))
 
 
@@ -230,7 +250,7 @@ for t in tasks:
     if t["action"] == "on_disk":
         t.update(dict(status = "on_disk", bytes = t["file"].stat().st_size, error = ""))
 
-dl_log = pd.DataFrame(tasks)[["product", "tag", "Site", "action", "status", "bytes", "error", "file", "url"]]
+dl_log = pd.DataFrame(tasks)[["product", "level", "tag", "Site", "action", "status", "bytes", "error", "file", "url"]]
 dl_log["file"] = dl_log.file.astype(str)
 
 ##  Keep the log of the downloads next to the stations file, also when we stop
@@ -252,12 +272,12 @@ if len(failed) > 0:
 con = ibis.duckdb.connect(str(DB_FILE))
 log(f"DB opened {DB_FILE}")
 
-summary    = []   ##  one row per station and product
-daily_cnt  = {}   ##  product -> DataFrame station x day of row counts
-plot_cols  = {}   ##  product -> columns kept for the overview plots
+summary    = []   ##  one row per station, product and level
+daily_cnt  = {}   ##  tag -> DataFrame station x day of row counts
+plot_cols  = {}   ##  tag -> columns kept for the overview plots
 
-for prod in PRODUCTS:
-    tag   = f"{prod}{LEVEL}"
+for prod, lev in TAGS:
+    tag   = f"{prod}{lev}"
     table = tag.lower()
     log(f"---- {tag}  ->  table '{table}'")
 
@@ -274,20 +294,28 @@ for prod in PRODUCTS:
     daily        = []
     overview     = []
 
-    prod_log = dl_log[dl_log["product"] == prod]
+    prod_log = dl_log[dl_log.tag == tag]
     for i, row in enumerate(prod_log.itertuples(), start = 1):
         site     = row.Site
         raw_file = Path(row.file)
         info, df = read_aeronet_text(read_raw(raw_file))
 
         ##  No header line: the reply is not an AERONET data file
+        ##  A reply with only the title line ("AERONET Data Download ...") and no
+        ##  header is how the service answers when a level has no data at all for
+        ##  the site (seen for Level 2.0 of 2025): no data, not a format error
+        title_only = all(l.startswith("AERONET Data Download") for l in info if l.strip())
+        if df is None and title_only:
+            df = pd.DataFrame()
+
         if df is None:
             print("\n".join(info))
             stop(f"No 'AERONET_Site,' header in {raw_file}, first lines above")
 
         ##  No rows: the station has no data of this product / level in Range
         if len(df) == 0:
-            summary.append(dict(product = prod, Site = site, status = "no_data", rows = 0))
+            summary.append(dict(tag = tag, product = prod, level = lev, Site = site,
+                                status = "no_data", rows = 0))
             log(f"   {i:4d}/{len(prod_log)}  {site:<28s} no data")
             continue
 
@@ -333,8 +361,8 @@ for prod in PRODUCTS:
         if lev_col not in typed.columns:
             stop(f"No {lev_col} column in {raw_file.name}")
         levels = typed[lev_col].unique()
-        if list(levels) != [f"lev{LEVEL}"]:
-            stop(f"{raw_file.name}: requested lev{LEVEL}, file has {levels}")
+        if list(levels) != [f"lev{lev}"]:
+            stop(f"{raw_file.name}: requested lev{lev}, file has {levels}")
 
         ##  SDA: solar measurements only (the lunar ones are other physics / times)
         n_lunar = 0
@@ -369,7 +397,7 @@ for prod in PRODUCTS:
             con.insert(table, typed[schema_df.columns])
 
         ##  Station summary
-        srow = dict(product = prod, Site = site, status = "ok" if len(typed) > 0 else "no_data",
+        srow = dict(tag = tag, product = prod, level = lev, Site = site, status = "ok" if len(typed) > 0 else "no_data",
                     rows = len(typed), dropped_outside_range = n_out,
                     dropped_lunar = n_lunar, dropped_dup_time = n_dup)
         if len(typed) > 0:
@@ -455,11 +483,14 @@ for prod in PRODUCTS:
             fig.savefig(st_dir / f"{site}_{tag}.png", dpi = 110)
             plt.close(fig)
 
+    ##  No station at all: stop for the main level, warn for the other
     if header_ref is None:
-        stop(f"No station has {tag} data in Range")
+        if lev == MAIN_LEVEL:
+            stop(f"No station has {tag} data in Range (MainLevel)")
+        log(f"WARNING: no station has {tag} data in Range, table '{table}' is not created")
 
-    daily_cnt[prod] = pd.concat(daily, axis = 1, sort = True).fillna(0).T if daily else pd.DataFrame()
-    plot_cols[prod] = pd.concat(overview, ignore_index = True) if overview else pd.DataFrame()
+    daily_cnt[tag] = pd.concat(daily, axis = 1, sort = True).fillna(0).T if daily else pd.DataFrame()
+    plot_cols[tag] = pd.concat(overview, ignore_index = True) if overview else pd.DataFrame()
 
 ##  Download log in the db too, to trace each table row to its file and URL
 if "download_log" in con.list_tables():
@@ -472,14 +503,20 @@ summary = pd.DataFrame(summary)
 
 ##  6. Read back check  --------------------------------------------------------
 ##  Row counts per station in the db must equal what we inserted
-for prod in PRODUCTS:
-    table = f"{prod}{LEVEL}".lower()
+for prod, lev in TAGS:
+    tag   = f"{prod}{lev}"
+    table = tag.lower()
+    ##  A level without any data has no table (warned above)
+    if (summary[summary.tag == tag].rows > 0).sum() == 0:
+        if table in con.list_tables():
+            stop(f"Table {table} exists but no rows were inserted")
+        continue
     tbl   = con.table(table)
     db_n  = (tbl.group_by("Site")
                 .aggregate(n = tbl.count())
                 .execute()
                 .set_index("Site").n)
-    ins_n = summary[(summary["product"] == prod) & (summary.rows > 0)].set_index("Site").rows
+    ins_n = summary[(summary.tag == tag) & (summary.rows > 0)].set_index("Site").rows
     if not db_n.sort_index().equals(ins_n.sort_index().astype(db_n.dtype)):
         print(pd.concat([db_n.rename("db"), ins_n.rename("inserted")], axis = 1).to_string())
         stop(f"Row counts of table {table} differ from the inserted rows")
@@ -497,7 +534,21 @@ summary_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_stations_summa
 summary.to_csv(summary_file, index = False)
 log(f"Station summary: {summary_file}")
 
-aod_sum = summary[summary["product"] == "AOD"].set_index("Site") if "AOD" in PRODUCTS else None
+##  The band / range checks are reported for the main level
+aod_sum = (summary[summary.tag == f"AOD{MAIN_LEVEL}"].set_index("Site")
+           if "AOD" in PRODUCTS else None)
+
+##  Level 2.0 against Level 1.5, rows per station of each product
+lev_cmp = None
+if set(LEVELS) == {15, 20}:
+    lev_cmp = (summary.pivot_table(index = "Site", columns = "tag", values = "rows",
+                                   aggfunc = "sum", fill_value = 0))
+    for prod in PRODUCTS:
+        n15 = lev_cmp[f"{prod}15"]
+        lev_cmp[f"{prod}_frac_20_of_15"] = (lev_cmp[f"{prod}20"] / n15.where(n15 > 0)).round(3)
+    lev_cmp_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_levels.csv"
+    lev_cmp.to_csv(lev_cmp_file)
+    log(f"Level comparison: {lev_cmp_file}")
 
 report_file = STATIONS_FL.parent / f"{SCRIPT_NAME}_{DATA_SCHEME}_report.txt"
 with open(report_file, "w") as f:
@@ -505,16 +556,26 @@ with open(report_file, "w") as f:
     f.write(f"Profile:    {profile_file}\n")
     f.write(f"DataScheme: {DATA_SCHEME}\n")
     f.write(f"Range:      {RANGE_START} .. {RANGE_UNTIL}\n")
-    f.write(f"Level:      {LEVEL}   Products: {PRODUCTS}\n")
+    f.write(f"Levels:     {LEVELS}  MainLevel: {MAIN_LEVEL}   Products: {PRODUCTS}\n")
     f.write(f"DB:         {DB_FILE}\n")
     f.write(f"Raw files:  {RAW_DIR}\n\n")
     f.write("Downloads:\n")
     f.write(dl_log.groupby(["tag", "status"]).size().to_string() + "\n\n")
-    for prod in PRODUCTS:
-        s = summary[summary["product"] == prod]
-        f.write(f"{prod}{LEVEL}: stations with data {(s.rows > 0).sum()} / {len(s)},  rows {s.rows.sum()}\n")
+    for prod, lev in TAGS:
+        s = summary[summary.tag == f"{prod}{lev}"]
+        f.write(f"{prod}{lev}: stations with data {(s.rows > 0).sum()} / {len(s)},  rows {s.rows.sum()}\n")
         f.write(f"   no data: {list(s.Site[s.rows == 0])}\n")
+    if lev_cmp is not None:
+        f.write("\nLevel 2.0 against Level 1.5 (rows in Range, fraction of 1.5 rows that are 2.0):\n")
+        for prod in PRODUCTS:
+            fr = lev_cmp[f"{prod}_frac_20_of_15"]
+            f.write(f"   {prod}: total {lev_cmp[f'{prod}20'].sum()} / {lev_cmp[f'{prod}15'].sum()}"
+                    f"  stations with 1.5 but no 2.0: {int(((lev_cmp[f'{prod}15'] > 0) & (lev_cmp[f'{prod}20'] == 0)).sum())}"
+                    f"  median station fraction {fr.median():.3f}\n")
+        with pd.option_context("display.width", 300, "display.max_columns", 40):
+            f.write(lev_cmp.to_string() + "\n")
     if aod_sum is not None:
+        f.write(f"\nChecks below are for AOD{MAIN_LEVEL} (MainLevel)\n")
         ok = aod_sum[aod_sum.rows > 0]
         ##  Targets.EXISTING_VARS asks DS_AOD_500, stations without 500 nm lose all rows
         no500 = ok[ok.frac_AOD_500 < 0.01]
@@ -530,9 +591,9 @@ with open(report_file, "w") as f:
             f.write(f"   {c:<18s} {int(ok[c].sum())}\n")
     ##  One block per product, only the columns of that product
     with pd.option_context("display.width", 300, "display.max_columns", 40):
-        for prod in PRODUCTS:
-            s = summary[summary["product"] == prod].dropna(axis = 1, how = "all")
-            f.write(f"\nPer station, {prod}{LEVEL}:\n")
+        for prod, lev in TAGS:
+            s = summary[summary.tag == f"{prod}{lev}"].dropna(axis = 1, how = "all")
+            f.write(f"\nPer station, {prod}{lev}:\n")
             f.write(s.to_string(index = False) + "\n")
 log(f"Report: {report_file}")
 
@@ -541,7 +602,7 @@ log(f"Report: {report_file}")
 pfx = PLOTS_DIR / f"{SCRIPT_NAME}_{DATA_SCHEME}"
 
 ##  a. Daily counts, station x day: gaps and instrument changes are visible here
-for prod, cnt in daily_cnt.items():
+for tag, cnt in daily_cnt.items():
     if cnt.empty:
         continue
     ##  every day of the Range as a column, days without data at any station stay 0
@@ -556,16 +617,16 @@ for prod, cnt in daily_cnt.items():
     ax.set_yticks(np.arange(len(cnt)))
     ax.set_yticklabels(cnt.index, fontsize = 4)
     fig.colorbar(im, ax = ax, label = "rows per day")
-    ax.set_title(f"{prod}{LEVEL} rows per station and day ({len(cnt)} stations)")
+    ax.set_title(f"{tag} rows per station and day ({len(cnt)} stations)")
     fig.tight_layout()
-    fig.savefig(f"{pfx}_{prod}_daily_counts.png", dpi = 150)
+    fig.savefig(f"{pfx}_{tag}_daily_counts.png", dpi = 150)
     plt.close(fig)
 
 ##  b. Rows per station, stations without data are listed in the report
 fig, ax = plt.subplots(figsize = (12, 4))
-for prod in PRODUCTS:
-    s = summary[summary["product"] == prod].sort_values("Site")
-    ax.plot(np.arange(len(s)), s.rows, "o-", ms = 3, label = f"{prod}{LEVEL}")
+for prod, lev in TAGS:
+    s = summary[summary.tag == f"{prod}{lev}"].sort_values("Site")
+    ax.plot(np.arange(len(s)), s.rows, "o-" if lev == 15 else "s--", ms = 3, label = f"{prod}{lev}")
 ax.set_xticks(np.arange(len(s)))
 ax.set_xticklabels(s.Site, rotation = 90, fontsize = 4)
 ax.set_ylabel("rows in Range")
@@ -577,8 +638,11 @@ fig.savefig(f"{pfx}_rows_per_station.png", dpi = 150)
 plt.close(fig)
 
 ##  c. Distributions of the feature candidates, all stations
-if "AOD" in plot_cols and not plot_cols["AOD"].empty:
-    pc = plot_cols["AOD"]
+##  one figure per level with data
+for tag in [f"AOD{lev}" for lev in LEVELS]:
+    if tag not in plot_cols or plot_cols[tag].empty:
+        continue
+    pc = plot_cols[tag]
     fig, axs = plt.subplots(1, 3, figsize = (13, 4))
     for c in ["AOD_440nm", "AOD_500nm", "AOD_870nm"]:
         axs[0].hist(pc[c].dropna(), bins = np.linspace(0, 2, 81), histtype = "step", label = c)
@@ -589,13 +653,16 @@ if "AOD" in plot_cols and not plot_cols["AOD"].empty:
     axs[1].set_xlabel("AE 440-870")
     axs[2].hist(pc["Precipitable_Water(cm)"].dropna(), bins = 60)
     axs[2].set_xlabel("PW [cm]")
-    fig.suptitle(f"AOD{LEVEL}, all stations, {len(pc)} rows")
+    fig.suptitle(f"{tag}, all stations, {len(pc)} rows")
     fig.tight_layout()
-    fig.savefig(f"{pfx}_AOD_distributions.png", dpi = 150)
+    fig.savefig(f"{pfx}_{tag}_distributions.png", dpi = 150)
     plt.close(fig)
 
-if "SDA" in plot_cols and not plot_cols["SDA"].empty:
-    pc = plot_cols["SDA"]
+##  one figure per level with data
+for tag in [f"SDA{lev}" for lev in LEVELS]:
+    if tag not in plot_cols or plot_cols[tag].empty:
+        continue
+    pc = plot_cols[tag]
     fig, axs = plt.subplots(1, 2, figsize = (10, 4))
     axs[0].hist(pc["Fine_Mode_AOD_500nm[tau_f]"].dropna(),   bins = np.linspace(0, 1.5, 61), histtype = "step", label = "fine")
     axs[0].hist(pc["Coarse_Mode_AOD_500nm[tau_c]"].dropna(), bins = np.linspace(0, 1.5, 61), histtype = "step", label = "coarse")
@@ -604,9 +671,9 @@ if "SDA" in plot_cols and not plot_cols["SDA"].empty:
     axs[0].legend()
     axs[1].hist(pc["FineModeFraction_500nm[eta]"].dropna(), bins = np.linspace(0, 1, 51))
     axs[1].set_xlabel("FMF 500 nm")
-    fig.suptitle(f"SDA{LEVEL}, all stations, {len(pc)} rows")
+    fig.suptitle(f"{tag}, all stations, {len(pc)} rows")
     fig.tight_layout()
-    fig.savefig(f"{pfx}_SDA_distributions.png", dpi = 150)
+    fig.savefig(f"{pfx}_{tag}_distributions.png", dpi = 150)
     plt.close(fig)
 
 ##  d. Map, stations coloured by the fraction of rows with AOD 500
@@ -624,17 +691,33 @@ if aod_sum is not None:
     ax.set_ylabel("Latitude [°]")
     ax.legend(loc = "lower left", fontsize = 8)
     ax.grid(alpha = 0.3)
-    ax.set_title(f"AOD{LEVEL} stations, {DATA_SCHEME}")
+    ax.set_title(f"AOD{MAIN_LEVEL} stations (MainLevel), {DATA_SCHEME}")
     fig.tight_layout()
-    fig.savefig(f"{pfx}_map_AOD500.png", dpi = 150)
+    fig.savefig(f"{pfx}_map_AOD{MAIN_LEVEL}_500.png", dpi = 150)
+    plt.close(fig)
+
+##  e. Level 2.0 rows against Level 1.5 rows per station
+if lev_cmp is not None:
+    fig, axs = plt.subplots(1, len(PRODUCTS), figsize = (5 * len(PRODUCTS), 4.5), squeeze = False)
+    for ax, prod in zip(axs[0], PRODUCTS):
+        ax.scatter(lev_cmp[f"{prod}15"], lev_cmp[f"{prod}20"], s = 10)
+        mx = max(1, lev_cmp[f"{prod}15"].max())
+        ax.plot([0, mx], [0, mx], "k--", lw = 1, label = "1:1")
+        ax.set_xlabel(f"{prod}15 rows per station")
+        ax.set_ylabel(f"{prod}20 rows per station")
+        ax.legend()
+        ax.grid(alpha = 0.3)
+    fig.suptitle("Level 2.0 against Level 1.5, one point per station")
+    fig.tight_layout()
+    fig.savefig(f"{pfx}_levels_15_vs_20.png", dpi = 150)
     plt.close(fig)
 
 log(f"Plots saved: {pfx}_*.png")
 
 
-##  Final fail-safe: at least one station with every product  -----------------
+##  Final fail-safe: at least one station with every product of the MainLevel  -
 for prod in PRODUCTS:
-    if (summary[summary["product"] == prod].rows > 0).sum() == 0:
-        stop(f"No station has {prod}{LEVEL} rows in Range")
+    if (summary[summary.tag == f"{prod}{MAIN_LEVEL}"].rows > 0).sum() == 0:
+        stop(f"No station has {prod}{MAIN_LEVEL} rows in Range")
 
 log(f"Done in {datetime.now() - TIC}")
