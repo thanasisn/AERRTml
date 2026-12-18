@@ -1,22 +1,18 @@
-A013_Get_AERONET_Inversions  2026-12-18 12:34:57
+A013_Get_AERONET_Inversions  2026-12-18 13:51:44
 Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
 DataScheme: AER_RF_DS_2025
 Range:      2025-01-01 00:00:00 .. 2026-01-01 00:00:00
-Product:    FRC   Scans: ['ALM15', 'HYB15', 'ALM20', 'HYB20']
+Product:    ALL   Scans: ['ALM15', 'HYB15', 'ALM20', 'HYB20']
 Level:      lev15   (MainLevel: 15)
 DB:         /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
 Raw files:  /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
 
 Downloads:
 flag   status    
-ALM15  downloaded      9
-       on_disk       123
-ALM20  downloaded     31
-       on_disk       101
-HYB15  downloaded     41
-       on_disk        91
-HYB20  downloaded     60
-       on_disk        72
+ALM15  downloaded    132
+ALM20  downloaded    132
+HYB15  downloaded    132
+HYB20  downloaded    132
 
 Stations with columns renamed from 443 / 667 / 865 nm (SeaPRISM): ['AAOT', 'Casablanca_Platform', 'Ispra', 'PLOCAN_Tower', 'Section-7_Platform']
 
@@ -37,11 +33,31 @@ Quality of the kept retrievals:
 Atmospheric forcing RF_TOA - RF_BOA < -1 W/m2 (not expected in SW): 0
 
 Targets (kept retrievals), physical_limits from Targets.TargetVars:
-     target   aeronet_column      n  n_null        min         p01     median        p99       max  lower  upper  n_below  n_above
- INV_RF_BOA Rad_Forcing(BOA) 145774       0 -414.33529 -123.482539  -19.80432  -2.365505  -0.72744 -400.0   10.0      1.0      0.0
- INV_RF_TOA Rad_Forcing(TOA) 145774       0 -169.40846  -43.064666   -6.59002   5.165697 115.65573 -200.0  100.0      0.0      1.0
-INV_RFE_BOA Forcing_Eff(BOA) 145774       0 -749.81096 -388.587422 -177.89073 -99.099458 -45.77406    NaN    NaN      NaN      NaN
-INV_RFE_TOA Forcing_Eff(TOA) 145774       0 -172.39911 -132.965144  -68.19243  62.334043 422.71588    NaN    NaN      NaN      NaN
+        target                  aeronet_column      n  n_null         min         p01      median         p99         max  lower  upper  n_below  n_above
+    INV_RF_BOA                Rad_Forcing(BOA) 145774       0 -414.335290 -123.482539  -19.804320   -2.365505   -0.727440 -400.0   10.0      1.0      0.0
+    INV_RF_TOA                Rad_Forcing(TOA) 145774       0 -169.408460  -43.064666   -6.590020    5.165697  115.655730 -200.0  100.0      0.0      1.0
+   INV_RFE_BOA                Forcing_Eff(BOA) 145774       0 -749.810960 -388.587422 -177.890730  -99.099458  -45.774060 -800.0    0.0      0.0      0.0
+   INV_RFE_TOA                Forcing_Eff(TOA) 145774       0 -172.399110 -132.965144  -68.192430   62.334043  422.715880 -300.0  300.0      0.0     40.0
+   INV_FDN_BOA                  Flux_Down(BOA) 145774       0   55.092640  152.139593  512.381200  982.292830 1165.630980    0.0 1400.0      0.0      0.0
+   INV_FDN_TOA                  Flux_Down(TOA) 145774       0  163.095500  287.814248  711.795055 1243.178373 1342.190980    0.0 1400.0      0.0      0.0
+   INV_FUP_BOA                    Flux_Up(BOA) 145774       0   12.254120   21.831245   69.028960  223.465778  413.083430    0.0 1000.0      0.0      0.0
+   INV_FUP_TOA                    Flux_Up(TOA) 145774       0   46.166500   69.153118  119.259975  252.736949  408.735790    0.0 1000.0      0.0      0.0
+   INV_DIF_BOA                    Diffuse(BOA) 145774       0   25.343880   40.214883   89.547370  319.055911  650.444250    0.0 1000.0      0.0      0.0
+   INV_DIF_TOA                    Diffuse(TOA) 145774       0    0.000000    0.000000    0.000000    0.000000    0.000000    NaN    NaN      NaN      NaN
+  INV_SFDN_440       Spectral_Flux_Down[440nm] 145774       0   82.172340  198.629640  738.192465 1479.754386 1621.784834    0.0 2200.0      0.0      0.0
+  INV_SFDN_675       Spectral_Flux_Down[675nm] 145774       0   84.114450  224.892580  713.724826 1332.295669 1413.053895    0.0 2200.0      0.0      0.0
+  INV_SFDN_870       Spectral_Flux_Down[870nm] 145774       0   64.644718  171.344461  489.383923  891.895970  934.437137    0.0 2200.0      0.0      0.0
+ INV_SFDN_1020      Spectral_Flux_Down[1020nm] 145774       0   51.072322  130.637243  358.979613  654.978365  688.336767    0.0 2200.0      0.0      0.0
+  INV_SFUP_440         Spectral_Flux_Up[440nm] 145774       0    4.092852   10.845274   41.128515  198.795520  680.490843    0.0 2200.0      0.0      0.0
+  INV_SFUP_675         Spectral_Flux_Up[675nm] 145774       0    8.763720   21.080845   62.063792  334.085267  585.277502    0.0 2200.0      0.0      0.0
+  INV_SFUP_870         Spectral_Flux_Up[870nm] 145774       0   13.803211   24.101322  106.961169  286.252177  408.624103    0.0 2200.0      0.0      0.0
+ INV_SFUP_1020        Spectral_Flux_Up[1020nm] 145774       0   11.003000   17.141343   80.153668  214.804483  315.577592    0.0 2200.0      0.0      0.0
+ INV_SFDIF_440    Spectral_Flux_Diffuse[440nm] 145774       0    0.117272    0.172856    0.389692    0.899003    0.998800    0.0    1.0      0.0      0.0
+ INV_SFDIF_675    Spectral_Flux_Diffuse[675nm] 145774       0    0.027261    0.044540    0.160269    0.753171    0.997537    0.0    1.0      0.0      0.0
+ INV_SFDIF_870    Spectral_Flux_Diffuse[870nm] 145774       0    0.012846    0.022261    0.108297    0.705446    0.995986    0.0    1.0      0.0      0.0
+INV_SFDIF_1020   Spectral_Flux_Diffuse[1020nm] 145774       0    0.007668    0.013927    0.086146    0.679630    0.993543    0.0    1.0      0.0      0.0
+   INV_SSA_440 Single_Scattering_Albedo[440nm] 145774       0    0.309900    0.668000    0.924400    0.996600    0.997500    NaN    NaN      NaN      NaN
+   INV_ASY_440   Asymmetry_Factor-Total[440nm] 145774       0    0.421381    0.626116    0.701145    0.837685    2.002395    NaN    NaN      NaN      NaN
 
 Per station:
    Data_Scheme                Site  latitude  longitude  elevation_m  n_ALM  n_HYB  n_duplicate_scan  n_kept  ok_min_inversions  file_ALM  file_HYB

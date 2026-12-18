@@ -1,0 +1,225 @@
+2026-12-18 13:52:24 ::A015_Explore_targets:: Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+2026-12-18 13:52:24 ::A015_Explore_targets:: DataScheme: AER_RF_DS_2025
+2026-12-18 13:52:24 ::A015_Explore_targets:: Input db:   /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
+2026-12-18 13:52:24 ::A015_Explore_targets:: Plots:      /home/anatsis/AERRTml/01_REPORTS/hpc_plots
+2026-12-18 13:52:24 ::A015_Explore_targets:: Targets:    21  ['INV_RF_BOA', 'INV_RF_TOA', 'INV_RFE_BOA', 'INV_RFE_TOA', 'INV_FDN_BOA', 'INV_FDN_TOA', 'INV_FUP_BOA', 'INV_FUP_TOA', 'INV_DIF_BOA', 'INV_SFDN_440', 'INV_SFDN_675', 'INV_SFDN_870', 'INV_SFDN_1020', 'INV_SFUP_440', 'INV_SFUP_675', 'INV_SFUP_870', 'INV_SFUP_1020', 'INV_SFDIF_440', 'INV_SFDIF_675', 'INV_SFDIF_870', 'INV_SFDIF_1020']
+2026-12-18 13:52:24 ::A015_Explore_targets:: Inversion tables: ['inversions_lev15', 'inversions_lev20']
+2026-12-18 13:52:25 ::A015_Explore_targets:: lev15: 145774 retrievals, 120 stations, 2025-01-01 05:22:41 .. 2025-12-31 17:51:16
+2026-12-18 13:52:25 ::A015_Explore_targets:: lev20: 56729 retrievals, 97 stations, 2025-01-01 06:28:53 .. 2025-12-31 17:51:16
+2026-12-18 13:52:25 ::A015_Explore_targets:: ======== Level 15  (MainLevel)  ========
+2026-12-18 13:52:25 ::A015_Explore_targets:: Summary:
+        target  n_valid  frac_null  frac_zero   median     std  n_below  n_above  eta2_station
+    INV_RF_BOA   145774        0.0        0.0  -19.804  23.139        1        0         0.443
+    INV_RF_TOA   145774        0.0        0.0   -6.590   9.431        0        1         0.274
+   INV_RFE_BOA   145774        0.0        0.0 -177.891  57.175        0        0         0.176
+   INV_RFE_TOA   145774        0.0        0.0  -68.192  38.201        0       40         0.493
+   INV_FDN_BOA   145774        0.0        0.0  512.381 208.117        0        0         0.040
+   INV_FDN_TOA   145774        0.0        0.0  711.795 241.366        0        0         0.032
+   INV_FUP_BOA   145774        0.0        0.0   69.029  40.805        0        0         0.507
+   INV_FUP_TOA   145774        0.0        0.0  119.260  38.321        0        0         0.461
+   INV_DIF_BOA   145774        0.0        0.0   89.547  56.843        0        0         0.302
+  INV_SFDN_440   145774        0.0        0.0  738.192 318.407        0        0         0.039
+  INV_SFDN_675   145774        0.0        0.0  713.725 274.749        0        0         0.031
+  INV_SFDN_870   145774        0.0        0.0  489.384 179.058        0        0         0.031
+ INV_SFDN_1020   145774        0.0        0.0  358.980 130.892        0        0         0.031
+  INV_SFUP_440   145774        0.0        0.0   41.129  36.325        0        0         0.494
+  INV_SFUP_675   145774        0.0        0.0   62.064  58.783        0        0         0.655
+  INV_SFUP_870   145774        0.0        0.0  106.961  59.731        0        0         0.517
+ INV_SFUP_1020   145774        0.0        0.0   80.154  44.730        0        0         0.540
+ INV_SFDIF_440   145774        0.0        0.0    0.390   0.165        0        0         0.186
+ INV_SFDIF_675   145774        0.0        0.0    0.160   0.145        0        0         0.298
+ INV_SFDIF_870   145774        0.0        0.0    0.108   0.137        0        0         0.339
+INV_SFDIF_1020   145774        0.0        0.0    0.086   0.132        0        0         0.362
+2026-12-18 13:52:55 ::A015_Explore_targets:: Baseline R2:
+        target  B1_sza  B2_aod_sza  B3_aod_sza_ae
+    INV_RF_BOA  -0.008       0.645          0.655
+    INV_RF_TOA  -0.007       0.629          0.635
+   INV_RFE_BOA   0.052       0.180          0.181
+   INV_RFE_TOA   0.044       0.036          0.005
+   INV_FDN_BOA   0.945       0.966          0.966
+   INV_FDN_TOA   0.976       0.977          0.977
+   INV_FUP_BOA   0.331       0.330          0.284
+   INV_FUP_TOA   0.385       0.439          0.411
+   INV_DIF_BOA   0.189       0.813          0.928
+  INV_SFDN_440   0.950       0.967          0.967
+  INV_SFDN_675   0.965       0.974          0.973
+  INV_SFDN_870   0.970       0.975          0.976
+ INV_SFDN_1020   0.970       0.975          0.976
+  INV_SFUP_440   0.191       0.183          0.172
+  INV_SFUP_675   0.158       0.159          0.139
+  INV_SFUP_870   0.337       0.345          0.321
+ INV_SFUP_1020   0.338       0.344          0.315
+ INV_SFDIF_440   0.428       0.939          0.938
+ INV_SFDIF_675   0.118       0.827          0.917
+ INV_SFDIF_870   0.060       0.719          0.915
+INV_SFDIF_1020   0.042       0.649          0.916
+2026-12-18 13:52:57 ::A015_Explore_targets:: Physical checks:
+                                check      n  median     p05     p95  frac_lt0  frac_gt1
+               RF_TOA - RF_BOA [W/m2] 145774 12.3309  1.3378 44.6423    0.0000    0.9607
+            RF_BOA / (RFE_BOA AOD550) 145773  1.0026  0.9633  1.1072    0.0000    0.5306
+            RF_BOA / (RFE_BOA AOD440) 145774  0.7839  0.6999  0.9661    0.0000    0.0192
+            RF_TOA / (RFE_TOA AOD550) 145773  1.0026  0.9633  1.1072    0.0000    0.5306
+           FDN_TOA / (S0 cosSZA / d2) 145774  1.0003  0.9938  1.0077    0.0000    0.5314
+                    FUP_BOA / FDN_BOA 145774  0.1530  0.0749  0.2672    0.0000    0.0000
+                    DIF_BOA / FDN_BOA 145774  0.1938  0.0954  0.5087    0.0000    0.0000
+          SFDN_440 / (E0 cosSZA / d2) 145774  0.7799  0.5744  0.8890    0.0000    0.0000
+                  SFUP_440 / SFDN_440 145774  0.0580  0.0342  0.1406    0.0000    0.0000
+  SFUP/SFDN_440 - Surface_Albedo[440] 145774  0.0004 -0.0174  0.0061    0.4141    0.0000
+          SFDIF_440 - DIF_BOA/FDN_BOA 145774  0.1792  0.0953  0.3354    0.0001    0.0000
+          SFDN_675 / (E0 cosSZA / d2) 145774  0.9049  0.7563  0.9679    0.0000    0.0000
+                  SFUP_675 / SFDN_675 145774  0.0995  0.0465  0.2857    0.0000    0.0000
+  SFUP/SFDN_675 - Surface_Albedo[675] 145774  0.0005 -0.0069  0.0038    0.3207    0.0000
+          SFDIF_675 - DIF_BOA/FDN_BOA 145774 -0.0302 -0.0443 -0.0002    0.9507    0.0000
+          SFDN_870 / (E0 cosSZA / d2) 145774  0.9781  0.8676  1.0278    0.0000    0.2882
+                  SFUP_870 / SFDN_870 145774  0.2501  0.0987  0.4216    0.0000    0.0000
+  SFUP/SFDN_870 - Surface_Albedo[870] 145774  0.0011 -0.0078  0.0046    0.3007    0.0000
+          SFDIF_870 - DIF_BOA/FDN_BOA 145774 -0.0756 -0.1221 -0.0403    0.9992    0.0000
+         SFDN_1020 / (E0 cosSZA / d2) 145774  0.9736  0.8661  1.0247    0.0000    0.2406
+                SFUP_1020 / SFDN_1020 145774  0.2540  0.0979  0.4201    0.0000    0.0000
+SFUP/SFDN_1020 - Surface_Albedo[1020] 145774  0.0009 -0.0056  0.0038    0.2925    0.0000
+         SFDIF_1020 - DIF_BOA/FDN_BOA 145774 -0.0942 -0.1654 -0.0514    0.9999    0.0000
+2026-12-18 13:53:00 ::A015_Explore_targets:: Feasibility:
+        target  n_valid  B1_sza  B3_aod_sza_ae  max_rho_earlier                                     flags            verdict
+    INV_RF_BOA   145774  -0.008          0.655              NaN                                                     feasible
+    INV_RF_TOA   145774  -0.007          0.635            0.658                                                     feasible
+   INV_RFE_BOA   145774   0.052          0.181            0.524          low_baseline_skill noisy_low_AOD feasible_with_care
+   INV_RFE_TOA   145774   0.044          0.005            0.399          low_baseline_skill noisy_low_AOD feasible_with_care
+   INV_FDN_BOA   145774   0.945          0.966            0.227                                                     feasible
+   INV_FDN_TOA   145774   0.976          0.977            0.986      geometry_only redundant(INV_FDN_BOA)            trivial
+   INV_FUP_BOA   145774   0.331          0.284            0.653      low_baseline_skill station_dominated feasible_with_care
+   INV_FUP_TOA   145774   0.385          0.411            0.928                                                     feasible
+   INV_DIF_BOA   145774   0.189          0.928            0.766                                                     feasible
+  INV_SFDN_440   145774   0.950          0.967            0.994                    redundant(INV_FDN_BOA)          redundant
+  INV_SFDN_675   145774   0.965          0.973            0.998     geometry_only redundant(INV_SFDN_440)            trivial
+  INV_SFDN_870   145774   0.970          0.976            0.999     geometry_only redundant(INV_SFDN_675)            trivial
+ INV_SFDN_1020   145774   0.970          0.976            0.999     geometry_only redundant(INV_SFDN_870)            trivial
+  INV_SFUP_440   145774   0.191          0.172            0.685                        low_baseline_skill feasible_with_care
+  INV_SFUP_675   145774   0.158          0.139            0.885      low_baseline_skill station_dominated feasible_with_care
+  INV_SFUP_870   145774   0.337          0.321            0.963                         station_dominated feasible_with_care
+ INV_SFUP_1020   145774   0.338          0.315            0.996 redundant(INV_SFUP_870) station_dominated          redundant
+ INV_SFDIF_440   145774   0.428          0.938            0.748                                                     feasible
+ INV_SFDIF_675   145774   0.118          0.917            0.911                                                     feasible
+ INV_SFDIF_870   145774   0.060          0.915            0.985                  redundant(INV_SFDIF_675)          redundant
+INV_SFDIF_1020   145774   0.042          0.916            0.995                  redundant(INV_SFDIF_870)          redundant
+2026-12-18 13:53:00 ::A015_Explore_targets:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A015_Explore_targets_AER_RF_DS_2025_lev15_*.png
+2026-12-18 13:53:00 ::A015_Explore_targets:: ======== Level 20    ========
+2026-12-18 13:53:00 ::A015_Explore_targets:: Summary:
+        target  n_valid  frac_null  frac_zero   median     std  n_below  n_above  eta2_station
+    INV_RF_BOA    56729        0.0        0.0  -20.166  24.564        0        0         0.542
+    INV_RF_TOA    56729        0.0        0.0   -6.981   9.068        0        0         0.291
+   INV_RFE_BOA    56729        0.0        0.0 -184.011  50.022        0        0         0.152
+   INV_RFE_TOA    56729        0.0        0.0  -67.329  27.851        0        0         0.482
+   INV_FDN_BOA    56729        0.0        0.0  484.404 191.218        0        0         0.086
+   INV_FDN_TOA    56729        0.0        0.0  680.729 222.752        0        0         0.076
+   INV_FUP_BOA    56729        0.0        0.0   66.575  31.099        0        0         0.427
+   INV_FUP_TOA    56729        0.0        0.0  116.877  30.596        0        0         0.364
+   INV_DIF_BOA    56729        0.0        0.0   86.606  52.521        0        0         0.320
+  INV_SFDN_440    56729        0.0        0.0  692.187 293.374        0        0         0.088
+  INV_SFDN_675    56729        0.0        0.0  679.970 253.443        0        0         0.076
+  INV_SFDN_870    56729        0.0        0.0  469.620 165.550        0        0         0.077
+ INV_SFDN_1020    56729        0.0        0.0  345.070 120.940        0        0         0.077
+  INV_SFUP_440    56729        0.0        0.0   38.496  19.455        0        0         0.380
+  INV_SFUP_675    56729        0.0        0.0   60.610  35.687        0        0         0.555
+  INV_SFUP_870    56729        0.0        0.0  106.365  53.637        0        0         0.489
+ INV_SFUP_1020    56729        0.0        0.0   79.843  39.627        0        0         0.514
+ INV_SFDIF_440    56729        0.0        0.0    0.410   0.161        0        0         0.222
+ INV_SFDIF_675    56729        0.0        0.0    0.166   0.143        0        0         0.339
+ INV_SFDIF_870    56729        0.0        0.0    0.110   0.134        0        0         0.385
+INV_SFDIF_1020    56729        0.0        0.0    0.087   0.130        0        0         0.409
+2026-12-18 13:53:20 ::A015_Explore_targets:: Baseline R2:
+        target  B1_sza  B2_aod_sza  B3_aod_sza_ae
+    INV_RF_BOA  -0.004       0.641          0.672
+    INV_RF_TOA  -0.003       0.681          0.702
+   INV_RFE_BOA   0.064       0.244          0.241
+   INV_RFE_TOA   0.025       0.029          0.042
+   INV_FDN_BOA   0.943       0.966          0.965
+   INV_FDN_TOA   0.974       0.975          0.975
+   INV_FUP_BOA   0.402       0.404          0.388
+   INV_FUP_TOA   0.467       0.533          0.525
+   INV_DIF_BOA   0.203       0.821          0.929
+  INV_SFDN_440   0.943       0.966          0.966
+  INV_SFDN_675   0.960       0.972          0.972
+  INV_SFDN_870   0.966       0.973          0.974
+ INV_SFDN_1020   0.966       0.972          0.973
+  INV_SFUP_440   0.414       0.423          0.439
+  INV_SFUP_675   0.200       0.206          0.208
+  INV_SFUP_870   0.339       0.338          0.329
+ INV_SFUP_1020   0.335       0.330          0.320
+ INV_SFDIF_440   0.421       0.936          0.933
+ INV_SFDIF_675   0.114       0.821          0.903
+ INV_SFDIF_870   0.056       0.713          0.899
+INV_SFDIF_1020   0.038       0.642          0.899
+2026-12-18 13:53:22 ::A015_Explore_targets:: Physical checks:
+                                check     n  median     p05     p95  frac_lt0  frac_gt1
+               RF_TOA - RF_BOA [W/m2] 56729 12.6309  2.4908 42.9269    0.0000    0.9808
+            RF_BOA / (RFE_BOA AOD550) 56729  1.0019  0.9640  1.0758    0.0000    0.5232
+            RF_BOA / (RFE_BOA AOD440) 56729  0.7702  0.6960  0.9352    0.0000    0.0031
+            RF_TOA / (RFE_TOA AOD550) 56729  1.0019  0.9640  1.0758    0.0000    0.5233
+           FDN_TOA / (S0 cosSZA / d2) 56729  1.0002  0.9937  1.0077    0.0000    0.5222
+                    FUP_BOA / FDN_BOA 56729  0.1570  0.0805  0.2343    0.0000    0.0000
+                    DIF_BOA / FDN_BOA 56729  0.2001  0.1028  0.5055    0.0000    0.0000
+          SFDN_440 / (E0 cosSZA / d2) 56729  0.7657  0.5682  0.8805    0.0000    0.0000
+                  SFUP_440 / SFDN_440 56729  0.0580  0.0356  0.0993    0.0000    0.0000
+  SFUP/SFDN_440 - Surface_Albedo[440] 56729  0.0002 -0.0166  0.0051    0.4603    0.0000
+          SFDIF_440 - DIF_BOA/FDN_BOA 56729  0.1923  0.1050  0.3409    0.0001    0.0000
+          SFDN_675 / (E0 cosSZA / d2) 56729  0.8988  0.7511  0.9635    0.0000    0.0000
+                  SFUP_675 / SFDN_675 56729  0.1013  0.0503  0.1845    0.0000    0.0000
+  SFUP/SFDN_675 - Surface_Albedo[675] 56729  0.0004 -0.0067  0.0035    0.3499    0.0000
+          SFDIF_675 - DIF_BOA/FDN_BOA 56729 -0.0312 -0.0443  0.0008    0.9476    0.0000
+          SFDN_870 / (E0 cosSZA / d2) 56729  0.9769  0.8661  1.0261    0.0000    0.2760
+                  SFUP_870 / SFDN_870 56729  0.2596  0.1030  0.3939    0.0000    0.0000
+  SFUP/SFDN_870 - Surface_Albedo[870] 56729  0.0010 -0.0077  0.0045    0.3264    0.0000
+          SFDIF_870 - DIF_BOA/FDN_BOA 56729 -0.0799 -0.1236 -0.0449    0.9994    0.0000
+         SFDN_1020 / (E0 cosSZA / d2) 56729  0.9722  0.8640  1.0229    0.0000    0.2285
+                SFUP_1020 / SFDN_1020 56729  0.2644  0.1022  0.3967    0.0000    0.0000
+SFUP/SFDN_1020 - Surface_Albedo[1020] 56729  0.0008 -0.0055  0.0037    0.3174    0.0000
+         SFDIF_1020 - DIF_BOA/FDN_BOA 56729 -0.1004 -0.1684 -0.0573    1.0000    0.0000
+2026-12-18 13:53:24 ::A015_Explore_targets:: Feasibility:
+        target  n_valid  B1_sza  B3_aod_sza_ae  max_rho_earlier                                     flags            verdict
+    INV_RF_BOA    56729  -0.004          0.672              NaN                         station_dominated feasible_with_care
+    INV_RF_TOA    56729  -0.003          0.702            0.764                                                     feasible
+   INV_RFE_BOA    56729   0.064          0.241            0.571                        low_baseline_skill feasible_with_care
+   INV_RFE_TOA    56729   0.025          0.042            0.348          low_baseline_skill noisy_low_AOD feasible_with_care
+   INV_FDN_BOA    56729   0.943          0.965            0.198                                                     feasible
+   INV_FDN_TOA    56729   0.974          0.975            0.983      geometry_only redundant(INV_FDN_BOA)            trivial
+   INV_FUP_BOA    56729   0.402          0.388            0.687                                                     feasible
+   INV_FUP_TOA    56729   0.467          0.525            0.915                                                     feasible
+   INV_DIF_BOA    56729   0.203          0.929            0.764                                                     feasible
+  INV_SFDN_440    56729   0.943          0.966            0.992                    redundant(INV_FDN_BOA)          redundant
+  INV_SFDN_675    56729   0.960          0.972            0.998     geometry_only redundant(INV_SFDN_440)            trivial
+  INV_SFDN_870    56729   0.966          0.974            0.999     geometry_only redundant(INV_SFDN_675)            trivial
+ INV_SFDN_1020    56729   0.966          0.973            0.999     geometry_only redundant(INV_SFDN_870)            trivial
+  INV_SFUP_440    56729   0.414          0.439            0.736                                                     feasible
+  INV_SFUP_675    56729   0.200          0.208            0.857      low_baseline_skill station_dominated feasible_with_care
+  INV_SFUP_870    56729   0.339          0.329            0.967                                                     feasible
+ INV_SFUP_1020    56729   0.335          0.320            0.996 redundant(INV_SFUP_870) station_dominated          redundant
+ INV_SFDIF_440    56729   0.421          0.933            0.758                                                     feasible
+ INV_SFDIF_675    56729   0.114          0.903            0.920                                                     feasible
+ INV_SFDIF_870    56729   0.056          0.899            0.984                  redundant(INV_SFDIF_675)          redundant
+INV_SFDIF_1020    56729   0.038          0.899            0.995                  redundant(INV_SFDIF_870)          redundant
+2026-12-18 13:53:24 ::A015_Explore_targets:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A015_Explore_targets_AER_RF_DS_2025_lev20_*.png
+2026-12-18 13:53:24 ::A015_Explore_targets:: ======== Level 1.5 against Level 2.0 ========
+        target  n_both  null_15_given_20  null_20_given_15  frac_identical  max_abs_diff
+    INV_RF_BOA   56729                 0                 0             1.0           0.0
+    INV_RF_TOA   56729                 0                 0             1.0           0.0
+   INV_RFE_BOA   56729                 0                 0             1.0           0.0
+   INV_RFE_TOA   56729                 0                 0             1.0           0.0
+   INV_FDN_BOA   56729                 0                 0             1.0           0.0
+   INV_FDN_TOA   56729                 0                 0             1.0           0.0
+   INV_FUP_BOA   56729                 0                 0             1.0           0.0
+   INV_FUP_TOA   56729                 0                 0             1.0           0.0
+   INV_DIF_BOA   56729                 0                 0             1.0           0.0
+  INV_SFDN_440   56729                 0                 0             1.0           0.0
+  INV_SFDN_675   56729                 0                 0             1.0           0.0
+  INV_SFDN_870   56729                 0                 0             1.0           0.0
+ INV_SFDN_1020   56729                 0                 0             1.0           0.0
+  INV_SFUP_440   56729                 0                 0             1.0           0.0
+  INV_SFUP_675   56729                 0                 0             1.0           0.0
+  INV_SFUP_870   56729                 0                 0             1.0           0.0
+ INV_SFUP_1020   56729                 0                 0             1.0           0.0
+ INV_SFDIF_440   56729                 0                 0             1.0           0.0
+ INV_SFDIF_675   56729                 0                 0             1.0           0.0
+ INV_SFDIF_870   56729                 0                 0             1.0           0.0
+INV_SFDIF_1020   56729                 0                 0             1.0           0.0
+2026-12-18 13:53:26 ::A015_Explore_targets:: Report: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A015_Explore_targets_AER_RF_DS_2025_report.txt
+2026-12-18 13:53:26 ::A015_Explore_targets:: Done in 0:01:01.801588

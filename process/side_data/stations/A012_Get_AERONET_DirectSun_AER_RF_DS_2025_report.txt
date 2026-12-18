@@ -1,4 +1,4 @@
-A012_Get_AERONET_DirectSun  2026-12-18 12:04:21
+A012_Get_AERONET_DirectSun  2026-12-18 13:52:47
 Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
 DataScheme: AER_RF_DS_2025
 Range:      2025-01-01 00:00:00 .. 2026-01-01 00:00:00
@@ -8,10 +8,14 @@ Raw files:  /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
 
 Downloads:
 tag    status    
-AOD15  downloaded    132
-AOD20  downloaded    132
-SDA15  downloaded    132
-SDA20  downloaded    132
+AOD15  downloaded      4
+       on_disk       128
+AOD20  downloaded     24
+       on_disk       108
+SDA15  downloaded      4
+       on_disk       128
+SDA20  downloaded     24
+       on_disk       108
 
 AOD15: stations with data 128 / 132,  rows 1511169
    no data: ['Eilat', 'La_Laguna', 'Ouagadougou', 'Toulon']

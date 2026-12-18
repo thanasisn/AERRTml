@@ -1,0 +1,113 @@
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: DataScheme: AER_RF_DS_2025
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Input db:   /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Plots:      /home/anatsis/AERRTml/01_REPORTS/hpc_plots
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Input sets: {'S0_geom': ['cos_sza'], 'S1_DS': ['cos_sza', 'AOD440', 'AE', 'FMF440'], 'S2_DS_surf': ['cos_sza', 'AOD440', 'AE', 'FMF440', 'ALB440', 'ALB675', 'ALB870', 'ALB1020', 'elevation_m'], 'S3_full': ['cos_sza', 'AOD440', 'AE', 'FMF440', 'ALB440', 'ALB675', 'ALB870', 'ALB1020', 'elevation_m', 'SSA440', 'SSA870', 'ASY440', 'ASY870'], 'S4_DS_optics': ['cos_sza', 'AOD440', 'AE', 'FMF440', 'SSA440', 'SSA870', 'ASY440', 'ASY870']}
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Targets:    ['INV_FUP_TOA', 'INV_RF_TOA', 'FUP_TOA_noaer', 'ALB_TOA', 'RFN_TOA', 'INV_RF_BOA']
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: Levels in the db: [15, 20]
+2026-12-18 13:52:24 ::A016_Explore_TOA_emulator:: ======== Level 15 ========
+2026-12-18 13:52:25 ::A016_Explore_TOA_emulator:: lev15: 145774 retrievals, 120 stations
+2026-12-18 13:52:25 ::A016_Explore_TOA_emulator:: Missing inputs (fraction): {'AE': 0.0, 'ALB1020': 0.0, 'ALB440': 0.0, 'ALB675': 0.0, 'ALB870': 0.0, 'AOD440': 0.0, 'ASY440': 0.0, 'ASY870': 0.0, 'FMF440': 0.0, 'SSA440': 0.0, 'SSA870': 0.0, 'cos_sza': 0.0, 'elevation_m': 0.0}
+2026-12-18 13:52:25 ::A016_Explore_TOA_emulator:: FUP_TOA_noaer < 0: 0
+2026-12-18 13:52:25 ::A016_Explore_TOA_emulator:: Variance shares of FUP_TOA: clean 1.051  aerosol 0.061  cov -0.111;  median |RF_TOA| / FUP_TOA 0.058
+2026-12-18 13:52:26 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S0_geom       R2   0.343  RMSE    31.059  n 145774
+2026-12-18 13:52:30 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S1_DS         R2   0.367  RMSE    30.492  n 145774
+2026-12-18 13:52:35 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S2_DS_surf    R2   0.949  RMSE     8.666  n 145774
+2026-12-18 13:52:41 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S3_full       R2   0.952  RMSE     8.435  n 145774
+2026-12-18 13:52:46 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S4_DS_optics  R2   0.499  RMSE    27.134  n 145774
+2026-12-18 13:52:47 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S0_geom       R2   0.005  RMSE     9.409  n 145774
+2026-12-18 13:52:51 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S1_DS         R2   0.712  RMSE     5.058  n 145774
+2026-12-18 13:52:56 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S2_DS_surf    R2   0.858  RMSE     3.548  n 145774
+2026-12-18 13:53:02 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S3_full       R2   0.979  RMSE     1.363  n 145774
+2026-12-18 13:53:07 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S4_DS_optics  R2   0.872  RMSE     3.368  n 145774
+2026-12-18 13:53:08 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S0_geom       R2   0.327  RMSE    32.223  n 145774
+2026-12-18 13:53:12 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S1_DS         R2   0.269  RMSE    33.576  n 145774
+2026-12-18 13:53:17 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S2_DS_surf    R2   0.955  RMSE     8.333  n 145774
+2026-12-18 13:53:23 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S3_full       R2   0.955  RMSE     8.364  n 145774
+2026-12-18 13:53:28 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S4_DS_optics  R2   0.439  RMSE    29.432  n 145774
+2026-12-18 13:53:29 ::A016_Explore_TOA_emulator::    ALB_TOA         S0_geom       R2   0.379  RMSE     0.041  n 145774
+2026-12-18 13:53:32 ::A016_Explore_TOA_emulator::    ALB_TOA         S1_DS         R2   0.451  RMSE     0.039  n 145774
+2026-12-18 13:53:36 ::A016_Explore_TOA_emulator::    ALB_TOA         S2_DS_surf    R2   0.956  RMSE     0.011  n 145774
+2026-12-18 13:53:42 ::A016_Explore_TOA_emulator::    ALB_TOA         S3_full       R2   0.962  RMSE     0.010  n 145774
+2026-12-18 13:53:46 ::A016_Explore_TOA_emulator::    ALB_TOA         S4_DS_optics  R2   0.548  RMSE     0.035  n 145774
+2026-12-18 13:53:47 ::A016_Explore_TOA_emulator::    RFN_TOA         S0_geom       R2   0.145  RMSE     0.016  n 145774
+2026-12-18 13:53:49 ::A016_Explore_TOA_emulator::    RFN_TOA         S1_DS         R2   0.795  RMSE     0.008  n 145774
+2026-12-18 13:53:51 ::A016_Explore_TOA_emulator::    RFN_TOA         S2_DS_surf    R2   0.900  RMSE     0.005  n 145774
+2026-12-18 13:53:54 ::A016_Explore_TOA_emulator::    RFN_TOA         S3_full       R2   0.980  RMSE     0.002  n 145774
+2026-12-18 13:53:57 ::A016_Explore_TOA_emulator::    RFN_TOA         S4_DS_optics  R2   0.919  RMSE     0.005  n 145774
+2026-12-18 13:53:58 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S0_geom       R2   0.010  RMSE    23.022  n 145774
+2026-12-18 13:54:01 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S1_DS         R2   0.914  RMSE     6.784  n 145774
+2026-12-18 13:54:06 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S2_DS_surf    R2   0.902  RMSE     7.255  n 145774
+2026-12-18 13:54:12 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S3_full       R2   0.982  RMSE     3.113  n 145774
+2026-12-18 13:54:17 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S4_DS_optics  R2   0.982  RMSE     3.087  n 145774
+      inputs                 way      n    R2   RMSE    MAE
+     S0_geom            A_direct 145774 0.343 31.059 21.124
+     S0_geom    B_noaer_minus_RF 145774 0.343 31.056 21.119
+     S0_geom C_ALB_TOA_x_FDN_TOA 145774 0.336 31.234 21.505
+       S1_DS            A_direct 145774 0.367 30.492 19.610
+       S1_DS    B_noaer_minus_RF 145774 0.365 30.546 19.647
+       S1_DS C_ALB_TOA_x_FDN_TOA 145774 0.370 30.414 19.730
+  S2_DS_surf            A_direct 145774 0.949  8.666  5.046
+  S2_DS_surf    B_noaer_minus_RF 145774 0.949  8.614  4.982
+  S2_DS_surf C_ALB_TOA_x_FDN_TOA 145774 0.968  6.900  3.952
+     S3_full            A_direct 145774 0.952  8.435  4.672
+     S3_full    B_noaer_minus_RF 145774 0.954  8.250  4.549
+     S3_full C_ALB_TOA_x_FDN_TOA 145774 0.972  6.376  3.271
+S4_DS_optics            A_direct 145774 0.499 27.134 17.640
+S4_DS_optics    B_noaer_minus_RF 145774 0.500 27.105 17.608
+S4_DS_optics C_ALB_TOA_x_FDN_TOA 145774 0.494 27.259 17.795
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A016_Explore_TOA_emulator_AER_RF_DS_2025_lev15_*.png
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: ======== Level 20 ========
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: lev20: 56729 retrievals, 97 stations
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: Missing inputs (fraction): {'AE': 0.0, 'ALB1020': 0.0, 'ALB440': 0.0, 'ALB675': 0.0, 'ALB870': 0.0, 'AOD440': 0.0, 'ASY440': 0.0, 'ASY870': 0.0, 'FMF440': 0.0, 'SSA440': 0.92, 'SSA870': 0.92, 'cos_sza': 0.0, 'elevation_m': 0.0}
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: FUP_TOA_noaer < 0: 0
+2026-12-18 13:54:18 ::A016_Explore_TOA_emulator:: Variance shares of FUP_TOA: clean 0.991  aerosol 0.088  cov -0.079;  median |RF_TOA| / FUP_TOA 0.062
+2026-12-18 13:54:19 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S0_geom       R2   0.494  RMSE    21.761  n 56729
+2026-12-18 13:54:20 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S1_DS         R2   0.580  RMSE    19.819  n 56729
+2026-12-18 13:54:23 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S2_DS_surf    R2   0.966  RMSE     5.614  n 56729
+2026-12-18 13:54:27 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S3_full       R2   0.969  RMSE     5.402  n 56729
+2026-12-18 13:54:29 ::A016_Explore_TOA_emulator::    INV_FUP_TOA     S4_DS_optics  R2   0.599  RMSE    19.386  n 56729
+2026-12-18 13:54:30 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S0_geom       R2  -0.006  RMSE     9.095  n 56729
+2026-12-18 13:54:32 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S1_DS         R2   0.809  RMSE     3.965  n 56729
+2026-12-18 13:54:35 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S2_DS_surf    R2   0.894  RMSE     2.955  n 56729
+2026-12-18 13:54:39 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S3_full       R2   0.935  RMSE     2.310  n 56729
+2026-12-18 13:54:42 ::A016_Explore_TOA_emulator::    INV_RF_TOA      S4_DS_optics  R2   0.857  RMSE     3.432  n 56729
+2026-12-18 13:54:43 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S0_geom       R2   0.482  RMSE    21.926  n 56729
+2026-12-18 13:54:45 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S1_DS         R2   0.483  RMSE    21.908  n 56729
+2026-12-18 13:54:48 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S2_DS_surf    R2   0.970  RMSE     5.259  n 56729
+2026-12-18 13:54:51 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S3_full       R2   0.970  RMSE     5.242  n 56729
+2026-12-18 13:54:54 ::A016_Explore_TOA_emulator::    FUP_TOA_noaer   S4_DS_optics  R2   0.509  RMSE    21.339  n 56729
+2026-12-18 13:54:55 ::A016_Explore_TOA_emulator::    ALB_TOA         S0_geom       R2   0.516  RMSE     0.031  n 56729
+2026-12-18 13:54:56 ::A016_Explore_TOA_emulator::    ALB_TOA         S1_DS         R2   0.650  RMSE     0.026  n 56729
+2026-12-18 13:54:58 ::A016_Explore_TOA_emulator::    ALB_TOA         S2_DS_surf    R2   0.975  RMSE     0.007  n 56729
+2026-12-18 13:55:01 ::A016_Explore_TOA_emulator::    ALB_TOA         S3_full       R2   0.978  RMSE     0.007  n 56729
+2026-12-18 13:55:04 ::A016_Explore_TOA_emulator::    ALB_TOA         S4_DS_optics  R2   0.666  RMSE     0.026  n 56729
+2026-12-18 13:55:05 ::A016_Explore_TOA_emulator::    RFN_TOA         S0_geom       R2   0.119  RMSE     0.015  n 56729
+2026-12-18 13:55:06 ::A016_Explore_TOA_emulator::    RFN_TOA         S1_DS         R2   0.850  RMSE     0.006  n 56729
+2026-12-18 13:55:07 ::A016_Explore_TOA_emulator::    RFN_TOA         S2_DS_surf    R2   0.918  RMSE     0.005  n 56729
+2026-12-18 13:55:09 ::A016_Explore_TOA_emulator::    RFN_TOA         S3_full       R2   0.946  RMSE     0.004  n 56729
+2026-12-18 13:55:11 ::A016_Explore_TOA_emulator::    RFN_TOA         S4_DS_optics  R2   0.890  RMSE     0.005  n 56729
+2026-12-18 13:55:11 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S0_geom       R2   0.000  RMSE    24.560  n 56729
+2026-12-18 13:55:14 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S1_DS         R2   0.934  RMSE     6.291  n 56729
+2026-12-18 13:55:17 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S2_DS_surf    R2   0.904  RMSE     7.608  n 56729
+2026-12-18 13:55:20 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S3_full       R2   0.946  RMSE     5.708  n 56729
+2026-12-18 13:55:23 ::A016_Explore_TOA_emulator::    INV_RF_BOA      S4_DS_optics  R2   0.958  RMSE     5.015  n 56729
+      inputs                 way     n    R2   RMSE    MAE
+     S0_geom            A_direct 56729 0.494 21.761 15.631
+     S0_geom    B_noaer_minus_RF 56729 0.494 21.761 15.631
+     S0_geom C_ALB_TOA_x_FDN_TOA 56729 0.479 22.083 16.134
+       S1_DS            A_direct 56729 0.580 19.819 13.728
+       S1_DS    B_noaer_minus_RF 56729 0.579 19.853 13.735
+       S1_DS C_ALB_TOA_x_FDN_TOA 56729 0.574 19.963 13.992
+  S2_DS_surf            A_direct 56729 0.966  5.614  3.878
+  S2_DS_surf    B_noaer_minus_RF 56729 0.966  5.666  3.855
+  S2_DS_surf C_ALB_TOA_x_FDN_TOA 56729 0.977  4.631  3.024
+     S3_full            A_direct 56729 0.969  5.402  3.725
+     S3_full    B_noaer_minus_RF 56729 0.967  5.597  3.745
+     S3_full C_ALB_TOA_x_FDN_TOA 56729 0.980  4.313  2.836
+S4_DS_optics            A_direct 56729 0.599 19.386 13.457
+S4_DS_optics    B_noaer_minus_RF 56729 0.597 19.417 13.467
+S4_DS_optics C_ALB_TOA_x_FDN_TOA 56729 0.594 19.491 13.680
+2026-12-18 13:55:24 ::A016_Explore_TOA_emulator:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A016_Explore_TOA_emulator_AER_RF_DS_2025_lev20_*.png
+2026-12-18 13:55:24 ::A016_Explore_TOA_emulator:: Report: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A016_Explore_TOA_emulator_AER_RF_DS_2025_report.txt
+2026-12-18 13:55:24 ::A016_Explore_TOA_emulator:: Done in 0:03:00.656066
