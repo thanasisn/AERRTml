@@ -372,12 +372,12 @@ info "Submitting pipeline jobs …  (CHAIN=$CHAIN, DEP_TYPE=$DEP_TYPE, TIME_MIN=
 #     "$CONDA_GPU"  "python"  "$TIME_A011"  "$(timeout_from_time $TIME_A011)" \
 #     "$PART_A011"  "$NCPU_A011"  "$NGPU_A011"  "$MEM_A011"  ""
 
-# PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
-# PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
-# submit_job  "A012_Get_DirectSun" \
-#     "./process/A012_Get_AERONET_DirectSun.py" \
-#     "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
-#     "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
+PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
+PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
+submit_job  "A012_Get_DirectSun" \
+    "./process/A012_Get_AERONET_DirectSun.py" \
+    "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
+    "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
 
 PART_A013="compute"     ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="12:00:00"
 PART_A013="interactive" ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="04:00:00"
@@ -385,6 +385,30 @@ submit_job  "A013_Get_Inversions" \
     "./process/A013_Get_AERONET_Inversions.py" \
     "$CONDA_GPU"  "python"  "$TIME_A013"  "$(timeout_from_time $TIME_A013)" \
     "$PART_A013"  "$NCPU_A013"  "$NGPU_A013"  "$MEM_A013"  "$(after "$JOB_ID_A011")"
+
+
+## --  Explore the targets of the inversion tables  -----------------------------
+##  Reads inversions_lev15 / _lev20 of the A013 db, writes a report and plots to
+##  LOGs.Plots. No step depends on it. Needs Inversions.Product "ALL" in A013
+##  (spectral fluxes), else it stops on the missing target columns.
+##  ~150k retrievals: a few minutes, the look-up baselines take most of the time
+PART_A015="compute"     ; NCPU_A015=1 ; NGPU_A015=0 ; MEM_A015="8G" ; TIME_A015="01:00:00"
+PART_A015="interactive" ; NCPU_A015=1 ; NGPU_A015=0 ; MEM_A015="8G" ; TIME_A015="01:00:00"
+submit_job  "A015_Explore_targets" \
+    "./process/A015_Explore_targets.py" \
+    "$CONDA_GPU"  "python"  "$TIME_A015"  "$(timeout_from_time $TIME_A015)" \
+    "$PART_A015"  "$NCPU_A015"  "$NGPU_A015"  "$MEM_A015"  "$(after "$JOB_ID_A013")"
+
+
+## --  TOA emulator: actual flux or aerosol difference, value of extra inputs  --
+##  Reads the A013 db, gradient boosting with station-wise folds (scikit-learn),
+##  6 targets x 5 input sets x 5 folds. No step depends on it. Needs Product "ALL"
+PART_A016="compute"     ; NCPU_A016=4 ; NGPU_A016=0 ; MEM_A016="16G" ; TIME_A016="02:00:00"
+PART_A016="interactive" ; NCPU_A016=4 ; NGPU_A016=0 ; MEM_A016="16G" ; TIME_A016="02:00:00"
+submit_job  "A016_Explore_TOA_emulator" \
+    "./process/A016_Explore_TOA_emulator.py" \
+    "$CONDA_GPU"  "python"  "$TIME_A016"  "$(timeout_from_time $TIME_A016)" \
+    "$PART_A016"  "$NCPU_A016"  "$NGPU_A016"  "$MEM_A016"  "$(after "$JOB_ID_A013")"
 
 
 ## --  Build the matched table  -------------------------------------------------

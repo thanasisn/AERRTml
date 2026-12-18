@@ -216,6 +216,10 @@ Init:
             INV_SFDIF_675:                "float64"
             INV_SFDIF_870:                "float64"
             INV_SFDIF_1020:               "float64"
+            ##  Derived targets (DerivedTargets), for the TOA shortwave emulator
+            INV_ALB_TOA:                  "float64"       ##  FUP_TOA / FDN_TOA
+            INV_FUP_TOA_NOAER:            "float64"       ##  FUP_TOA + RF_TOA, clean sky
+            INV_RFN_TOA:                  "float64"       ##  RF_TOA / FDN_TOA
             ##  Optional inversion properties (Features.UseInversionProps)
             INV_SSA_440:                  "float64"
             INV_ASY_440:                  "float64"
@@ -255,6 +259,23 @@ InversionColumns:
     INV_SFDIF_1020: "Spectral_Flux_Diffuse[1020nm]"
     INV_SSA_440:  "Single_Scattering_Albedo[440nm]"       ##  only with Product "ALL"
     INV_ASY_440:  "Asymmetry_Factor-Total[440nm]"         ##  only with Product "ALL"
+
+##  Targets computed from the InversionColumns  --------------------------------
+##  For the TOA shortwave emulator (project goal), several ways to set the
+##  target are kept, to compare them (A016 on a 10 station test, L1.5):
+##    - FUP_TOA directly
+##    - ALB_TOA x FDN_TOA: FDN_TOA = S0 cos(SZA) / d^2 is known exactly, the
+##      model learns only the reflection (best in the test, R2 0.93 vs 0.80)
+##    - FUP_TOA_NOAER - RF_TOA: clean sky part + aerosol part
+##  Physics: RF_TOA = net_aer - net_noaer and FDN_TOA is the same in both, so
+##  RF_TOA = FUP_TOA_noaer - FUP_TOA  ->  FUP_TOA_noaer = FUP_TOA + RF_TOA.
+##  The formulas are pandas eval() expressions of target names, computed after
+##  A013 (A015 now, A020 / A030 when the main table is built). They must use
+##  only names of InversionColumns or of the derived targets above them.
+DerivedTargets:
+    INV_ALB_TOA:        "INV_FUP_TOA / INV_FDN_TOA"     ##  TOA albedo, 1
+    INV_FUP_TOA_NOAER:  "INV_FUP_TOA + INV_RF_TOA"      ##  W m-2, no aerosol upward flux at TOA
+    INV_RFN_TOA:        "INV_RF_TOA / INV_FDN_TOA"      ##  1, TOA forcing per incoming flux
 
 ##  Match direct sun to inversion times (A030_Match_DirectSun.py)  ------------
 Match:
@@ -399,6 +420,39 @@ Targets:
             long_name:       "Broadband upward shortwave flux at the top of atmosphere (AERONET)"
             units:           "W m-2"
             physical_limits: { lower: 0, upper: 1000 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        ##  ---- Derived TOA targets (DerivedTargets), for the TOA emulator
+        ##  They need surface albedo in the features to be predictable (A016),
+        ##  to be added later as an input
+        INV_ALB_TOA:
+            name:            "ALB_TOA"
+            long_name:       "Broadband shortwave albedo at the top of atmosphere, FUP_TOA / FDN_TOA (AERONET)"
+            units:           "1"
+            physical_limits: { lower: 0, upper: 1 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_FUP_TOA_NOAER:
+            name:            "FUP_TOA_NOAER"
+            long_name:       "Upward shortwave flux at TOA without aerosol, FUP_TOA + RF_TOA (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1000 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_RFN_TOA:
+            name:            "RFN_TOA"
+            long_name:       "Aerosol TOA forcing per incoming flux, RF_TOA / FDN_TOA (AERONET)"
+            units:           "1"
+            physical_limits: { lower: -0.5, upper: 0.5 }   # CHECK, test range about -0.2 .. 0.1
             counts_limits:   { lower: 2, upper: null }
             n_features_lim:  15
             drop_vars:       [File, time, Site, scan]
