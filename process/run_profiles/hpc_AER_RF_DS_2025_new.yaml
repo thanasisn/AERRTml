@@ -1,0 +1,586 @@
+#
+#  Profile options for aerosol radiative effect (forcing) trained on AERONET
+#
+#  AER:  AERONET only, no satellite data
+#  RF:   Target: AERONET inversion broadband shortwave aerosol radiative forcing
+#  DS:   Features: AERONET direct sun (AOD, Angstrom, water vapour) + SDA + sun geometry
+#  2025: Year of the data
+#
+#  The project name AERML is a placeholder, replace it everywhere when you
+#  choose the final name (paths, DataScheme, execution script).
+#
+#  Scientific setup
+#    - Target rows exist only at the AERONET inversion times (almucantar / hybrid
+#      sky scans, a few per day, cloud free). The forcing there is computed by the
+#      AERONET radiative transfer from the retrieved aerosol properties.
+#    - Features are the direct sun measurements (every ~5-15 min) matched to the
+#      inversion time, plus the sun geometry.
+#    - Goal: learn forcing from direct sun inputs, then apply it to every direct
+#      sun time (A070), where no inversion exists.
+#    - The forcing is instantaneous and clear sky (inversions need cloud free sky).
+#    - CHECK circularity: AERONET computes the forcing from AOD, SSA, ASY, surface
+#      albedo and SZA. AOD and SZA are also our features, so a high score is
+#      expected and partly reflects the AERONET RT, not new physics.
+
+##  Running modes switches  ----------------------------------------------------
+Mode:
+    Force:       no
+    Quiet:       yes
+    Test:        no
+    TestN:       4000
+    Debug:       yes
+    Parallel:    yes
+    NWorkers:    20
+    ScaleData:   no
+    DataScheme:  "AER_RF_DS_2025"
+    ##  yes = apply the trained models to all direct sun times (A070)
+    Retrieval:   no
+
+##  Logging paths  -------------------------------------------------------------
+LOGs:
+    Path:       "/home/anatsis/AERRTml/00_LOGs"
+    Run:        "/home/anatsis/AERRTml/00_LOGs/Run_hpc.log"
+    Repo:       "/home/anatsis/AERRTml/process/side_data/hpc/AERML_repo_"
+    RMetrics:   "/home/anatsis/AERRTml/process/side_data/Retrieval_metrics_"
+    Plots:      "/home/anatsis/AERRTml/01_REPORTS/hpc_plots"
+
+##  Spatial setup  -------------------------------------------------------------
+##  Only used to select the stations, no grid in this project
+Domain:
+    Name:              "NAfrAtl"       ##  North Africa - Atlantic - Mediterranean
+    ##  Latitude range
+    North:             50
+    South:              0
+    ##  Longitude range
+    West:             -70
+    East:              40
+
+##  Temporal setup  ------------------------------------------------------------
+Range:
+    Start:       "2025-01-01 00:00"
+    Until:       "2026-01-01 00:00"
+    ##  Optional independent ranges, must not overlap with the main range
+    # Start_test:  "2026-01-01 00:00"
+    # Until_test:  "2026-03-01 00:00"
+
+##  AERONET stations selection (A011_Select_stations.py)  ----------------------
+Stations:
+    ##  Master list with first / last data dates (v3)
+    ListURL:        "https://aeronet.gsfc.nasa.gov/aeronet_locations_extended_v3.txt"
+    ##  Selected stations, drives the downloads
+    File:           "/home/anatsis/AERRTml/process/side_data/stations/AERONET_stations_AER_2025.parquet"
+    ##  Station must have data that overlaps Range by at least this many days
+    MinOverlapDays: 30
+    ##  After A013: drop stations with fewer inversions than this in Range
+    MinInversions:  20
+    ##  Explicit include / exclude lists (site names as in the AERONET list)
+    Include:        []
+    Exclude:        []
+    ##  High mountain sites see a very different column and surface
+    MaxElevation_m: 3000
+
+##  AERONET direct sun, the features (A012_Get_AERONET_DirectSun.py)  ---------
+DirectSun:
+    ServiceURL:  "https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_v3"
+    ##  CHECK: 2025 Level 2.0 may still be incomplete (needs post field calibration)
+    ##  15 : Level 1.5 (cloud screened, quality controlled)
+    ##  20 : Level 2.0 (quality assured)
+    ##  Every level of the list is downloaded to its own folder and table
+    ##  (aod15, aod20, ...), the levels are never merged (2.0 is a subset of 1.5)
+    Levels:      [15, 20]
+    ##  Level used by the next steps (A020 / A030), the "no data" fail-safes
+    ##  stop only for this level, the other level gives warnings
+    MainLevel:   15
+    ##  10 = all points
+    AVG:         10
+    Products:
+        AOD:     yes      ##  AOD per band, Angstrom exponents, precipitable water
+        SDA:     yes      ##  fine / coarse mode AOD, fine mode fraction
+    FillValue:   -999.0
+    Plot:
+        Enable:   yes
+        Stations: "all"   ##  one time series image per station
+
+##  AERONET inversions, the targets (A013_Get_AERONET_Inversions.py)  ---------
+Inversions:
+    ServiceURL:  "https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_inv_v3"
+    ##  Level codes of the service, set one or both to yes
+    ##  ALM : almucantar scans, need SZA >= ~50°, morning / afternoon only
+    ##  HYB : hybrid scans, also at smaller SZA, more points around noon
+    ##  Each level goes to its own tables (inversions_lev15, inversions_lev20, ...)
+    Scans:
+        ALM15:   yes
+        HYB15:   yes
+        ALM20:   yes
+        HYB20:   yes
+    ##  Level used by the next steps (A020 / A030), its fail-safes stop the run
+    ##  (MinInversions, station split), for the other level they are warnings
+    MainLevel:   15
+    ##  FRC : broadband fluxes and radiative forcing only
+    ##  ALL : every retrieval in one file: size distribution, refractive index,
+    ##        SSA, asymmetry, AOD extinction / absorption, broadband AND spectral
+    ##        fluxes (440, 675, 870, 1020 nm), radiative forcing and efficiency,
+    ##        lidar / depolarization ratio. Raw files go to INV_ALL_<SCAN><LEVEL>
+    Product:     "ALL"
+    AVG:         10
+    FillValue:   -999.0
+    ##  When ALM and HYB give a retrieval within this many minutes at one station
+    ##  keep only one (Inversions.PreferScan), fail-safe against double counting
+    DuplicateMin: 5
+    PreferScan:   "ALM"
+    Plot:
+        Enable:   yes
+        Stations: "all"
+
+##  INPUT DATA  ----------------------------------------------------------------
+Data:
+    Raw_path:          "/home/anatsis/DATA_SAT/AERONET/v3_AERRTml"
+    Data_path:         "/home/anatsis/DATA_AERRTml/"
+    ##  raw tables per product: direct sun, SDA, inversions
+    AERONET_duckdb:    "/home/anatsis/DATA_AERRTml/AERONET"
+    ##  matched rows: one inversion + matched direct sun features
+    Main_duckdb:       "/home/anatsis/DATA_AERRTml/Main_AER"
+    Retrieve_duckdb:   "/home/anatsis/DATA_AERRTml/Retrieve"
+    Test_best:         "/home/anatsis/DATA_AERRTml/Best_to_test.json"
+    Models_dir:        "/home/anatsis/AERRTml/process/side_data/Models_evaluations/"
+    SideData_dir:      "/home/anatsis/AERRTml/process/side_data/"
+
+##  Download options  ----------------------------------------------------------
+Download:
+    ##  parallel station requests, keep low, it is a public service
+    NWorkers:          4
+    ##  seconds between requests of one worker
+    Pause:             1
+    ##  no = skip station / product files already on disk
+    Replace:           no
+    RetryEmpty:        yes
+
+##  Target table (A020_Init.py)  -----------------------------------------------
+##  One row per station and inversion time
+Init:
+    Table:
+        Name: "main"
+        Columns:
+            Data_Scheme:                  "string"
+            Site:                         "string"
+            latitude:                     "decimal(9, 4)"
+            longitude:                    "decimal(9, 4)"
+            elevation_m:                  "float32"
+            time:                         "timestamp"     ##  inversion time, UTC
+            scan:                         "string"        ##  ALM or HYB
+            ##  Sun geometry (A034)
+            sza:                          "float32"
+            cos_sza:                      "float32"
+            doy:                          "int32"
+            doy_sin:                      "float32"
+            doy_cos:                      "float32"
+            earth_sun_dist_au:            "float32"
+            ##  Direct sun features, mean inside Match.HalfWindowMin (A030)
+            DS_AOD_440:                   "float64"
+            DS_AOD_500:                   "float64"
+            DS_AOD_675:                   "float64"
+            DS_AOD_870:                   "float64"
+            DS_AOD_1020:                  "float64"
+            DS_AE_440_870:                "float64"
+            DS_PW_cm:                     "float64"
+            DS_counts:                    "int32"
+            DS_AOD_500_std:               "float64"
+            DS_dt_min:                    "float32"       ##  minutes between inversion and nearest direct sun point
+            ##  SDA features
+            SDA_AOD_fine_500:             "float64"
+            SDA_AOD_coarse_500:           "float64"
+            SDA_FMF_500:                  "float64"
+            SDA_counts:                   "int32"
+            ##  Targets, from the inversion file (A013)
+            INV_RF_BOA:                   "float64"
+            INV_RF_TOA:                   "float64"
+            INV_RFE_BOA:                  "float64"
+            INV_RFE_TOA:                  "float64"
+            ##  Broadband fluxes (A013, Product ALL or FRC), W m-2
+            INV_FDN_BOA:                  "float64"
+            INV_FDN_TOA:                  "float64"
+            INV_FUP_BOA:                  "float64"
+            INV_FUP_TOA:                  "float64"
+            INV_DIF_BOA:                  "float64"
+            INV_DIF_TOA:                  "float64"       ##  always 0 in the files, kept for completeness
+            ##  Spectral fluxes (A013, Product ALL), BOA or TOA not stated in the files
+            INV_SFDN_440:                 "float64"
+            INV_SFDN_675:                 "float64"
+            INV_SFDN_870:                 "float64"
+            INV_SFDN_1020:                "float64"
+            INV_SFUP_440:                 "float64"
+            INV_SFUP_675:                 "float64"
+            INV_SFUP_870:                 "float64"
+            INV_SFUP_1020:                "float64"
+            INV_SFDIF_440:                "float64"
+            INV_SFDIF_675:                "float64"
+            INV_SFDIF_870:                "float64"
+            INV_SFDIF_1020:               "float64"
+            ##  Optional inversion properties (Features.UseInversionProps)
+            INV_SSA_440:                  "float64"
+            INV_ASY_440:                  "float64"
+            File:                         "string"
+
+##  Inversion columns read for the targets (A013)  -----------------------------
+##  Headers checked against the ALL files of the service on 2026-12-18
+##  (Thessaloniki and AAOT, ALM15 and HYB15), A013 stops when a column is
+##  missing and prints the headers it found. All other columns of the file are
+##  kept in the table with the AERONET names (SeaPRISM 443 / 667 / 865 nm names
+##  renamed to 440 / 675 / 870, size distribution bins to dVdlnr[r=...um])
+##  SSA / ASY need Product "ALL", with "FRC" comment them out.
+InversionColumns:
+    INV_RF_BOA:   "Rad_Forcing(BOA)"              ##  W/m2, 0.2-4.0 µm
+    INV_RF_TOA:   "Rad_Forcing(TOA)"              ##  W/m2
+    INV_RFE_BOA:  "Forcing_Eff(BOA)"              ##  W/m2 per unit AOD 550
+    INV_RFE_TOA:  "Forcing_Eff(TOA)"
+    ##  Broadband fluxes, W m-2
+    INV_FDN_BOA:  "Flux_Down(BOA)"
+    INV_FDN_TOA:  "Flux_Down(TOA)"
+    INV_FUP_BOA:  "Flux_Up(BOA)"
+    INV_FUP_TOA:  "Flux_Up(TOA)"
+    INV_DIF_BOA:  "Diffuse(BOA)"
+    INV_DIF_TOA:  "Diffuse(TOA)"                  ##  0 in every file checked
+    ##  Spectral fluxes (Product ALL only), no BOA / TOA in the names
+    INV_SFDN_440:   "Spectral_Flux_Down[440nm]"
+    INV_SFDN_675:   "Spectral_Flux_Down[675nm]"
+    INV_SFDN_870:   "Spectral_Flux_Down[870nm]"
+    INV_SFDN_1020:  "Spectral_Flux_Down[1020nm]"
+    INV_SFUP_440:   "Spectral_Flux_Up[440nm]"
+    INV_SFUP_675:   "Spectral_Flux_Up[675nm]"
+    INV_SFUP_870:   "Spectral_Flux_Up[870nm]"
+    INV_SFUP_1020:  "Spectral_Flux_Up[1020nm]"
+    INV_SFDIF_440:  "Spectral_Flux_Diffuse[440nm]"
+    INV_SFDIF_675:  "Spectral_Flux_Diffuse[675nm]"
+    INV_SFDIF_870:  "Spectral_Flux_Diffuse[870nm]"
+    INV_SFDIF_1020: "Spectral_Flux_Diffuse[1020nm]"
+    INV_SSA_440:  "Single_Scattering_Albedo[440nm]"       ##  only with Product "ALL"
+    INV_ASY_440:  "Asymmetry_Factor-Total[440nm]"         ##  only with Product "ALL"
+
+##  Match direct sun to inversion times (A030_Match_DirectSun.py)  ------------
+Match:
+    ##  Direct sun / SDA points within +- this many minutes of the inversion are averaged
+    HalfWindowMin:  10
+    ##  Least direct sun points in the window to keep the row
+    MinPoints:      2
+    ##  Drop the row when AOD varies too much in the window (residual clouds, plumes)
+    MaxAOD500Std:   0.05
+    ##  fail-safe: stop if more than this fraction of the inversions gets no match
+    MaxUnmatchedFrac: 0.30
+    Plot:
+        Enable:   yes
+        ##  scatter of inversion coincident AOD vs matched direct sun AOD, per station
+        Stations: "all"
+
+##  Sun geometry (A034_Sun_geometry.py)  ---------------------------------------
+SunGeometry:
+    ##  Compare our SZA with the SZA in the inversion file
+    CheckAgainstFile: yes
+    MaxDiffDeg:       0.5
+    Plot: { Enable: yes }
+
+##  Features allowed in the models  --------------------------------------------
+Features:
+    ##  AERONET direct sun + SDA + sun geometry only
+    Groups:
+        - DS_
+        - SDA_
+        - sza
+        - cos_sza
+        - doy_sin
+        - doy_cos
+        - earth_sun_dist_au
+    ##  no  : only direct sun features, the model can then run at every direct sun time
+    ##  yes : add SSA / ASY from the inversion, only usable at inversion times
+    UseInversionProps: no
+
+
+## don't add options other than vars
+Targets:
+    ##  These vars must not be null to export the target dataset
+    EXISTING_VARS:
+      - DS_AOD_500
+      - sza
+    ##  Train for these vars
+    TargetVars:
+
+        INV_RF_BOA:
+            name:           "RF_BOA"
+            long_name:      "Aerosol shortwave radiative forcing at the surface (AERONET)"
+            units:          "W m-2"
+            physical_limits:
+                lower: -400     # inclusive, CHECK, strong dust events can reach -200 or less
+                upper: 10       # inclusive, small positive values over bright surfaces
+            counts_limits:
+                lower: 2        # least direct sun points in the window (inclusive)
+                upper: null
+            n_features_lim: 15
+            drop_vars:
+                - File
+                - time
+                - Site
+                - scan
+            DropGroups:
+                - INV_
+
+        INV_RF_TOA:
+            name:           "RF_TOA"
+            long_name:      "Aerosol shortwave radiative forcing at the top of atmosphere (AERONET)"
+            units:          "W m-2"
+            physical_limits:
+                lower: -200
+                upper: 100      # CHECK, absorbing aerosol over bright desert can give positive TOA forcing
+            counts_limits:
+                lower: 2
+                upper: null
+            n_features_lim: 15
+            drop_vars:
+                - File
+                - time
+                - Site
+                - scan
+            DropGroups:
+                - INV_
+
+        ##  ---- Forcing efficiency, noisy at low AOD (the forcing is divided by AOD)
+        INV_RFE_BOA:
+            name:            "RFE_BOA"
+            long_name:       "Aerosol forcing efficiency at the surface (AERONET)"
+            units:           "W m-2 per AOD"
+            physical_limits: { lower: -800, upper: 0 }   # CHECK, L1.5 test reached -666 at low AOD
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_RFE_TOA:
+            name:            "RFE_TOA"
+            long_name:       "Aerosol forcing efficiency at the top of atmosphere (AERONET)"
+            units:           "W m-2 per AOD"
+            physical_limits: { lower: -300, upper: 300 }   # CHECK, L1.5 test reached +292 at low AOD
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        ##  ---- Broadband shortwave fluxes, the radiative transfer of the inversion
+        ##  Diffuse(TOA) is 0 in every file, it is not a target (nothing to learn)
+        INV_FDN_BOA:
+            name:            "FDN_BOA"
+            long_name:       "Broadband downward shortwave flux at the surface (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1400 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_FDN_TOA:
+            name:            "FDN_TOA"
+            long_name:       "Broadband downward shortwave flux at the top of atmosphere (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1400 }   # solar constant ~1361 x cos(SZA)
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_FUP_BOA:
+            name:            "FUP_BOA"
+            long_name:       "Broadband upward shortwave flux at the surface (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1000 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_FUP_TOA:
+            name:            "FUP_TOA"
+            long_name:       "Broadband upward shortwave flux at the top of atmosphere (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1000 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_DIF_BOA:
+            name:            "DIF_BOA"
+            long_name:       "Broadband diffuse downward shortwave flux at the surface (AERONET)"
+            units:           "W m-2"
+            physical_limits: { lower: 0, upper: 1000 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        ##  ---- Spectral fluxes (Product ALL), 440 / 675 / 870 / 1020 nm
+        ##  CHECK: the files do not say BOA or TOA, and give no units. Down / up
+        ##  look like W m-2 um-1 (440 nm down up to ~1560), diffuse is between
+        ##  0 and 1, so it looks like the diffuse fraction, not a flux
+        INV_SFDN_440:
+            name:            "SFDN_440"
+            long_name:       "Spectral downward flux at 440 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDN_675:
+            name:            "SFDN_675"
+            long_name:       "Spectral downward flux at 675 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDN_870:
+            name:            "SFDN_870"
+            long_name:       "Spectral downward flux at 870 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDN_1020:
+            name:            "SFDN_1020"
+            long_name:       "Spectral downward flux at 1020 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFUP_440:
+            name:            "SFUP_440"
+            long_name:       "Spectral upward flux at 440 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFUP_675:
+            name:            "SFUP_675"
+            long_name:       "Spectral upward flux at 675 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFUP_870:
+            name:            "SFUP_870"
+            long_name:       "Spectral upward flux at 870 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFUP_1020:
+            name:            "SFUP_1020"
+            long_name:       "Spectral upward flux at 1020 nm (AERONET)"
+            units:           "W m-2 um-1 (CHECK)"
+            physical_limits: { lower: 0, upper: 2200 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDIF_440:
+            name:            "SFDIF_440"
+            long_name:       "Spectral diffuse (fraction) at 440 nm (AERONET)"
+            units:           "1 (CHECK)"
+            physical_limits: { lower: 0, upper: 1 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDIF_675:
+            name:            "SFDIF_675"
+            long_name:       "Spectral diffuse (fraction) at 675 nm (AERONET)"
+            units:           "1 (CHECK)"
+            physical_limits: { lower: 0, upper: 1 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDIF_870:
+            name:            "SFDIF_870"
+            long_name:       "Spectral diffuse (fraction) at 870 nm (AERONET)"
+            units:           "1 (CHECK)"
+            physical_limits: { lower: 0, upper: 1 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+        INV_SFDIF_1020:
+            name:            "SFDIF_1020"
+            long_name:       "Spectral diffuse (fraction) at 1020 nm (AERONET)"
+            units:           "1 (CHECK)"
+            physical_limits: { lower: 0, upper: 1 }
+            counts_limits:   { lower: 2, upper: null }
+            n_features_lim:  15
+            drop_vars:       [File, time, Site, scan]
+            DropGroups:      [INV_]
+
+    DropCommon:
+        - latitude              #  sun geometry only, no location
+        - longitude             #  sun geometry only, no location
+        - elevation_m           #  not sun geometry, enable if wanted
+        - doy                   #  replaced by doy_sin / doy_cos
+        - Data_Scheme           #  helper vars in the db
+        - split_1               #  helper vars in the db
+        - DS_counts             #  quality info, not physics
+        - SDA_counts
+        - DS_dt_min
+        - DS_AOD_500_std
+
+
+## configure ML options
+Models:
+     ScoreLimit:   0.90
+     OptunaTrials: 10
+     AddTrials:    20
+     Splits:
+         ##  station : whole stations go to one set (generalisation to new places)
+         ##  time    : contiguous time blocks go to one set (Splits.BlockDays)
+         ##  random  : row level, LEAKS between inversions of one station and day
+         Method:     "station"
+         GroupKey:   "Site"
+         BlockDays:  7
+         Seed:       42
+         Train: 70
+         Valid: 15
+         Test:  15
+         ##  fail-safe: stop when a set has fewer stations / rows than this
+         MinStationsPerSet: 5
+         MinRowsPerSet:     300
+     IGNORED_VARS:
+         - File
+
+
+##  Apply the models to all direct sun times (A070_Retrieve_DirectSun.py)  ----
+Retrieve:
+    Save:           yes
+    ##  Apply only inside the feature ranges seen in training (no extrapolation)
+    ClipToTrainRange: yes
+    Device:         auto    # auto | cpu | cuda
+
+
+Contact:
+    - ["Athanasios N. Natsis", "anatsis@noa.gr"]

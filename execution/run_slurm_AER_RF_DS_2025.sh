@@ -365,19 +365,19 @@ info "Submitting pipeline jobs …  (CHAIN=$CHAIN, DEP_TYPE=$DEP_TYPE, TIME_MIN=
 ##  Downloads are light on CPU; the profile keeps Download.NWorkers=4 for the
 ##  public AERONET service, so 4 CPUs are enough.  CHECK internet on the node.
 
-PART_A011="compute"     ; NCPU_A011=1 ; NGPU_A011=0 ; MEM_A011="4G" ; TIME_A011="01:00:00"
-PART_A011="interactive" ; NCPU_A011=1 ; NGPU_A011=0 ; MEM_A011="4G" ; TIME_A011="01:00:00"
-submit_job  "A011_Select_stations" \
-    "./process/A011_Select_stations.py" \
-    "$CONDA_GPU"  "python"  "$TIME_A011"  "$(timeout_from_time $TIME_A011)" \
-    "$PART_A011"  "$NCPU_A011"  "$NGPU_A011"  "$MEM_A011"  ""
+# PART_A011="compute"     ; NCPU_A011=1 ; NGPU_A011=0 ; MEM_A011="4G" ; TIME_A011="01:00:00"
+# PART_A011="interactive" ; NCPU_A011=1 ; NGPU_A011=0 ; MEM_A011="4G" ; TIME_A011="01:00:00"
+# submit_job  "A011_Select_stations" \
+#     "./process/A011_Select_stations.py" \
+#     "$CONDA_GPU"  "python"  "$TIME_A011"  "$(timeout_from_time $TIME_A011)" \
+#     "$PART_A011"  "$NCPU_A011"  "$NGPU_A011"  "$MEM_A011"  ""
 
-PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
-PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
-submit_job  "A012_Get_DirectSun" \
-    "./process/A012_Get_AERONET_DirectSun.py" \
-    "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
-    "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
+# PART_A012="compute"     ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="12:00:00"
+# PART_A012="interactive" ; NCPU_A012=4 ; NGPU_A012=0 ; MEM_A012="8G" ; TIME_A012="04:00:00"
+# submit_job  "A012_Get_DirectSun" \
+#     "./process/A012_Get_AERONET_DirectSun.py" \
+#     "$CONDA_GPU"  "python"  "$TIME_A012"  "$(timeout_from_time $TIME_A012)" \
+#     "$PART_A012"  "$NCPU_A012"  "$NGPU_A012"  "$MEM_A012"  "$(after "$JOB_ID_A011")"
 
 PART_A013="compute"     ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="12:00:00"
 PART_A013="interactive" ; NCPU_A013=4 ; NGPU_A013=0 ; MEM_A013="8G" ; TIME_A013="04:00:00"

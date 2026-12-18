@@ -9,8 +9,10 @@ targets) for the stations of A011, and store it in a duckdb.
 Scientific logic, step by step
   1. Read the selected stations (Stations.File, from A011).
   2. Download, for every station and enabled scan (Inversions.Scans: ALM15,
-     HYB15, ALM20, HYB20), the inversion product Inversions.Product (FRC: fluxes and
-     radiative forcing) for the whole Range, all points (AVG 10).
+     HYB15, ALM20, HYB20), the inversion product Inversions.Product for the whole Range,
+     all points (AVG 10). ALL: every retrieval product in one file (size
+     distribution, refractive index, SSA, asymmetry, broadband and spectral
+     fluxes, radiative forcing, ...); FRC: only fluxes and radiative forcing.
      One raw text file (gzip, .txt.gz) per station and scan is kept on disk
      (Data.Raw_path/INV_<Product>_<SCAN><LEVEL>/).
        - files on disk are skipped, unless Download.Replace
@@ -306,6 +308,26 @@ if len(failed) > 0:
 frames   = []    ##  one DataFrame per station and scan
 per_file = []    ##  counts per station and scan
 
+##  Instrument wavelengths in the column names of the inversion files
+##  Standard Cimel: 440, 675, 870, 1020 nm. SeaPRISM sites (AERONET-OC, ocean
+##  platforms such as AAOT) measure at 443, 667, 865 nm, so their files name
+##  every spectral column with these wavelengths: with Product ALL this is SSA,
+##  asymmetry, refractive index, AOD extinction, spectral fluxes, lidar /
+##  depolarization ratio, scattering angle bins and surface albedo.
+##  The broadband targets (Rad_Forcing, Forcing_Eff, Flux_*) are named the same.
+##  All "[443nm]" like columns are renamed to the nominal wavelength, so all
+##  stations go to one table. The 3-5 nm shift is small for SSA / asymmetry, but
+##  the stations renamed are flagged (wl_renamed) and reported, to drop or test
+##  them later.
+WL_NOMINAL = {"443": "440", "667": "675", "865": "870"}
+wl_renamed_sites = set()
+
+##  Product ALL: the volume size distribution dV/dlnr (um^3/um^2) has one column
+##  per radius bin, and the header gives only the radius (e.g. "0.050000").
+##  These columns are renamed to "dVdlnr[r=0.050000um]" so the names say what
+##  they are (22 bins, 0.05 to 15 um).
+size_bin_renamed = False
+
 for flag in SCAN_FLAGS:
     scan, level = flag[:3], int(flag[3:])
     log(f"---- {flag}  ({SCAN_TYPE[scan]}, lev{level})")
@@ -337,7 +359,27 @@ for flag in SCAN_FLAGS:
             log(f"   {i:4d}/{len(scan_log)}  {site:<28s} no data")
             continue
 
-        ##  Same header for all stations of one scan
+        ##  Size distribution bins: radius only in the header -> dVdlnr[r=...um]
+        size_map = {c: f"dVdlnr[r={c}um]" for c in df.columns
+                    if re.fullmatch(r"\d+\.\d+", c)}
+        if size_map:
+            df = df.rename(columns = size_map)
+            if not size_bin_renamed:
+                log(f"Size distribution: {len(size_map)} radius bins renamed, "
+                    f"{list(size_map.values())[0]} .. {list(size_map.values())[-1]}")
+                size_bin_renamed = True
+
+        ##  SeaPRISM wavelengths of the spectral columns -> nominal (see above)
+        wl_map = {c: re.sub(r"\[(443|667|865)(nm|m)\]",
+                            lambda m: f"[{WL_NOMINAL[m.group(1)]}{m.group(2)}]", c)
+                  for c in df.columns}
+        wl_map = {k: v for k, v in wl_map.items() if k != v}
+        if wl_map:
+            df = df.rename(columns = wl_map)
+            wl_renamed_sites.add(site)
+            log(f"   {site}: {len(wl_map)} columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm")
+
+        ##  Same header for all stations of one scan (after the renaming above)
         if header_ref is None:
             header_ref = list(df.columns)
             log(f"Header of {flag} ({len(header_ref)} columns) from {site}")
@@ -390,6 +432,7 @@ for flag in SCAN_FLAGS:
             stop(f"{raw_file.name}: requested {SCAN_TYPE[scan]}, file has {stypes}")
 
         ##  Identification columns, File as in Init.Table.Columns
+        typed.insert(0, "wl_renamed", bool(wl_map))
         typed.insert(0, "File",  raw_file.name)
         typed.insert(0, "level", level)
         typed.insert(0, "scan",  scan)
@@ -606,6 +649,8 @@ for LEV in LEVELS:
         f.write(f"Raw files:  {RAW_DIR}\n\n")
         f.write("Downloads:\n")
         f.write(dl_log.groupby(["flag", "status"]).size().to_string() + "\n\n")
+        f.write(f"Stations with columns renamed from 443 / 667 / 865 nm (SeaPRISM): "
+                f"{sorted(wl_renamed_sites)}\n\n")
         f.write(f"Retrievals in Range:          {len(inv)}  {inv.groupby('scan').size().to_dict()}\n")
         f.write(f"Dropped duplicate_scan:       {n_dup_scan}  ({other} within {DUP_MIN} min of {PREFER})\n")
         f.write(f"Dropped min_inversions:       {(dropped.drop_reason == 'min_inversions').sum()}  "
@@ -654,9 +699,14 @@ for LEV in LEVELS:
     plt.close(fig)
 
     ##  b. Distributions of the targets, per scan, with the physical limits
-    nt  = len(INV_COLS)
-    fig, axs = plt.subplots(1, nt, figsize = (4 * nt, 3.8))
-    axs = np.atleast_1d(axs)
+    ##  Grid of 4 columns, with all radiation targets there are more than 20 panels
+    nt    = len(INV_COLS)
+    ncol  = min(4, nt)
+    nrow  = int(np.ceil(nt / ncol))
+    fig, axs = plt.subplots(nrow, ncol, figsize = (4 * ncol, 3.4 * nrow), squeeze = False)
+    axs = axs.ravel()
+    for ax in axs[nt:]:
+        ax.set_visible(False)
     for ax, tname in zip(axs, INV_COLS):
         vals = kept[tname].dropna()
         if len(vals) == 0:

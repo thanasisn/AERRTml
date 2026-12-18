@@ -1,0 +1,774 @@
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: DataScheme: AER_RF_DS_2025
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Range:          2025-01-01 00:00:00 .. 2026-01-01 00:00:00  (request days 2025-01-01 .. 2025-12-31)
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Service:        https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_inv_v3
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Product:        FRC  Scans: ['ALM15', 'HYB15', 'ALM20', 'HYB20']  AVG: 10
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Levels:         [15, 20]  MainLevel: 15
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: DuplicateMin:   5.0  PreferScan: ALM
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: MinInversions:  20
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Target columns: {'INV_RF_BOA': 'Rad_Forcing(BOA)', 'INV_RF_TOA': 'Rad_Forcing(TOA)', 'INV_RFE_BOA': 'Forcing_Eff(BOA)', 'INV_RFE_TOA': 'Forcing_Eff(TOA)'}
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Stations:       /home/anatsis/AERRTml/process/side_data/stations/AERONET_stations_AER_2025.parquet
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Raw files:      /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Output db:      /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Download:       NWorkers=4  Pause=1  Replace=False  RetryEmpty=True
+2026-12-18 12:15:51 ::A013_Get_AERONET_Inversions:: Stations from A011: 132
+2026-12-18 12:15:58 ::A013_Get_AERONET_Inversions:: Station x scan files: 528  to download: 141
+2026-12-18 12:15:58 ::A013_Get_AERONET_Inversions::    get_new          0
+2026-12-18 12:15:58 ::A013_Get_AERONET_Inversions::    get_replace      0
+2026-12-18 12:15:58 ::A013_Get_AERONET_Inversions::    get_retry_empty  141
+2026-12-18 12:15:58 ::A013_Get_AERONET_Inversions::    on_disk          387
+2026-12-18 12:15:59 ::A013_Get_AERONET_Inversions::       1/141  ALM15  Eilat                        downloaded      0.1 kB  
+2026-12-18 12:15:59 ::A013_Get_AERONET_Inversions::       2/141  ALM15  Aras_de_los_Olmos            downloaded      0.1 kB  
+2026-12-18 12:15:59 ::A013_Get_AERONET_Inversions::       3/141  ALM15  Gozo                         downloaded      0.1 kB  
+2026-12-18 12:15:59 ::A013_Get_AERONET_Inversions::       4/141  ALM15  Capo_Granitola               downloaded      0.1 kB  
+2026-12-18 12:16:01 ::A013_Get_AERONET_Inversions::       5/141  ALM15  Toulon                       downloaded      0.1 kB  
+2026-12-18 12:16:01 ::A013_Get_AERONET_Inversions::       6/141  ALM15  Sirmione_Museo_GC            downloaded      0.1 kB  
+2026-12-18 12:16:01 ::A013_Get_AERONET_Inversions::       7/141  ALM15  La_Laguna                    downloaded      0.1 kB  
+2026-12-18 12:16:01 ::A013_Get_AERONET_Inversions::       8/141  ALM15  Ouagadougou                  downloaded      0.1 kB  
+2026-12-18 12:16:03 ::A013_Get_AERONET_Inversions::       9/141  ALM15  Yevpatoria                   downloaded      0.1 kB  
+2026-12-18 12:16:03 ::A013_Get_AERONET_Inversions::      10/141  HYB15  AgiaGalini_AUTH              downloaded      0.1 kB  
+2026-12-18 12:16:03 ::A013_Get_AERONET_Inversions::      11/141  HYB15  Agen_Palissy                 downloaded      0.1 kB  
+2026-12-18 12:16:03 ::A013_Get_AERONET_Inversions::      12/141  HYB15  AgiaMarina_Xyliatou          downloaded      0.1 kB  
+2026-12-18 12:16:04 ::A013_Get_AERONET_Inversions::      13/141  HYB15  Apulian_Tavoliere            downloaded      0.1 kB  
+2026-12-18 12:16:04 ::A013_Get_AERONET_Inversions::      14/141  HYB15  Antikythera_NOA              downloaded      0.1 kB  
+2026-12-18 12:16:04 ::A013_Get_AERONET_Inversions::      15/141  HYB15  Aras_de_los_Olmos            downloaded      0.1 kB  
+2026-12-18 12:16:04 ::A013_Get_AERONET_Inversions::      16/141  HYB15  Arcachon                     downloaded      0.1 kB  
+2026-12-18 12:16:06 ::A013_Get_AERONET_Inversions::      17/141  HYB15  Badajoz                      downloaded      0.1 kB  
+2026-12-18 12:16:06 ::A013_Get_AERONET_Inversions::      18/141  HYB15  Brno_Airport                 downloaded      0.1 kB  
+2026-12-18 12:16:06 ::A013_Get_AERONET_Inversions::      19/141  HYB15  Bambey-ISRA                  downloaded      0.1 kB  
+2026-12-18 12:16:06 ::A013_Get_AERONET_Inversions::      20/141  HYB15  CATUC_Bamenda                downloaded      0.1 kB  
+2026-12-18 12:16:08 ::A013_Get_AERONET_Inversions::      21/141  HYB15  Cabo_da_Roca                 downloaded      0.1 kB  
+2026-12-18 12:16:08 ::A013_Get_AERONET_Inversions::      22/141  HYB15  Cairo_EMA_2                  downloaded      0.1 kB  
+2026-12-18 12:16:08 ::A013_Get_AERONET_Inversions::      23/141  HYB15  Capo_Granitola               downloaded      0.1 kB  
+2026-12-18 12:16:08 ::A013_Get_AERONET_Inversions::      24/141  HYB15  Coruna                       downloaded      0.1 kB  
+2026-12-18 12:16:09 ::A013_Get_AERONET_Inversions::      25/141  HYB15  Eilat                        downloaded      0.1 kB  
+2026-12-18 12:16:09 ::A013_Get_AERONET_Inversions::      26/141  HYB15  Ersa                         downloaded      0.1 kB  
+2026-12-18 12:16:09 ::A013_Get_AERONET_Inversions::      27/141  HYB15  FORTH_RSLab                  downloaded      0.1 kB  
+2026-12-18 12:16:09 ::A013_Get_AERONET_Inversions::      28/141  HYB15  Gozo                         downloaded      0.1 kB  
+2026-12-18 12:16:11 ::A013_Get_AERONET_Inversions::      29/141  HYB15  Helmos_NTUA                  downloaded      0.1 kB  
+2026-12-18 12:16:11 ::A013_Get_AERONET_Inversions::      30/141  HYB15  La_Laguna                    downloaded      0.1 kB  
+2026-12-18 12:16:11 ::A013_Get_AERONET_Inversions::      31/141  HYB15  Madrid                       downloaded      0.1 kB  
+2026-12-18 12:16:11 ::A013_Get_AERONET_Inversions::      32/141  HYB15  Mainz                        downloaded      0.1 kB  
+2026-12-18 12:16:13 ::A013_Get_AERONET_Inversions::      33/141  HYB15  Marseille_ATMO               downloaded      0.1 kB  
+2026-12-18 12:16:13 ::A013_Get_AERONET_Inversions::      34/141  HYB15  Messina                      downloaded      0.1 kB  
+2026-12-18 12:16:13 ::A013_Get_AERONET_Inversions::      35/141  HYB15  Medenine-IRA                 downloaded      0.1 kB  
+2026-12-18 12:16:13 ::A013_Get_AERONET_Inversions::      36/141  HYB15  Modena                       downloaded      0.1 kB  
+2026-12-18 12:16:14 ::A013_Get_AERONET_Inversions::      37/141  HYB15  Murcia                       downloaded      0.1 kB  
+2026-12-18 12:16:14 ::A013_Get_AERONET_Inversions::      38/141  HYB15  Mt_Cimone                    downloaded      0.1 kB  
+2026-12-18 12:16:14 ::A013_Get_AERONET_Inversions::      39/141  HYB15  NEON_GUAN                    downloaded      0.1 kB  
+2026-12-18 12:16:14 ::A013_Get_AERONET_Inversions::      40/141  HYB15  Ouagadougou                  downloaded      0.1 kB  
+2026-12-18 12:16:16 ::A013_Get_AERONET_Inversions::      41/141  HYB15  Palma_de_Mallorca            downloaded      0.1 kB  
+2026-12-18 12:16:16 ::A013_Get_AERONET_Inversions::      42/141  HYB15  Sirmione_Museo_GC            downloaded      0.1 kB  
+2026-12-18 12:16:16 ::A013_Get_AERONET_Inversions::      43/141  HYB15  Paris                        downloaded      0.1 kB  
+2026-12-18 12:16:16 ::A013_Get_AERONET_Inversions::      44/141  HYB15  Strzyzow                     downloaded      0.1 kB  
+2026-12-18 12:16:17 ::A013_Get_AERONET_Inversions::      45/141  HYB15  Tabernas_PSA-DLR             downloaded      0.1 kB  
+2026-12-18 12:16:17 ::A013_Get_AERONET_Inversions::      46/141  HYB15  Timisoara                    downloaded      0.1 kB  
+2026-12-18 12:16:18 ::A013_Get_AERONET_Inversions::      47/141  HYB15  Toulon                       downloaded      0.1 kB  
+2026-12-18 12:16:18 ::A013_Get_AERONET_Inversions::      48/141  HYB15  Yevpatoria                   downloaded      0.1 kB  
+2026-12-18 12:16:19 ::A013_Get_AERONET_Inversions::      49/141  HYB15  Zinder_Airport               downloaded      0.1 kB  
+2026-12-18 12:16:19 ::A013_Get_AERONET_Inversions::      50/141  HYB15  Zaragoza                     downloaded      0.1 kB  
+2026-12-18 12:16:19 ::A013_Get_AERONET_Inversions::      51/141  ALM20  AAU_Jackros_ET               downloaded      1.9 kB  
+2026-12-18 12:16:19 ::A013_Get_AERONET_Inversions::      52/141  ALM20  Agen_Palissy                 downloaded      1.9 kB  
+2026-12-18 12:16:21 ::A013_Get_AERONET_Inversions::      53/141  ALM20  Aras_de_los_Olmos            downloaded      0.1 kB  
+2026-12-18 12:16:21 ::A013_Get_AERONET_Inversions::      54/141  ALM20  Banizoumbou                  downloaded      1.9 kB  
+2026-12-18 12:16:21 ::A013_Get_AERONET_Inversions::      55/141  ALM20  Badajoz                      downloaded      1.9 kB  
+2026-12-18 12:16:21 ::A013_Get_AERONET_Inversions::      56/141  ALM20  Brno_Airport                 downloaded      1.8 kB  
+2026-12-18 12:16:22 ::A013_Get_AERONET_Inversions::      57/141  ALM20  CATUC_Bamenda                downloaded      1.9 kB  
+2026-12-18 12:16:22 ::A013_Get_AERONET_Inversions::      58/141  ALM20  CIBA                         downloaded      1.8 kB  
+2026-12-18 12:16:23 ::A013_Get_AERONET_Inversions::      59/141  ALM20  Capo_Granitola               downloaded      0.1 kB  
+2026-12-18 12:16:23 ::A013_Get_AERONET_Inversions::      60/141  ALM20  Capo_Verde                   downloaded      1.9 kB  
+2026-12-18 12:16:24 ::A013_Get_AERONET_Inversions::      61/141  ALM20  Eilat                        downloaded      0.1 kB  
+2026-12-18 12:16:24 ::A013_Get_AERONET_Inversions::      62/141  ALM20  Ersa                         downloaded      1.9 kB  
+2026-12-18 12:16:24 ::A013_Get_AERONET_Inversions::      63/141  ALM20  Gozo                         downloaded      0.1 kB  
+2026-12-18 12:16:24 ::A013_Get_AERONET_Inversions::      64/141  ALM20  KLOCX_Kolsass                downloaded      1.9 kB  
+2026-12-18 12:16:26 ::A013_Get_AERONET_Inversions::      65/141  ALM20  Kanzelhohe_Obs               downloaded      1.9 kB  
+2026-12-18 12:16:26 ::A013_Get_AERONET_Inversions::      66/141  ALM20  La_Laguna                    downloaded      0.1 kB  
+2026-12-18 12:16:26 ::A013_Get_AERONET_Inversions::      67/141  ALM20  Laegeren                     downloaded      1.9 kB  
+2026-12-18 12:16:26 ::A013_Get_AERONET_Inversions::      68/141  ALM20  Lecce_University             downloaded      1.9 kB  
+2026-12-18 12:16:27 ::A013_Get_AERONET_Inversions::      69/141  ALM20  Messina                      downloaded      1.9 kB  
+2026-12-18 12:16:27 ::A013_Get_AERONET_Inversions::      70/141  ALM20  Munich_University            downloaded      1.9 kB  
+2026-12-18 12:16:28 ::A013_Get_AERONET_Inversions::      71/141  ALM20  Ouagadougou                  downloaded      0.1 kB  
+2026-12-18 12:16:28 ::A013_Get_AERONET_Inversions::      72/141  ALM20  PLOCAN_Tower                 downloaded      1.9 kB  
+2026-12-18 12:16:29 ::A013_Get_AERONET_Inversions::      73/141  ALM20  San_Pietro_Capo              downloaded      1.9 kB  
+2026-12-18 12:16:29 ::A013_Get_AERONET_Inversions::      74/141  ALM20  Sirmione_Museo_GC            downloaded      0.1 kB  
+2026-12-18 12:16:29 ::A013_Get_AERONET_Inversions::      75/141  ALM20  Skopje_Macedonia             downloaded      1.9 kB  
+2026-12-18 12:16:30 ::A013_Get_AERONET_Inversions::      76/141  ALM20  Tamanrasset_INM              downloaded      1.9 kB  
+2026-12-18 12:16:31 ::A013_Get_AERONET_Inversions::      77/141  ALM20  Toulon                       downloaded      0.1 kB  
+2026-12-18 12:16:31 ::A013_Get_AERONET_Inversions::      78/141  ALM20  Univ_Milano-Bicocca          downloaded      1.9 kB  
+2026-12-18 12:16:31 ::A013_Get_AERONET_Inversions::      79/141  ALM20  Weizmann_Institute           downloaded      1.9 kB  
+2026-12-18 12:16:31 ::A013_Get_AERONET_Inversions::      80/141  ALM20  Yevpatoria                   downloaded      0.1 kB  
+2026-12-18 12:16:32 ::A013_Get_AERONET_Inversions::      81/141  ALM20  Zinder_Airport               downloaded      1.9 kB  
+2026-12-18 12:16:32 ::A013_Get_AERONET_Inversions::      82/141  HYB20  AAU_Jackros_ET               downloaded      1.9 kB  
+2026-12-18 12:16:33 ::A013_Get_AERONET_Inversions::      83/141  HYB20  Agen_Palissy                 downloaded      0.1 kB  
+2026-12-18 12:16:33 ::A013_Get_AERONET_Inversions::      84/141  HYB20  AgiaGalini_AUTH              downloaded      0.1 kB  
+2026-12-18 12:16:34 ::A013_Get_AERONET_Inversions::      85/141  HYB20  AgiaMarina_Xyliatou          downloaded      0.1 kB  
+2026-12-18 12:16:34 ::A013_Get_AERONET_Inversions::      86/141  HYB20  Antikythera_NOA              downloaded      0.1 kB  
+2026-12-18 12:16:34 ::A013_Get_AERONET_Inversions::      87/141  HYB20  Apulian_Tavoliere            downloaded      0.1 kB  
+2026-12-18 12:16:34 ::A013_Get_AERONET_Inversions::      88/141  HYB20  Aras_de_los_Olmos            downloaded      0.1 kB  
+2026-12-18 12:16:36 ::A013_Get_AERONET_Inversions::      89/141  HYB20  Arcachon                     downloaded      0.1 kB  
+2026-12-18 12:16:36 ::A013_Get_AERONET_Inversions::      90/141  HYB20  Badajoz                      downloaded      0.1 kB  
+2026-12-18 12:16:36 ::A013_Get_AERONET_Inversions::      91/141  HYB20  Bambey-ISRA                  downloaded      0.1 kB  
+2026-12-18 12:16:36 ::A013_Get_AERONET_Inversions::      92/141  HYB20  Banizoumbou                  downloaded      1.9 kB  
+2026-12-18 12:16:37 ::A013_Get_AERONET_Inversions::      93/141  HYB20  Brno_Airport                 downloaded      0.1 kB  
+2026-12-18 12:16:37 ::A013_Get_AERONET_Inversions::      94/141  HYB20  CATUC_Bamenda                downloaded      0.1 kB  
+2026-12-18 12:16:38 ::A013_Get_AERONET_Inversions::      95/141  HYB20  CIBA                         downloaded      1.8 kB  
+2026-12-18 12:16:38 ::A013_Get_AERONET_Inversions::      96/141  HYB20  Cabo_da_Roca                 downloaded      0.1 kB  
+2026-12-18 12:16:39 ::A013_Get_AERONET_Inversions::      97/141  HYB20  Cairo_EMA_2                  downloaded      0.1 kB  
+2026-12-18 12:16:39 ::A013_Get_AERONET_Inversions::      98/141  HYB20  Capo_Granitola               downloaded      0.1 kB  
+2026-12-18 12:16:39 ::A013_Get_AERONET_Inversions::      99/141  HYB20  Capo_Verde                   downloaded      1.9 kB  
+2026-12-18 12:16:39 ::A013_Get_AERONET_Inversions::     100/141  HYB20  Coruna                       downloaded      0.1 kB  
+2026-12-18 12:16:41 ::A013_Get_AERONET_Inversions::     101/141  HYB20  Davos                        downloaded      1.9 kB  
+2026-12-18 12:16:41 ::A013_Get_AERONET_Inversions::     102/141  HYB20  Eilat                        downloaded      0.1 kB  
+2026-12-18 12:16:41 ::A013_Get_AERONET_Inversions::     103/141  HYB20  Ersa                         downloaded      0.1 kB  
+2026-12-18 12:16:41 ::A013_Get_AERONET_Inversions::     104/141  HYB20  FORTH_RSLab                  downloaded      0.1 kB  
+2026-12-18 12:16:42 ::A013_Get_AERONET_Inversions::     105/141  HYB20  Gozo                         downloaded      0.1 kB  
+2026-12-18 12:16:42 ::A013_Get_AERONET_Inversions::     106/141  HYB20  Halifax                      downloaded      1.9 kB  
+2026-12-18 12:16:43 ::A013_Get_AERONET_Inversions::     107/141  HYB20  Helmos_NTUA                  downloaded      0.1 kB  
+2026-12-18 12:16:43 ::A013_Get_AERONET_Inversions::     108/141  HYB20  KAUST_Campus                 downloaded      1.9 kB  
+2026-12-18 12:16:44 ::A013_Get_AERONET_Inversions::     109/141  HYB20  KLOCX_Kolsass                downloaded      1.9 kB  
+2026-12-18 12:16:44 ::A013_Get_AERONET_Inversions::     110/141  HYB20  Kanzelhohe_Obs               downloaded      1.9 kB  
+2026-12-18 12:16:44 ::A013_Get_AERONET_Inversions::     111/141  HYB20  La_Laguna                    downloaded      0.1 kB  
+2026-12-18 12:16:44 ::A013_Get_AERONET_Inversions::     112/141  HYB20  Laegeren                     downloaded      1.9 kB  
+2026-12-18 12:16:46 ::A013_Get_AERONET_Inversions::     113/141  HYB20  Lecce_University             downloaded      1.9 kB  
+2026-12-18 12:16:46 ::A013_Get_AERONET_Inversions::     114/141  HYB20  Madrid                       downloaded      0.1 kB  
+2026-12-18 12:16:46 ::A013_Get_AERONET_Inversions::     115/141  HYB20  Mainz                        downloaded      0.1 kB  
+2026-12-18 12:16:46 ::A013_Get_AERONET_Inversions::     116/141  HYB20  Marseille_ATMO               downloaded      0.1 kB  
+2026-12-18 12:16:47 ::A013_Get_AERONET_Inversions::     117/141  HYB20  Medenine-IRA                 downloaded      0.1 kB  
+2026-12-18 12:16:47 ::A013_Get_AERONET_Inversions::     118/141  HYB20  Messina                      downloaded      0.1 kB  
+2026-12-18 12:16:48 ::A013_Get_AERONET_Inversions::     119/141  HYB20  Modena                       downloaded      0.1 kB  
+2026-12-18 12:16:48 ::A013_Get_AERONET_Inversions::     120/141  HYB20  Mt_Cimone                    downloaded      0.1 kB  
+2026-12-18 12:16:49 ::A013_Get_AERONET_Inversions::     121/141  HYB20  Munich_University            downloaded      1.9 kB  
+2026-12-18 12:16:49 ::A013_Get_AERONET_Inversions::     122/141  HYB20  Murcia                       downloaded      0.1 kB  
+2026-12-18 12:16:49 ::A013_Get_AERONET_Inversions::     123/141  HYB20  NEON_GUAN                    downloaded      0.1 kB  
+2026-12-18 12:16:49 ::A013_Get_AERONET_Inversions::     124/141  HYB20  Nimes_Symetrie               downloaded      1.9 kB  
+2026-12-18 12:16:51 ::A013_Get_AERONET_Inversions::     125/141  HYB20  Ouagadougou                  downloaded      0.1 kB  
+2026-12-18 12:16:51 ::A013_Get_AERONET_Inversions::     126/141  HYB20  Palma_de_Mallorca            downloaded      0.1 kB  
+2026-12-18 12:16:51 ::A013_Get_AERONET_Inversions::     127/141  HYB20  Paris                        downloaded      0.1 kB  
+2026-12-18 12:16:51 ::A013_Get_AERONET_Inversions::     128/141  HYB20  SEDE_BOKER                   downloaded      1.8 kB  
+2026-12-18 12:16:52 ::A013_Get_AERONET_Inversions::     129/141  HYB20  San_Pietro_Capo              downloaded      1.9 kB  
+2026-12-18 12:16:52 ::A013_Get_AERONET_Inversions::     130/141  HYB20  Sirmione_Museo_GC            downloaded      0.1 kB  
+2026-12-18 12:16:52 ::A013_Get_AERONET_Inversions::     131/141  HYB20  Skopje_Macedonia             downloaded      1.9 kB  
+2026-12-18 12:16:53 ::A013_Get_AERONET_Inversions::     132/141  HYB20  Strzyzow                     downloaded      0.1 kB  
+2026-12-18 12:16:54 ::A013_Get_AERONET_Inversions::     133/141  HYB20  Tabernas_PSA-DLR             downloaded      0.1 kB  
+2026-12-18 12:16:54 ::A013_Get_AERONET_Inversions::     134/141  HYB20  Tamanrasset_INM              downloaded      1.9 kB  
+2026-12-18 12:16:54 ::A013_Get_AERONET_Inversions::     135/141  HYB20  Timisoara                    downloaded      0.1 kB  
+2026-12-18 12:16:54 ::A013_Get_AERONET_Inversions::     136/141  HYB20  Toulon                       downloaded      0.1 kB  
+2026-12-18 12:16:55 ::A013_Get_AERONET_Inversions::     137/141  HYB20  Univ_Milano-Bicocca          downloaded      1.9 kB  
+2026-12-18 12:16:56 ::A013_Get_AERONET_Inversions::     138/141  HYB20  Weizmann_Institute           downloaded      1.9 kB  
+2026-12-18 12:16:56 ::A013_Get_AERONET_Inversions::     139/141  HYB20  Yevpatoria                   downloaded      0.1 kB  
+2026-12-18 12:16:56 ::A013_Get_AERONET_Inversions::     140/141  HYB20  Zaragoza                     downloaded      0.1 kB  
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::     141/141  HYB20  Zinder_Airport               downloaded      0.1 kB  
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions:: Download log: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_download_log.csv
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions:: ---- ALM15  (Almucantar, lev15)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::    AAOT: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions:: Header of ALM15 (52 columns) from AAOT
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions:: Numeric columns: 45
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions:: Text columns:    ['Last_Processing_Date(dd:mm:yyyy)', 'Last_Processing_Time(hh:mm:ss)', 'Inversion_Data_Quality_Level', 'Retrieval_Measurement_Scan_Type']
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       1/132  AAOT                         retrievals  1020  (file 1020, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       2/132  AAU_Jackros_ET               retrievals   535  (file 535, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       3/132  ALERIA_MF                    retrievals  1084  (file 1084, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       4/132  ARM_Graciosa                 retrievals   331  (file 331, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       5/132  ATHENS_NTUA                  retrievals   966  (file 966, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       6/132  Agen_Palissy                 retrievals   204  (file 204, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       7/132  AgiaGalini_AUTH              retrievals   942  (file 942, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       8/132  AgiaMarina_Xyliatou          retrievals  1592  (file 1592, dup 0)
+2026-12-18 12:16:57 ::A013_Get_AERONET_Inversions::       9/132  Aire_sur_Adour_MF            retrievals   258  (file 258, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      10/132  Antikythera_NOA              retrievals   880  (file 880, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      11/132  Aosta                        retrievals   890  (file 890, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      12/132  Apulian_Tavoliere            retrievals    83  (file 83, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      13/132  Aras_de_los_Olmos            no data
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      14/132  Arcachon                     retrievals   423  (file 423, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      15/132  Aubiere_LAMP                 retrievals   824  (file 824, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      16/132  Badajoz                      retrievals  1112  (file 1112, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      17/132  Bambey-ISRA                  retrievals   533  (file 533, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      18/132  Banizoumbou                  retrievals   103  (file 103, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      19/132  Barcelona                    retrievals  1038  (file 1038, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      20/132  Brest_MF                     retrievals   395  (file 395, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      21/132  Brno_Airport                 retrievals    23  (file 23, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      22/132  Burjassot                    retrievals  1309  (file 1309, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      23/132  CATUC_Bamenda                retrievals     4  (file 4, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      24/132  CIBA                         retrievals    44  (file 44, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      25/132  CLUJ_UBB                     retrievals   627  (file 627, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      26/132  CUT-TEPAK                    retrievals  2170  (file 2170, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      27/132  Cabo_da_Roca                 retrievals   540  (file 540, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      28/132  Cairo_EMA_2                  retrievals  1260  (file 1260, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      29/132  Cape_San_Juan                retrievals   523  (file 523, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      30/132  Capo_Granitola               no data
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      31/132  Capo_Verde                   retrievals   593  (file 593, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::    Casablanca_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      32/132  Casablanca_Platform          retrievals   683  (file 683, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      33/132  Coruna                       retrievals   729  (file 729, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      34/132  Dakar_Belair                 retrievals  1162  (file 1162, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      35/132  Davos                        retrievals   608  (file 608, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      36/132  ESP-VLC-ELPALMAR             retrievals  1069  (file 1069, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      37/132  Eilat                        no data
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      38/132  El_Arenosillo                retrievals  1679  (file 1679, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      39/132  Ersa                         retrievals   270  (file 270, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      40/132  Evora                        retrievals  1126  (file 1126, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      41/132  FORTH_RSLab                  retrievals  1089  (file 1089, dup 0)
+2026-12-18 12:16:58 ::A013_Get_AERONET_Inversions::      42/132  Finokalia-FKL                retrievals   765  (file 765, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      43/132  Garmisch_KIT                 retrievals   571  (file 571, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      44/132  Gozo                         no data
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      45/132  Granada                      retrievals  1639  (file 1639, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      46/132  Guadiana_UGR_4               retrievals   689  (file 689, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      47/132  Halifax                      retrievals   679  (file 679, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      48/132  Helmos_NTUA                  retrievals    48  (file 48, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      49/132  HohenpeissenbergDWD          retrievals   755  (file 755, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      50/132  IER_Cinzana                  retrievals   541  (file 541, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      51/132  IMAA_Potenza                 retrievals    37  (file 37, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      52/132  IMS-METU-ERDEMLI             retrievals   946  (file 946, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      53/132  IUP_Heidelberg_DE            retrievals   509  (file 509, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      54/132  Ilorin                       retrievals   187  (file 187, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      55/132  Innsbruck_MUI                retrievals   837  (file 837, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::    Ispra: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      56/132  Ispra                        retrievals  1099  (file 1099, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      57/132  Izana                        retrievals  2473  (file 2473, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      58/132  KAUST_Campus                 retrievals  1471  (file 1471, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      59/132  KITcube_Bolzano              retrievals   161  (file 161, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      60/132  KLOCX_Kolsass                retrievals   206  (file 206, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      61/132  Kanzelhohe_Obs               retrievals    51  (file 51, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      62/132  Karlsruhe                    retrievals   604  (file 604, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      63/132  Koforidua_ANUC               retrievals   471  (file 471, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      64/132  Kosetice_NAOK                retrievals   203  (file 203, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      65/132  LAMTO-STATION                retrievals   184  (file 184, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      66/132  LAQUILA_Coppito              retrievals  1060  (file 1060, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      67/132  La_Laguna                    no data
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      68/132  La_Parguera                  retrievals  1044  (file 1044, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      69/132  Laegeren                     retrievals    60  (file 60, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      70/132  Lampedusa                    retrievals  1140  (file 1140, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      71/132  Lecce_University             retrievals    16  (file 16, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      72/132  MAGIC_ORM_La_Palma           retrievals   997  (file 997, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      73/132  Madrid                       retrievals   967  (file 967, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      74/132  Magurele_Inoe                retrievals   797  (file 797, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      75/132  Mainz                        retrievals   485  (file 485, dup 0)
+2026-12-18 12:16:59 ::A013_Get_AERONET_Inversions::      76/132  Majadas                      retrievals  1169  (file 1169, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      77/132  Marseille_ATMO               retrievals   666  (file 666, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      78/132  Medenine-IRA                 retrievals   855  (file 855, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      79/132  Messina                      retrievals     1  (file 1, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      80/132  Migal                        retrievals   549  (file 549, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      81/132  Mindelo_OSCM                 retrievals   538  (file 538, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      82/132  Modena                       retrievals   588  (file 588, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      83/132  Moldova                      retrievals   831  (file 831, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      84/132  Momuy_MF                     retrievals   437  (file 437, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      85/132  Mont_Joli                    retrievals   673  (file 673, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      86/132  Mt_Cimone                    retrievals     7  (file 7, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      87/132  Munich_University            retrievals   488  (file 488, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      88/132  Murcia                       retrievals   560  (file 560, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      89/132  NEON_GUAN                    retrievals   880  (file 880, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      90/132  Napoli_CeSMA                 retrievals  1232  (file 1232, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      91/132  Nicosia                      retrievals  1661  (file 1661, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      92/132  Nimes_Symetrie               retrievals   380  (file 380, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      93/132  OHP_OBSERVATOIRE             retrievals  1130  (file 1130, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      94/132  Ouagadougou                  no data
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::    PLOCAN_Tower: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      95/132  PLOCAN_Tower                 retrievals   121  (file 121, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      96/132  Palaiseau                    retrievals   652  (file 652, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      97/132  Palencia                     retrievals  1009  (file 1009, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      98/132  Palma_de_Mallorca            retrievals  1027  (file 1027, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::      99/132  Paris                        retrievals   559  (file 559, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     100/132  Payerne                      retrievals   710  (file 710, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     101/132  Pic_du_midi                  retrievals   232  (file 232, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     102/132  Poprad-Ganovce               retrievals   622  (file 622, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     103/132  REIMS_GSMA                   retrievals   774  (file 774, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     104/132  Ragged_Point                 retrievals   487  (file 487, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     105/132  Rome_La_Sapienza             retrievals  1278  (file 1278, dup 0)
+2026-12-18 12:17:00 ::A013_Get_AERONET_Inversions::     106/132  Rome_Tor_Vergata             retrievals  1354  (file 1354, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     107/132  Roque_Muchachos              retrievals   609  (file 609, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     108/132  SEDE_BOKER                   retrievals  1908  (file 1908, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     109/132  San_Pietro_Capo              retrievals   106  (file 106, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     110/132  Santa_Cruz_Tenerife          retrievals  1504  (file 1504, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::    Section-7_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     111/132  Section-7_Platform           retrievals   883  (file 883, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     113/132  Skopje_Macedonia             retrievals   102  (file 102, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     114/132  Sofia_IEBAS                  retrievals  1106  (file 1106, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     115/132  Sterzing_Airfield            retrievals   159  (file 159, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     116/132  Strzyzow                     retrievals   339  (file 339, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     117/132  Tabernas_PSA-DLR             retrievals    46  (file 46, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     118/132  Tamanrasset_INM              retrievals  1664  (file 1664, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     119/132  Tel-Aviv_University          retrievals  1317  (file 1317, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     120/132  Thessaloniki                 retrievals  1304  (file 1304, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     121/132  Timisoara                    retrievals   638  (file 638, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     122/132  Toulon                       no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     123/132  Toulouse_MF                  retrievals   681  (file 681, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     124/132  Tudor_Hill                   retrievals   533  (file 533, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     125/132  Univ_Milano-Bicocca          retrievals   432  (file 432, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     126/132  Valladolid                   retrievals   898  (file 898, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     127/132  Vienna_BOKU                  retrievals   622  (file 622, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     128/132  Weizmann_Institute           retrievals   765  (file 765, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     129/132  Yevpatoria                   no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     130/132  Zaragoza                     retrievals   908  (file 908, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     131/132  Zinder_Airport               retrievals   389  (file 389, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::     132/132  Zugspitze_KIT                retrievals   362  (file 362, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions:: ---- HYB15  (Hybrid, lev15)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::    AAOT: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions:: Header of HYB15 (52 columns) from AAOT
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions:: Numeric columns: 45
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions:: Text columns:    ['Last_Processing_Date(dd:mm:yyyy)', 'Last_Processing_Time(hh:mm:ss)', 'Inversion_Data_Quality_Level', 'Retrieval_Measurement_Scan_Type']
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       1/132  AAOT                         retrievals  1018  (file 1018, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       2/132  AAU_Jackros_ET               retrievals    69  (file 69, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       3/132  ALERIA_MF                    retrievals   770  (file 770, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       4/132  ARM_Graciosa                 retrievals   262  (file 262, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       5/132  ATHENS_NTUA                  retrievals   891  (file 891, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       6/132  Agen_Palissy                 no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       7/132  AgiaGalini_AUTH              no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       8/132  AgiaMarina_Xyliatou          no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::       9/132  Aire_sur_Adour_MF            retrievals   256  (file 256, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      10/132  Antikythera_NOA              no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      11/132  Aosta                        retrievals   410  (file 410, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      12/132  Apulian_Tavoliere            no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      13/132  Aras_de_los_Olmos            no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      14/132  Arcachon                     no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      15/132  Aubiere_LAMP                 retrievals   788  (file 788, dup 0)
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      16/132  Badajoz                      no data
+2026-12-18 12:17:01 ::A013_Get_AERONET_Inversions::      17/132  Bambey-ISRA                  no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      18/132  Banizoumbou                  retrievals   102  (file 102, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      19/132  Barcelona                    retrievals   917  (file 917, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      20/132  Brest_MF                     retrievals   335  (file 335, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      21/132  Brno_Airport                 no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      22/132  Burjassot                    retrievals  1087  (file 1087, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      23/132  CATUC_Bamenda                no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      24/132  CIBA                         retrievals    28  (file 28, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      25/132  CLUJ_UBB                     retrievals   596  (file 596, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      26/132  CUT-TEPAK                    retrievals   872  (file 872, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      27/132  Cabo_da_Roca                 no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      28/132  Cairo_EMA_2                  no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      29/132  Cape_San_Juan                retrievals   416  (file 416, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      30/132  Capo_Granitola               no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      31/132  Capo_Verde                   retrievals   637  (file 637, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::    Casablanca_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      32/132  Casablanca_Platform          retrievals   619  (file 619, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      33/132  Coruna                       no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      34/132  Dakar_Belair                 retrievals   701  (file 701, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      35/132  Davos                        retrievals   144  (file 144, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      36/132  ESP-VLC-ELPALMAR             retrievals   835  (file 835, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      37/132  Eilat                        no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      38/132  El_Arenosillo                retrievals  1247  (file 1247, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      39/132  Ersa                         no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      40/132  Evora                        retrievals   601  (file 601, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      41/132  FORTH_RSLab                  no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      42/132  Finokalia-FKL                retrievals   586  (file 586, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      43/132  Garmisch_KIT                 retrievals   423  (file 423, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      44/132  Gozo                         no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      45/132  Granada                      retrievals  1590  (file 1590, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      46/132  Guadiana_UGR_4               retrievals   381  (file 381, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      47/132  Halifax                      retrievals   308  (file 308, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      48/132  Helmos_NTUA                  no data
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      49/132  HohenpeissenbergDWD          retrievals   452  (file 452, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      50/132  IER_Cinzana                  retrievals   504  (file 504, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      51/132  IMAA_Potenza                 retrievals   735  (file 735, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      52/132  IMS-METU-ERDEMLI             retrievals   128  (file 128, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      53/132  IUP_Heidelberg_DE            retrievals   384  (file 384, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      54/132  Ilorin                       retrievals   338  (file 338, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      55/132  Innsbruck_MUI                retrievals   341  (file 341, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::    Ispra: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      56/132  Ispra                        retrievals   924  (file 924, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      57/132  Izana                        retrievals  2353  (file 2353, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      58/132  KAUST_Campus                 retrievals   855  (file 855, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      59/132  KITcube_Bolzano              retrievals   176  (file 176, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      60/132  KLOCX_Kolsass                retrievals   149  (file 149, dup 0)
+2026-12-18 12:17:02 ::A013_Get_AERONET_Inversions::      61/132  Kanzelhohe_Obs               retrievals    30  (file 30, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      62/132  Karlsruhe                    retrievals   604  (file 604, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      63/132  Koforidua_ANUC               retrievals   504  (file 504, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      64/132  Kosetice_NAOK                retrievals   176  (file 176, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      65/132  LAMTO-STATION                retrievals   122  (file 122, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      66/132  LAQUILA_Coppito              retrievals   808  (file 808, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      67/132  La_Laguna                    no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      68/132  La_Parguera                  retrievals   464  (file 464, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      69/132  Laegeren                     retrievals    19  (file 19, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      70/132  Lampedusa                    retrievals  1102  (file 1102, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      71/132  Lecce_University             retrievals     5  (file 5, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      72/132  MAGIC_ORM_La_Palma           retrievals   846  (file 846, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      73/132  Madrid                       no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      74/132  Magurele_Inoe                retrievals   836  (file 836, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      75/132  Mainz                        no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      76/132  Majadas                      retrievals   888  (file 888, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      77/132  Marseille_ATMO               no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      78/132  Medenine-IRA                 no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      79/132  Messina                      no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      80/132  Migal                        retrievals   577  (file 577, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      81/132  Mindelo_OSCM                 retrievals   538  (file 538, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      82/132  Modena                       no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      83/132  Moldova                      retrievals   769  (file 769, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      84/132  Momuy_MF                     retrievals   365  (file 365, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      85/132  Mont_Joli                    retrievals   478  (file 478, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      86/132  Mt_Cimone                    no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      87/132  Munich_University            retrievals   386  (file 386, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      88/132  Murcia                       no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      89/132  NEON_GUAN                    no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      90/132  Napoli_CeSMA                 retrievals   163  (file 163, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      91/132  Nicosia                      retrievals  1730  (file 1730, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      92/132  Nimes_Symetrie               retrievals     3  (file 3, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      93/132  OHP_OBSERVATOIRE             retrievals  1044  (file 1044, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      94/132  Ouagadougou                  no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::    PLOCAN_Tower: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      95/132  PLOCAN_Tower                 retrievals    74  (file 74, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      96/132  Palaiseau                    retrievals   580  (file 580, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      97/132  Palencia                     retrievals  1037  (file 1037, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      98/132  Palma_de_Mallorca            no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::      99/132  Paris                        no data
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     100/132  Payerne                      retrievals   638  (file 638, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     101/132  Pic_du_midi                  retrievals    19  (file 19, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     102/132  Poprad-Ganovce               retrievals   567  (file 567, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     103/132  REIMS_GSMA                   retrievals   628  (file 628, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     104/132  Ragged_Point                 retrievals   333  (file 333, dup 0)
+2026-12-18 12:17:03 ::A013_Get_AERONET_Inversions::     105/132  Rome_La_Sapienza             retrievals  1265  (file 1265, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     106/132  Rome_Tor_Vergata             retrievals  1244  (file 1244, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     107/132  Roque_Muchachos              retrievals   590  (file 590, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     108/132  SEDE_BOKER                   retrievals  1810  (file 1810, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     109/132  San_Pietro_Capo              retrievals    57  (file 57, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     110/132  Santa_Cruz_Tenerife          retrievals  1071  (file 1071, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::    Section-7_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     111/132  Section-7_Platform           retrievals   579  (file 579, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     113/132  Skopje_Macedonia             retrievals    60  (file 60, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     114/132  Sofia_IEBAS                  retrievals  1087  (file 1087, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     115/132  Sterzing_Airfield            retrievals   125  (file 125, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     116/132  Strzyzow                     no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     117/132  Tabernas_PSA-DLR             no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     118/132  Tamanrasset_INM              retrievals  1711  (file 1711, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     119/132  Tel-Aviv_University          retrievals  1328  (file 1328, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     120/132  Thessaloniki                 retrievals  1161  (file 1161, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     121/132  Timisoara                    no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     122/132  Toulon                       no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     123/132  Toulouse_MF                  retrievals   707  (file 707, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     124/132  Tudor_Hill                   retrievals   467  (file 467, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     125/132  Univ_Milano-Bicocca          retrievals   366  (file 366, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     126/132  Valladolid                   retrievals   892  (file 892, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     127/132  Vienna_BOKU                  retrievals   557  (file 557, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     128/132  Weizmann_Institute           retrievals   739  (file 739, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     129/132  Yevpatoria                   no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     130/132  Zaragoza                     no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     131/132  Zinder_Airport               no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::     132/132  Zugspitze_KIT                retrievals   252  (file 252, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions:: ---- ALM20  (Almucantar, lev20)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::    AAOT: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions:: Header of ALM20 (52 columns) from AAOT
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions:: Numeric columns: 45
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions:: Text columns:    ['Last_Processing_Date(dd:mm:yyyy)', 'Last_Processing_Time(hh:mm:ss)', 'Inversion_Data_Quality_Level', 'Retrieval_Measurement_Scan_Type']
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       1/132  AAOT                         retrievals   593  (file 593, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       2/132  AAU_Jackros_ET               no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       3/132  ALERIA_MF                    retrievals   399  (file 399, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       4/132  ARM_Graciosa                 retrievals   130  (file 130, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       5/132  ATHENS_NTUA                  retrievals   626  (file 626, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       6/132  Agen_Palissy                 no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       7/132  AgiaGalini_AUTH              retrievals   490  (file 490, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       8/132  AgiaMarina_Xyliatou          retrievals   944  (file 944, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::       9/132  Aire_sur_Adour_MF            retrievals   163  (file 163, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      10/132  Antikythera_NOA              retrievals   341  (file 341, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      11/132  Aosta                        retrievals   177  (file 177, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      12/132  Apulian_Tavoliere            retrievals    31  (file 31, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      13/132  Aras_de_los_Olmos            no data
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      14/132  Arcachon                     retrievals   198  (file 198, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      15/132  Aubiere_LAMP                 retrievals   472  (file 472, dup 0)
+2026-12-18 12:17:04 ::A013_Get_AERONET_Inversions::      16/132  Badajoz                      no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      17/132  Bambey-ISRA                  retrievals   336  (file 336, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      18/132  Banizoumbou                  no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      19/132  Barcelona                    retrievals   646  (file 646, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      20/132  Brest_MF                     retrievals   225  (file 225, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      21/132  Brno_Airport                 no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      22/132  Burjassot                    retrievals    40  (file 40, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      23/132  CATUC_Bamenda                no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      24/132  CIBA                         no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      25/132  CLUJ_UBB                     retrievals   362  (file 362, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      26/132  CUT-TEPAK                    retrievals   839  (file 839, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      27/132  Cabo_da_Roca                 retrievals   162  (file 162, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      28/132  Cairo_EMA_2                  retrievals   785  (file 785, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      29/132  Cape_San_Juan                retrievals    75  (file 75, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      30/132  Capo_Granitola               no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      31/132  Capo_Verde                   no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::    Casablanca_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      32/132  Casablanca_Platform          retrievals   215  (file 215, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      33/132  Coruna                       retrievals   287  (file 287, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      34/132  Dakar_Belair                 retrievals   516  (file 516, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      35/132  Davos                        retrievals    36  (file 36, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      36/132  ESP-VLC-ELPALMAR             retrievals   410  (file 410, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      37/132  Eilat                        no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      38/132  El_Arenosillo                retrievals   183  (file 183, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      39/132  Ersa                         no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      40/132  Evora                        retrievals   353  (file 353, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      41/132  FORTH_RSLab                  retrievals   120  (file 120, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      42/132  Finokalia-FKL                retrievals     6  (file 6, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      43/132  Garmisch_KIT                 retrievals   114  (file 114, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      44/132  Gozo                         no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      45/132  Granada                      retrievals  1067  (file 1067, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      46/132  Guadiana_UGR_4               retrievals   323  (file 323, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      47/132  Halifax                      retrievals    99  (file 99, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      48/132  Helmos_NTUA                  retrievals    14  (file 14, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      49/132  HohenpeissenbergDWD          retrievals   310  (file 310, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      50/132  IER_Cinzana                  retrievals   229  (file 229, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      51/132  IMAA_Potenza                 retrievals    13  (file 13, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      52/132  IMS-METU-ERDEMLI             retrievals   239  (file 239, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      53/132  IUP_Heidelberg_DE            retrievals   254  (file 254, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      54/132  Ilorin                       retrievals    87  (file 87, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      55/132  Innsbruck_MUI                retrievals   228  (file 228, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::    Ispra: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      56/132  Ispra                        retrievals   556  (file 556, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      57/132  Izana                        retrievals   603  (file 603, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      58/132  KAUST_Campus                 retrievals   110  (file 110, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      59/132  KITcube_Bolzano              retrievals    53  (file 53, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      60/132  KLOCX_Kolsass                no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      61/132  Kanzelhohe_Obs               no data
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      62/132  Karlsruhe                    retrievals    49  (file 49, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      63/132  Koforidua_ANUC               retrievals   213  (file 213, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      64/132  Kosetice_NAOK                retrievals   112  (file 112, dup 0)
+2026-12-18 12:17:05 ::A013_Get_AERONET_Inversions::      65/132  LAMTO-STATION                retrievals    54  (file 54, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      66/132  LAQUILA_Coppito              retrievals   654  (file 654, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      67/132  La_Laguna                    no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      68/132  La_Parguera                  retrievals   332  (file 332, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      69/132  Laegeren                     no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      70/132  Lampedusa                    retrievals   259  (file 259, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      71/132  Lecce_University             no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      72/132  MAGIC_ORM_La_Palma           retrievals    74  (file 74, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      73/132  Madrid                       retrievals   588  (file 588, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      74/132  Magurele_Inoe                retrievals   441  (file 441, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      75/132  Mainz                        retrievals   305  (file 305, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      76/132  Majadas                      retrievals   153  (file 153, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      77/132  Marseille_ATMO               retrievals   315  (file 315, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      78/132  Medenine-IRA                 retrievals   580  (file 580, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      79/132  Messina                      no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      80/132  Migal                        retrievals   322  (file 322, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      81/132  Mindelo_OSCM                 retrievals   280  (file 280, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      82/132  Modena                       retrievals   401  (file 401, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      83/132  Moldova                      retrievals   225  (file 225, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      84/132  Momuy_MF                     retrievals   172  (file 172, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      85/132  Mont_Joli                    retrievals   266  (file 266, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      86/132  Mt_Cimone                    retrievals     3  (file 3, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      87/132  Munich_University            no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      88/132  Murcia                       retrievals   329  (file 329, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      89/132  NEON_GUAN                    retrievals   461  (file 461, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      90/132  Napoli_CeSMA                 retrievals   787  (file 787, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      91/132  Nicosia                      retrievals  1255  (file 1255, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      92/132  Nimes_Symetrie               retrievals   145  (file 145, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      93/132  OHP_OBSERVATOIRE             retrievals   790  (file 790, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      94/132  Ouagadougou                  no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      95/132  PLOCAN_Tower                 no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      96/132  Palaiseau                    retrievals   394  (file 394, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      97/132  Palencia                     retrievals   660  (file 660, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      98/132  Palma_de_Mallorca            retrievals   413  (file 413, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::      99/132  Paris                        retrievals   248  (file 248, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     100/132  Payerne                      retrievals    43  (file 43, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     101/132  Pic_du_midi                  retrievals     1  (file 1, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     102/132  Poprad-Ganovce               retrievals   309  (file 309, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     103/132  REIMS_GSMA                   retrievals   529  (file 529, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     104/132  Ragged_Point                 retrievals   177  (file 177, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     105/132  Rome_La_Sapienza             retrievals   893  (file 893, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     106/132  Rome_Tor_Vergata             retrievals   297  (file 297, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     107/132  Roque_Muchachos              retrievals    58  (file 58, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     108/132  SEDE_BOKER                   retrievals   162  (file 162, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     109/132  San_Pietro_Capo              no data
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::     110/132  Santa_Cruz_Tenerife          retrievals   850  (file 850, dup 0)
+2026-12-18 12:17:06 ::A013_Get_AERONET_Inversions::    Section-7_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     111/132  Section-7_Platform           retrievals   430  (file 430, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     113/132  Skopje_Macedonia             no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     114/132  Sofia_IEBAS                  retrievals   594  (file 594, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     115/132  Sterzing_Airfield            retrievals    49  (file 49, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     116/132  Strzyzow                     retrievals   155  (file 155, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     117/132  Tabernas_PSA-DLR             retrievals    39  (file 39, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     118/132  Tamanrasset_INM              no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     119/132  Tel-Aviv_University          retrievals   856  (file 856, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     120/132  Thessaloniki                 retrievals   735  (file 735, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     121/132  Timisoara                    retrievals   334  (file 334, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     122/132  Toulon                       no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     123/132  Toulouse_MF                  retrievals   418  (file 418, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     124/132  Tudor_Hill                   retrievals   244  (file 244, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     125/132  Univ_Milano-Bicocca          no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     126/132  Valladolid                   retrievals   585  (file 585, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     127/132  Vienna_BOKU                  retrievals   356  (file 356, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     128/132  Weizmann_Institute           no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     129/132  Yevpatoria                   no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     130/132  Zaragoza                     retrievals   444  (file 444, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     131/132  Zinder_Airport               no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::     132/132  Zugspitze_KIT                retrievals    44  (file 44, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions:: ---- HYB20  (Hybrid, lev20)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::    AAOT: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions:: Header of HYB20 (52 columns) from AAOT
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions:: Numeric columns: 45
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions:: Text columns:    ['Last_Processing_Date(dd:mm:yyyy)', 'Last_Processing_Time(hh:mm:ss)', 'Inversion_Data_Quality_Level', 'Retrieval_Measurement_Scan_Type']
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       1/132  AAOT                         retrievals   663  (file 663, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       2/132  AAU_Jackros_ET               no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       3/132  ALERIA_MF                    retrievals    96  (file 96, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       4/132  ARM_Graciosa                 retrievals    93  (file 93, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       5/132  ATHENS_NTUA                  retrievals   637  (file 637, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       6/132  Agen_Palissy                 no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       7/132  AgiaGalini_AUTH              no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       8/132  AgiaMarina_Xyliatou          no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::       9/132  Aire_sur_Adour_MF            retrievals   214  (file 214, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      10/132  Antikythera_NOA              no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      11/132  Aosta                        retrievals    13  (file 13, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      12/132  Apulian_Tavoliere            no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      13/132  Aras_de_los_Olmos            no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      14/132  Arcachon                     no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      15/132  Aubiere_LAMP                 retrievals   563  (file 563, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      16/132  Badajoz                      no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      17/132  Bambey-ISRA                  no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      18/132  Banizoumbou                  no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      19/132  Barcelona                    retrievals   615  (file 615, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      20/132  Brest_MF                     retrievals   216  (file 216, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      21/132  Brno_Airport                 no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      22/132  Burjassot                    retrievals    25  (file 25, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      23/132  CATUC_Bamenda                no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      24/132  CIBA                         no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      25/132  CLUJ_UBB                     retrievals   426  (file 426, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      26/132  CUT-TEPAK                    retrievals   157  (file 157, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      27/132  Cabo_da_Roca                 no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      28/132  Cairo_EMA_2                  no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      29/132  Cape_San_Juan                retrievals    85  (file 85, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      30/132  Capo_Granitola               no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      31/132  Capo_Verde                   no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::    Casablanca_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      32/132  Casablanca_Platform          retrievals   192  (file 192, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      33/132  Coruna                       no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      34/132  Dakar_Belair                 retrievals   123  (file 123, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      35/132  Davos                        no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      36/132  ESP-VLC-ELPALMAR             retrievals   341  (file 341, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      37/132  Eilat                        no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      38/132  El_Arenosillo                retrievals    97  (file 97, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      39/132  Ersa                         no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      40/132  Evora                        retrievals   402  (file 402, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      41/132  FORTH_RSLab                  no data
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      42/132  Finokalia-FKL                retrievals     4  (file 4, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      43/132  Garmisch_KIT                 retrievals    49  (file 49, dup 0)
+2026-12-18 12:17:07 ::A013_Get_AERONET_Inversions::      44/132  Gozo                         no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      45/132  Granada                      retrievals  1155  (file 1155, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      46/132  Guadiana_UGR_4               retrievals    16  (file 16, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      47/132  Halifax                      no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      48/132  Helmos_NTUA                  no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      49/132  HohenpeissenbergDWD          retrievals   112  (file 112, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      50/132  IER_Cinzana                  retrievals   190  (file 190, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      51/132  IMAA_Potenza                 retrievals   504  (file 504, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      52/132  IMS-METU-ERDEMLI             retrievals     2  (file 2, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      53/132  IUP_Heidelberg_DE            retrievals   254  (file 254, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      54/132  Ilorin                       retrievals   237  (file 237, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      55/132  Innsbruck_MUI                retrievals    44  (file 44, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::    Ispra: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      56/132  Ispra                        retrievals   582  (file 582, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      57/132  Izana                        retrievals   635  (file 635, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      58/132  KAUST_Campus                 no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      59/132  KITcube_Bolzano              retrievals   109  (file 109, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      60/132  KLOCX_Kolsass                no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      61/132  Kanzelhohe_Obs               no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      62/132  Karlsruhe                    retrievals    33  (file 33, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      63/132  Koforidua_ANUC               retrievals   260  (file 260, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      64/132  Kosetice_NAOK                retrievals   124  (file 124, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      65/132  LAMTO-STATION                retrievals    29  (file 29, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      66/132  LAQUILA_Coppito              retrievals   589  (file 589, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      67/132  La_Laguna                    no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      68/132  La_Parguera                  retrievals   125  (file 125, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      69/132  Laegeren                     no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      70/132  Lampedusa                    retrievals   274  (file 274, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      71/132  Lecce_University             no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      72/132  MAGIC_ORM_La_Palma           retrievals    35  (file 35, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      73/132  Madrid                       no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      74/132  Magurele_Inoe                retrievals   586  (file 586, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      75/132  Mainz                        no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      76/132  Majadas                      retrievals    44  (file 44, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      77/132  Marseille_ATMO               no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      78/132  Medenine-IRA                 no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      79/132  Messina                      no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      80/132  Migal                        retrievals   417  (file 417, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      81/132  Mindelo_OSCM                 retrievals   284  (file 284, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      82/132  Modena                       no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      83/132  Moldova                      retrievals   262  (file 262, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      84/132  Momuy_MF                     retrievals   124  (file 124, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      85/132  Mont_Joli                    retrievals   191  (file 191, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      86/132  Mt_Cimone                    no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      87/132  Munich_University            no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      88/132  Murcia                       no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      89/132  NEON_GUAN                    no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      90/132  Napoli_CeSMA                 retrievals    85  (file 85, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      91/132  Nicosia                      retrievals  1348  (file 1348, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      92/132  Nimes_Symetrie               no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      93/132  OHP_OBSERVATOIRE             retrievals   759  (file 759, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      94/132  Ouagadougou                  no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::    PLOCAN_Tower: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      95/132  PLOCAN_Tower                 retrievals    17  (file 17, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      96/132  Palaiseau                    retrievals   424  (file 424, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      97/132  Palencia                     retrievals   747  (file 747, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      98/132  Palma_de_Mallorca            no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::      99/132  Paris                        no data
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::     100/132  Payerne                      retrievals    32  (file 32, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::     101/132  Pic_du_midi                  retrievals     3  (file 3, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::     102/132  Poprad-Ganovce               retrievals   378  (file 378, dup 0)
+2026-12-18 12:17:08 ::A013_Get_AERONET_Inversions::     103/132  REIMS_GSMA                   retrievals   498  (file 498, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     104/132  Ragged_Point                 retrievals   120  (file 120, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     105/132  Rome_La_Sapienza             retrievals   966  (file 966, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     106/132  Rome_Tor_Vergata             retrievals   292  (file 292, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     107/132  Roque_Muchachos              retrievals   116  (file 116, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     108/132  SEDE_BOKER                   no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     109/132  San_Pietro_Capo              no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     110/132  Santa_Cruz_Tenerife          retrievals   465  (file 465, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::    Section-7_Platform: 15 QC columns at 443 / 667 / 865 nm renamed to 440 / 675 / 870 nm
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     111/132  Section-7_Platform           retrievals   195  (file 195, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     112/132  Sirmione_Museo_GC            no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     113/132  Skopje_Macedonia             no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     114/132  Sofia_IEBAS                  retrievals   704  (file 704, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     115/132  Sterzing_Airfield            retrievals     7  (file 7, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     116/132  Strzyzow                     no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     117/132  Tabernas_PSA-DLR             no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     118/132  Tamanrasset_INM              no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     119/132  Tel-Aviv_University          retrievals   894  (file 894, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     120/132  Thessaloniki                 retrievals   539  (file 539, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     121/132  Timisoara                    no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     122/132  Toulon                       no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     123/132  Toulouse_MF                  retrievals   399  (file 399, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     124/132  Tudor_Hill                   retrievals   222  (file 222, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     125/132  Univ_Milano-Bicocca          no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     126/132  Valladolid                   retrievals   575  (file 575, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     127/132  Vienna_BOKU                  retrievals   406  (file 406, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     128/132  Weizmann_Institute           no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     129/132  Yevpatoria                   no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     130/132  Zaragoza                     no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     131/132  Zinder_Airport               no data
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions::     132/132  Zugspitze_KIT                retrievals    17  (file 17, dup 0)
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: Retrievals read: 202564  ({(15, 'ALM'): 89158, (15, 'HYB'): 56629, (20, 'ALM'): 34341, (20, 'HYB'): 22436})
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: DB opened /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: ======== Level 15  (MainLevel)  ========
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: Time difference of the duplicates [min]: {'count': 1.0, 'mean': 4.98, 'std': nan, 'min': 4.98, '25%': 4.98, '50%': 4.98, '75%': 4.98, 'max': 4.98}
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: HYB retrievals within 5.0 min of a ALM one (dropped): 1
+2026-12-18 12:17:09 ::A013_Get_AERONET_Inversions:: Stations with < 20 retrievals: 12 (with zero: 9)
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Kept retrievals: 145774 at 120 stations,  dropped: 13 {'min_inversions': 12, 'duplicate_scan': 1}
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Station split check: 120 stations -> smallest set ~18 (need 5)
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Table inversions_lev15: 145774 rows, 2025-01-01 05:22:41 .. 2025-12-31 17:51:16
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Table inversions_dropped_lev15: 13 rows
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Table stations_inversions_lev15: 132 rows
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Station table: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_stations_lev15.csv
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Report: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_report_lev15.txt
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Targets summary:
+     target      n        min     median       max  n_below  n_above
+ INV_RF_BOA 145774 -414.33529  -19.80432  -0.72744      1.0      0.0
+ INV_RF_TOA 145774 -169.40846   -6.59002 115.65573      0.0      1.0
+INV_RFE_BOA 145774 -749.81096 -177.89073 -45.77406      NaN      NaN
+INV_RFE_TOA 145774 -172.39911  -68.19243 422.71588      NaN      NaN
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions::    frac_retrieval_L2_criteria   0.389
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions::    frac_AOD_is_L2               0.746
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions::    frac_AOD440_ge_0.4           0.084
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions::    median_sky_residual_%        2.558
+2026-12-18 12:17:10 ::A013_Get_AERONET_Inversions:: Atmospheric forcing < -1 W/m2: 0
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A013_Get_AERONET_Inversions_AER_RF_DS_2025_lev15_*.png
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: ======== Level 20    ========
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: HYB retrievals within 5.0 min of a ALM one (dropped): 0
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Stations with < 20 retrievals: 35 (with zero: 30)
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Kept retrievals: 56729 at 97 stations,  dropped: 48 {'min_inversions': 48}
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Station split check: 97 stations -> smallest set ~14 (need 5)
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Table inversions_lev20: 56729 rows, 2025-01-01 06:28:53 .. 2025-12-31 17:51:16
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Table inversions_dropped_lev20: 48 rows
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Table stations_inversions_lev20: 132 rows
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Station table: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_stations_lev20.csv
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Report: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_report_lev20.txt
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Targets summary:
+     target     n        min     median       max  n_below  n_above
+ INV_RF_BOA 56729 -301.11455  -20.16557  -0.87517      0.0      0.0
+ INV_RF_TOA 56729 -169.40846   -6.98067  38.31745      0.0      0.0
+INV_RFE_BOA 56729 -749.81096 -184.01140 -65.00932      NaN      NaN
+INV_RFE_TOA 56729 -152.17796  -67.32946 231.81905      NaN      NaN
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions::    frac_retrieval_L2_criteria   1.000
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions::    frac_AOD_is_L2               1.000
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions::    frac_AOD440_ge_0.4           0.080
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions::    median_sky_residual_%        2.046
+2026-12-18 12:17:29 ::A013_Get_AERONET_Inversions:: Atmospheric forcing < -1 W/m2: 0
+2026-12-18 12:17:43 ::A013_Get_AERONET_Inversions:: Plots saved: /home/anatsis/AERRTml/01_REPORTS/hpc_plots/A013_Get_AERONET_Inversions_AER_RF_DS_2025_lev20_*.png
+2026-12-18 12:17:43 ::A013_Get_AERONET_Inversions:: Kept retrievals lev20 / lev15: 56777 / 145786,  stations with lev15 but no lev20: 21,  median station fraction 0.379
+2026-12-18 12:17:44 ::A013_Get_AERONET_Inversions:: Level comparison: /home/anatsis/AERRTml/process/side_data/stations/A013_Get_AERONET_Inversions_AER_RF_DS_2025_levels.csv
+2026-12-18 12:17:44 ::A013_Get_AERONET_Inversions:: Done in 0:01:52.417183

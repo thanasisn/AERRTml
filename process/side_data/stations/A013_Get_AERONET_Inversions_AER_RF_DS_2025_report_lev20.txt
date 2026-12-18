@@ -1,0 +1,179 @@
+A013_Get_AERONET_Inversions  2026-12-18 12:35:16
+Profile:    /home/anatsis/AERRTml/process/run_profiles/hpc_AER_RF_DS_2025.yaml
+DataScheme: AER_RF_DS_2025
+Range:      2025-01-01 00:00:00 .. 2026-01-01 00:00:00
+Product:    FRC   Scans: ['ALM15', 'HYB15', 'ALM20', 'HYB20']
+Level:      lev20   (MainLevel: 15)
+DB:         /home/anatsis/DATA_AERRTml/AERONET_AER_RF_DS_2025_INV.duckdb
+Raw files:  /home/anatsis/DATA_SAT/AERONET/v3_AERRTml
+
+Downloads:
+flag   status    
+ALM15  downloaded      9
+       on_disk       123
+ALM20  downloaded     31
+       on_disk       101
+HYB15  downloaded     41
+       on_disk        91
+HYB20  downloaded     60
+       on_disk        72
+
+Stations with columns renamed from 443 / 667 / 865 nm (SeaPRISM): ['AAOT', 'Casablanca_Platform', 'Ispra', 'PLOCAN_Tower', 'Section-7_Platform']
+
+Retrievals in Range:          56777  {'ALM': 34341, 'HYB': 22436}
+Dropped duplicate_scan:       0  (HYB within 5.0 min of ALM)
+Dropped min_inversions:       48  (stations < 20: 35)
+Kept:                         56729  {'ALM': 34317, 'HYB': 22412}
+Stations kept:                97 / 132
+Stations without any retrieval: ['AAU_Jackros_ET', 'Agen_Palissy', 'Aras_de_los_Olmos', 'Badajoz', 'Banizoumbou', 'Brno_Airport', 'CATUC_Bamenda', 'CIBA', 'Capo_Granitola', 'Capo_Verde', 'Eilat', 'Ersa', 'Gozo', 'KLOCX_Kolsass', 'Kanzelhohe_Obs', 'La_Laguna', 'Laegeren', 'Lecce_University', 'Messina', 'Munich_University', 'Ouagadougou', 'San_Pietro_Capo', 'Sirmione_Museo_GC', 'Skopje_Macedonia', 'Tamanrasset_INM', 'Toulon', 'Univ_Milano-Bicocca', 'Weizmann_Institute', 'Yevpatoria', 'Zinder_Airport']
+Stations below MinInversions:   ['Finokalia-FKL', 'Helmos_NTUA', 'Mt_Cimone', 'PLOCAN_Tower', 'Pic_du_midi']
+
+Quality of the kept retrievals:
+   frac_retrieval_L2_criteria   1.000
+   frac_AOD_is_L2               1.000
+   frac_AOD440_ge_0.4           0.080
+   median_sky_residual_%        2.046
+
+Atmospheric forcing RF_TOA - RF_BOA < -1 W/m2 (not expected in SW): 0
+
+Targets (kept retrievals), physical_limits from Targets.TargetVars:
+     target   aeronet_column     n  n_null        min         p01     median         p99       max  lower  upper  n_below  n_above
+ INV_RF_BOA Rad_Forcing(BOA) 56729       0 -301.11455 -144.619345  -20.16557   -2.354384  -0.87517 -400.0   10.0      0.0      0.0
+ INV_RF_TOA Rad_Forcing(TOA) 56729       0 -169.40846  -43.305896   -6.98067    1.806003  38.31745 -200.0  100.0      0.0      0.0
+INV_RFE_BOA Forcing_Eff(BOA) 56729       0 -749.81096 -349.513100 -184.01140 -105.438000 -65.00932    NaN    NaN      NaN      NaN
+INV_RFE_TOA Forcing_Eff(TOA) 56729       0 -152.17796 -122.158802  -67.32946   21.782078 231.81905    NaN    NaN      NaN      NaN
+
+Per station:
+   Data_Scheme                Site  latitude  longitude  elevation_m  n_ALM  n_HYB  n_duplicate_scan  n_kept  ok_min_inversions  file_ALM  file_HYB
+AER_RF_DS_2025                AAOT 45.313900  12.508300    10.000000    593    663                 0    1256               True       593       663
+AER_RF_DS_2025      AAU_Jackros_ET  9.011667  38.820833  2370.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025           ALERIA_MF 42.129000   9.496000    50.000000    399     96                 0     495               True       399        96
+AER_RF_DS_2025        ARM_Graciosa 39.091090 -28.029170    15.200000    130     93                 0     223               True       130        93
+AER_RF_DS_2025         ATHENS_NTUA 37.977036  23.783088   215.000000    626    637                 0    1263               True       626       637
+AER_RF_DS_2025        Agen_Palissy 44.200933   0.623925    47.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025     AgiaGalini_AUTH 35.099618  24.686723    40.000000    490      0                 0     490               True       490         0
+AER_RF_DS_2025 AgiaMarina_Xyliatou 35.038000  33.057700   521.000000    944      0                 0     944               True       944         0
+AER_RF_DS_2025   Aire_sur_Adour_MF 43.700000  -0.266667    79.000000    163    214                 0     377               True       163       214
+AER_RF_DS_2025     Antikythera_NOA 35.860990  23.309820   193.000000    341      0                 0     341               True       341         0
+AER_RF_DS_2025               Aosta 45.742200   7.357000   560.000000    177     13                 0     190               True       177        13
+AER_RF_DS_2025   Apulian_Tavoliere 41.460840  15.501600    90.000000     31      0                 0      31               True        31         0
+AER_RF_DS_2025   Aras_de_los_Olmos 39.945000  -1.101600  1280.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025            Arcachon 44.663528  -1.163222    11.000000    198      0                 0     198               True       198         0
+AER_RF_DS_2025        Aubiere_LAMP 45.760960   3.111072   423.000000    472    563                 0    1035               True       472       563
+AER_RF_DS_2025             Badajoz 38.882808  -7.010820   186.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025         Bambey-ISRA 14.708567 -16.476733    30.000000    336      0                 0     336               True       336         0
+AER_RF_DS_2025         Banizoumbou 13.546930   2.665190   274.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025           Barcelona 41.389250   2.112060   125.000000    646    615                 0    1261               True       646       615
+AER_RF_DS_2025            Brest_MF 48.444565  -4.411855   101.000000    225    216                 0     441               True       225       216
+AER_RF_DS_2025        Brno_Airport 49.156470  16.683330   238.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025           Burjassot 39.507000  -0.420200   104.000000     40     25                 0      65               True        40        25
+AER_RF_DS_2025       CATUC_Bamenda  5.949100  10.156300  1293.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025                CIBA 41.814000  -4.932400   839.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025            CLUJ_UBB 46.768333  23.551389   405.000000    362    426                 0     788               True       362       426
+AER_RF_DS_2025           CUT-TEPAK 34.674806  33.042750    22.000000    839    157                 0     996               True       839       157
+AER_RF_DS_2025        Cabo_da_Roca 38.781722  -9.497667   136.000000    162      0                 0     162               True       162         0
+AER_RF_DS_2025         Cairo_EMA_2 30.080767  31.290067    70.000000    785      0                 0     785               True       785         0
+AER_RF_DS_2025       Cape_San_Juan 18.384500 -65.619900    15.000000     75     85                 0     160               True        75        85
+AER_RF_DS_2025      Capo_Granitola 37.571000  12.659600    10.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025          Capo_Verde 16.732500 -22.935499    60.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025 Casablanca_Platform 40.717000   1.358000    35.000000    215    192                 0     407               True       215       192
+AER_RF_DS_2025              Coruna 43.363000  -8.420800    67.000000    287      0                 0     287               True       287         0
+AER_RF_DS_2025        Dakar_Belair 14.701700 -17.425600    15.000000    516    123                 0     639               True       516       123
+AER_RF_DS_2025               Davos 46.812810   9.843690  1589.000000     36      0                 0      36               True        36         0
+AER_RF_DS_2025    ESP-VLC-ELPALMAR 39.297910  -0.326363     0.000000    410    341                 0     751               True       410       341
+AER_RF_DS_2025               Eilat 29.502500  34.917500    15.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025       El_Arenosillo 37.105000  -6.733472    59.000000    183     97                 0     280               True       183        97
+AER_RF_DS_2025                Ersa 43.003669   9.359289    80.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025               Evora 38.567833  -7.911500   293.000000    353    402                 0     755               True       353       402
+AER_RF_DS_2025         FORTH_RSLab 35.336111  25.132861    50.000000    120      0                 0     120               True       120         0
+AER_RF_DS_2025       Finokalia-FKL 35.337712  25.669762   258.000000      6      4                 0      10              False         6         4
+AER_RF_DS_2025        Garmisch_KIT 47.476388  11.063055   742.000000    114     49                 0     163               True       114        49
+AER_RF_DS_2025                Gozo 36.034139  14.264694   111.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025             Granada 37.164000  -3.605000   680.000000   1067   1155                 0    2222               True      1067      1155
+AER_RF_DS_2025      Guadiana_UGR_4 37.915013  -3.227570   368.000000    323     16                 0     339               True       323        16
+AER_RF_DS_2025             Halifax 44.638000 -63.594000    65.000000     99      0                 0      99               True        99         0
+AER_RF_DS_2025         Helmos_NTUA 38.005580  22.198250  1700.000000     14      0                 0      14              False        14         0
+AER_RF_DS_2025 HohenpeissenbergDWD 47.801900  11.011900   989.679993    310    112                 0     422               True       310       112
+AER_RF_DS_2025         IER_Cinzana 13.278433  -5.933867   285.000000    229    190                 0     419               True       229       190
+AER_RF_DS_2025        IMAA_Potenza 40.601254  15.723700   770.000000     13    504                 0     517               True        13       504
+AER_RF_DS_2025    IMS-METU-ERDEMLI 36.565000  34.255000     3.000000    239      2                 0     241               True       239         2
+AER_RF_DS_2025   IUP_Heidelberg_DE 49.417270   8.674650   144.000000    254    254                 0     508               True       254       254
+AER_RF_DS_2025              Ilorin  8.484100   4.674500   400.000000     87    237                 0     324               True        87       237
+AER_RF_DS_2025       Innsbruck_MUI 47.264167  11.385694   620.000000    228     44                 0     272               True       228        44
+AER_RF_DS_2025               Ispra 45.803050   8.626700   235.000000    556    582                 0    1138               True       556       582
+AER_RF_DS_2025               Izana 28.309320 -16.499060  2401.000000    603    635                 0    1238               True       603       635
+AER_RF_DS_2025        KAUST_Campus 22.304833  39.102833    11.200000    110      0                 0     110               True       110         0
+AER_RF_DS_2025     KITcube_Bolzano 46.455232  11.321579   238.000000     53    109                 0     162               True        53       109
+AER_RF_DS_2025       KLOCX_Kolsass 47.305290  11.622320   542.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025      Kanzelhohe_Obs 46.677232  13.901269  1526.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025           Karlsruhe 49.093300   8.427900   140.000000     49     33                 0      82               True        49        33
+AER_RF_DS_2025      Koforidua_ANUC  6.109408  -0.302058   205.000000    213    260                 0     473               True       213       260
+AER_RF_DS_2025       Kosetice_NAOK 49.571800  15.081300   530.000000    112    124                 0     236               True       112       124
+AER_RF_DS_2025       LAMTO-STATION  6.223517  -5.026617   105.000000     54     29                 0      83               True        54        29
+AER_RF_DS_2025     LAQUILA_Coppito 42.368386  13.350636   656.000000    654    589                 0    1243               True       654       589
+AER_RF_DS_2025           La_Laguna 28.481944 -16.321111   568.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025         La_Parguera 17.970450 -67.045383    12.400000    332    125                 0     457               True       332       125
+AER_RF_DS_2025            Laegeren 47.478349   8.364352   763.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025           Lampedusa 35.516667  12.631667    45.000000    259    274                 0     533               True       259       274
+AER_RF_DS_2025    Lecce_University 40.335111  18.111389    30.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025  MAGIC_ORM_La_Palma 28.761767 -17.890670  2200.000000     74     35                 0     109               True        74        35
+AER_RF_DS_2025              Madrid 40.451900  -3.723950   680.000000    588      0                 0     588               True       588         0
+AER_RF_DS_2025       Magurele_Inoe 44.348292  26.030703    90.000000    441    586                 0    1027               True       441       586
+AER_RF_DS_2025               Mainz 49.999000   8.300000   150.000000    305      0                 0     305               True       305         0
+AER_RF_DS_2025             Majadas 39.955031  -5.775914   258.000000    153     44                 0     197               True       153        44
+AER_RF_DS_2025      Marseille_ATMO 43.305900   5.395000    65.000000    315      0                 0     315               True       315         0
+AER_RF_DS_2025        Medenine-IRA 33.499633  10.642547    33.500000    580      0                 0     580               True       580         0
+AER_RF_DS_2025             Messina 38.197500  15.566833    15.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025               Migal 33.236394  35.578278   200.000000    322    417                 0     739               True       322       417
+AER_RF_DS_2025        Mindelo_OSCM 16.877772 -24.995374    10.000000    280    284                 0     564               True       280       284
+AER_RF_DS_2025              Modena 44.629089  10.948271    56.000000    401      0                 0     401               True       401         0
+AER_RF_DS_2025             Moldova 47.000800  28.815600   205.000000    225    262                 0     487               True       225       262
+AER_RF_DS_2025            Momuy_MF 43.624300  -0.609200   124.000000    172    124                 0     296               True       172       124
+AER_RF_DS_2025           Mont_Joli 48.640000 -68.156000    30.000000    266    191                 0     457               True       266       191
+AER_RF_DS_2025           Mt_Cimone 44.115827  10.420891  2135.000000      3      0                 0       3              False         3         0
+AER_RF_DS_2025   Munich_University 48.148000  11.573000   533.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025              Murcia 38.001000  -1.170700    69.000000    329      0                 0     329               True       329         0
+AER_RF_DS_2025           NEON_GUAN 17.969550 -66.868700   128.000000    461      0                 0     461               True       461         0
+AER_RF_DS_2025        Napoli_CeSMA 40.836842  14.306567    50.000000    787     85                 0     872               True       787        85
+AER_RF_DS_2025             Nicosia 35.140628  33.381353   181.000000   1255   1348                 0    2603               True      1255      1348
+AER_RF_DS_2025      Nimes_Symetrie 43.808342   4.411231    35.000000    145      0                 0     145               True       145         0
+AER_RF_DS_2025    OHP_OBSERVATOIRE 43.935000   5.710000   680.000000    790    759                 0    1549               True       790       759
+AER_RF_DS_2025         Ouagadougou 12.424130  -1.487230   302.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025        PLOCAN_Tower 28.041118 -15.385113    12.000000      0     17                 0      17              False         0        17
+AER_RF_DS_2025           Palaiseau 48.711600   2.215000   156.000000    394    424                 0     818               True       394       424
+AER_RF_DS_2025            Palencia 41.988572  -4.515694   750.000000    660    747                 0    1407               True       660       747
+AER_RF_DS_2025   Palma_de_Mallorca 39.553300   2.625100    10.000000    413      0                 0     413               True       413         0
+AER_RF_DS_2025               Paris 48.846797   2.355508    50.000000    248      0                 0     248               True       248         0
+AER_RF_DS_2025             Payerne 46.812408   6.942019   491.000000     43     32                 0      75               True        43        32
+AER_RF_DS_2025         Pic_du_midi 42.937217   0.141300  2898.000000      1      3                 0       4              False         1         3
+AER_RF_DS_2025      Poprad-Ganovce 49.035000  20.322000   712.000000    309    378                 0     687               True       309       378
+AER_RF_DS_2025          REIMS_GSMA 49.243248   4.067048   133.000000    529    498                 0    1027               True       529       498
+AER_RF_DS_2025        Ragged_Point 13.165018 -59.432035    40.000000    177    120                 0     297               True       177       120
+AER_RF_DS_2025    Rome_La_Sapienza 41.901695  12.515773    75.000000    893    966                 0    1859               True       893       966
+AER_RF_DS_2025    Rome_Tor_Vergata 41.839550  12.647333   130.000000    297    292                 0     589               True       297       292
+AER_RF_DS_2025     Roque_Muchachos 28.763900 -17.893900  2396.000000     58    116                 0     174               True        58       116
+AER_RF_DS_2025          SEDE_BOKER 30.855000  34.782222   480.000000    162      0                 0     162               True       162         0
+AER_RF_DS_2025     San_Pietro_Capo 44.650001  11.619999    11.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025 Santa_Cruz_Tenerife 28.472528 -16.247361    52.000000    850    465                 0    1315               True       850       465
+AER_RF_DS_2025  Section-7_Platform 44.545800  29.446600    30.000000    430    195                 0     625               True       430       195
+AER_RF_DS_2025   Sirmione_Museo_GC 45.500278  10.605833    86.500000      0      0                 0       0              False         0         0
+AER_RF_DS_2025    Skopje_Macedonia 42.010049  21.427970   279.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025         Sofia_IEBAS 42.653900  23.386800   631.000000    594    704                 0    1298               True       594       704
+AER_RF_DS_2025   Sterzing_Airfield 46.885055  11.439307   948.000000     49      7                 0      56               True        49         7
+AER_RF_DS_2025            Strzyzow 49.878600  21.861300   450.000000    155      0                 0     155               True       155         0
+AER_RF_DS_2025    Tabernas_PSA-DLR 37.090760  -2.358180   500.000000     39      0                 0      39               True        39         0
+AER_RF_DS_2025     Tamanrasset_INM 22.790000   5.530000  1377.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025 Tel-Aviv_University 32.112900  34.806200    76.000000    856    894                 0    1750               True       856       894
+AER_RF_DS_2025        Thessaloniki 40.630000  22.960000    60.000000    735    539                 0    1274               True       735       539
+AER_RF_DS_2025           Timisoara 45.746260  21.227360   122.000000    334      0                 0     334               True       334         0
+AER_RF_DS_2025              Toulon 43.135556   6.009444    50.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025         Toulouse_MF 43.572610   1.374320   160.000000    418    399                 0     817               True       418       399
+AER_RF_DS_2025          Tudor_Hill 32.264000 -64.879000    51.000000    244    222                 0     466               True       244       222
+AER_RF_DS_2025 Univ_Milano-Bicocca 45.510852   9.211837   137.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025          Valladolid 41.663600  -4.705830   705.000000    585    575                 0    1160               True       585       575
+AER_RF_DS_2025         Vienna_BOKU 48.237861  16.331611   266.000000    356    406                 0     762               True       356       406
+AER_RF_DS_2025  Weizmann_Institute 31.907235  34.810531    73.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025          Yevpatoria 45.214700  33.142200     6.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025            Zaragoza 41.633400  -0.882350   250.000000    444      0                 0     444               True       444         0
+AER_RF_DS_2025      Zinder_Airport 13.776683   8.990233   456.000000      0      0                 0       0              False         0         0
+AER_RF_DS_2025       Zugspitze_KIT 47.421000  10.986000  2961.459961     44     17                 0      61               True        44        17
